@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Dashboard Starter — Pure SVG (0 KB Chart Library) | Hyperion Vault</title>
+<style>
+  :root {
+    --l0: #f1f5f9; --l1: #ffffff; --l2: #f8fafc;
+    --text-main: #0f172a; --text-sub: #334155; --text-muted: #64748b;
+    --border: #cbd5e1; --border-soft: #e2e8f0;
+    --emerald: #059669; --emerald-soft: #ecfdf5;
+    --rose: #dc2626; --rose-soft: #fef2f2;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --sky: #0284c7; --sky-soft: #f0f9ff;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --l0: #070b12; --l1: #0f172a; --l2: #162033;
+    --text-main: #f8fafc; --text-sub: #cbd5e1; --text-muted: #94a3b8;
+    --border: #1e293b; --border-soft: #263449;
+    --emerald: #10b981; --emerald-soft: rgba(16,185,129,0.14);
+    --rose: #f87171; --rose-soft: rgba(248,113,113,0.14);
+    --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.14);
+    --sky: #38bdf8; --sky-soft: rgba(56,189,248,0.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--l0); color: var(--text-main); line-height: 1.5; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .card { background: var(--l1); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+  .micro { background: var(--l2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.75rem; }
+  .mono { font-family: var(--font-mono); }
+  .flex-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .pill-group { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; background: var(--l2); border: 1px solid var(--border-soft); padding: 0.25rem; border-radius: 9px; }
+  .btn { border: 1px solid var(--border); background: var(--l1); color: var(--text-main); border-radius: 7px; padding: 0.38rem 0.7rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--l2); }
+  .btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .btn-danger { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; }
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0.9rem; }
+  .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .kpi-val { font-size: 1.75rem; font-weight: 800; font-family: var(--font-mono); letter-spacing: -0.02em; margin: 0.25rem 0; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.14rem 0.5rem; border-radius: 999px; font-family: var(--font-mono); }
+  .badge-ok { background: var(--emerald-soft); color: var(--emerald); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+  .badge-bad { background: var(--rose-soft); color: var(--rose); }
+  .info-btn { border: 1px solid var(--border); background: var(--l2); color: var(--text-sub); border-radius: 999px; width: 18px; height: 18px; font-size: 0.68rem; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .info-btn:hover { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+  .metric-pop { margin-top: 0.45rem; padding: 0.5rem 0.65rem; border-radius: 8px; background: var(--l2); border: 1px solid var(--border-soft); font-size: 0.72rem; color: var(--text-sub); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border-soft); text-align: left; }
+  th { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); background: var(--l2); }
+  svg.viz { width: 100%; height: auto; display: block; }
+  .skeleton { height: 110px; border-radius: 12px; background: linear-gradient(90deg, var(--border-soft) 25%, var(--l2) 50%, var(--border-soft) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- ZONA 1A: HEADER, FILTER 8 HORIZON, DEMO 4 VISUAL STATES & DUAL EXPORT -->
+  <header class="card">
+    <div class="flex-between">
+      <div>
+        <h1 style="margin:0;font-size:1.25rem;">Dashboard Analitik SLA, Arus Kas &amp; Kinerja Unit (Pure SVG 0 KB)</h1>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;margin-top:0.25rem;">
+          <span id="periodLabel" style="font-size:0.78rem;color:var(--text-muted);"></span>
+          <span class="badge badge-ok" title="Stempel sinkronisasi ETL/Rollup terakhir (Reis &amp; Barr Moses)">● Data per: 29 Nov 2026 20:30 WIB</span>
+          <span class="badge badge-warn" title="Bulan berjalan dibandingkan apple-to-apple terhadap periode sepadan">Periode Berjalan (Parsial MTD)</span>
+        </div>
+      </div>
+      <div class="flex-between no-print" style="gap:0.45rem;">
+        <button type="button" class="btn" id="themeBtn">Tema Gelap</button>
+        <button type="button" class="btn" id="exportCsvBtn">Ekspor CSV (UTF-8 BOM)</button>
+        <button type="button" class="btn active" onclick="window.print()">Cetak A4</button>
+      </div>
+    </div>
+
+    <div class="flex-between no-print" style="margin-top:0.85rem;">
+      <div class="pill-group" id="unitGroup" role="group" aria-label="Filter Unit">
+        <button type="button" class="btn active" data-unit="all">Semua Unit</button>
+        <button type="button" class="btn" data-unit="operations">Operasional</button>
+        <button type="button" class="btn" data-unit="finance">Keuangan</button>
+        <button type="button" class="btn" data-unit="support">Layanan</button>
+      </div>
+      <div class="pill-group" id="horizonGroup" role="group" aria-label="Filter 8 Horizon">
+        <button type="button" class="btn" data-horizon="daily">Harian</button>
+        <button type="button" class="btn" data-horizon="weekly">Mingguan</button>
+        <button type="button" class="btn active" data-horizon="monthly">Bulanan</button>
+        <button type="button" class="btn" data-horizon="quarterly">Triwulan</button>
+        <button type="button" class="btn" data-horizon="semester">Semester</button>
+        <button type="button" class="btn" data-horizon="annual">Tahunan</button>
+        <button type="button" class="btn" data-horizon="five_year">5-Tahunan</button>
+        <button type="button" class="btn" data-horizon="academic_year">Th. Ajaran</button>
+      </div>
+      <div class="pill-group" id="stateDemoGroup" role="group" aria-label="Simulasi 4 Visual States">
+        <button type="button" class="btn active" data-state="success">Success</button>
+        <button type="button" class="btn" data-state="loading">Loading</button>
+        <button type="button" class="btn" data-state="empty">Empty</button>
+        <button type="button" class="btn" data-state="error">Error RFC 7807</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4 VISUAL STATES CONTAINER -->
+  <div id="stateContainer"></div>
+</div>
+
+<script>
+(function () {
+  // Sample realistic dataset aligned with practice_dataset_and_sql_workbook.sql
+  const RAW_ORDERS = [
+    { id: 101, unit: 'operations', label: 'Operasional', month: '2026-01', amount: 1500000, sla: 15, status: 'completed' },
+    { id: 102, unit: 'operations', label: 'Operasional', month: '2026-01', amount: 2200000, sla: 18, status: 'completed' },
+    { id: 103, unit: 'operations', label: 'Operasional', month: '2026-02', amount: 1800000, sla: 14, status: 'completed' },
+    { id: 104, unit: 'operations', label: 'Operasional', month: '2026-02', amount: 2500000, sla: 22, status: 'completed' },
+    { id: 105, unit: 'operations', label: 'Operasional', month: '2026-03', amount: 3100000, sla: 19, status: 'completed' },
+    { id: 106, unit: 'operations', label: 'Operasional', month: '2026-03', amount: 1200000, sla: 16, status: 'completed' },
+    { id: 107, unit: 'operations', label: 'Operasional', month: '2026-03', amount: 2700000, sla: 20, status: 'completed' },
+    { id: 108, unit: 'operations', label: 'Operasional', month: '2026-03', amount: 1900000, sla: 21, status: 'completed' },
+    { id: 109, unit: 'operations', label: 'Operasional', month: '2026-03', amount: 950000,  sla: 45, status: 'pending' },
+    { id: 111, unit: 'finance',    label: 'Keuangan',    month: '2026-01', amount: 4200000, sla: 12, status: 'completed' },
+    { id: 112, unit: 'finance',    label: 'Keuangan',    month: '2026-02', amount: 3800000, sla: 14, status: 'completed' },
+    { id: 113, unit: 'finance',    label: 'Keuangan',    month: '2026-03', amount: 650000,  sla: 25, status: 'completed' },
+    { id: 114, unit: 'finance',    label: 'Keuangan',    month: '2026-03', amount: 750000,  sla: 28, status: 'rejected' },
+    { id: 115, unit: 'support',    label: 'Layanan',     month: '2026-01', amount: 500000,  sla: 24, status: 'completed' },
+    { id: 116, unit: 'support',    label: 'Layanan',     month: '2026-02', amount: 450000,  sla: 35, status: 'rejected' },
+    { id: 117, unit: 'support',    label: 'Layanan',     month: '2026-03', amount: 300000,  sla: 450, status: 'rejected' },
+    { id: 118, unit: 'support',    label: 'Layanan',     month: '2026-03', amount: 400000,  sla: 380, status: 'pending' }
+  ];
+
+  const HORIZON_LABELS = {
+    daily: 'Harian (29 Nov 2026 WIB)',
+    weekly: 'Mingguan (7 Hari Terakhir)',
+    monthly: 'Bulanan (Tahun Berjalan 2026)',
+    quarterly: 'Triwulan Q1–Q4 2026',
+    semester: 'Semester I & II 2026',
+    annual: 'Tahunan (YoY 2024–2026)',
+    five_year: 'Kohort 5-Tahunan (Renstra 2022–2026)',
+    academic_year: 'Tahun Ajaran / Fiskal (Jul 2026 – Jun 2027)'
+  };
+
+  let currentUnit = 'all';
+  let currentHorizon = 'monthly';
+  let currentVisualState = 'success';
+  let currentZone2Mode = 'exec';
+  let searchQuery = '';
+  let activeMetricInfo = null;
+
+  const METRIC_DEFS = {
+    kri: { def: 'Persentase order tuntas dibanding total order aktif.', formula: 'SUM(completed)/NULLIF(COUNT(*),0)×100', excl: 'Status cancelled & order uji coba.' },
+    guardrail: { def: 'Rasio penolakan mutu agar staf tidak asal mengejar cepat selesai.', formula: 'SUM(rejected)/NULLIF(COUNT(*),0)×100', excl: 'Pembatalan oleh pelanggan sendiri.' },
+    rev: { def: 'Total rupiah order berstatus completed saja (Zero-Leak).', formula: 'SUM(amount) WHERE status = completed', excl: 'Pending, rejected, dan cancelled.' },
+    vol: { def: 'Jumlah baris order teragregasi utuh tanpa LIMIT 1000.', formula: 'COUNT(*) dalam Bounded Window', excl: 'Record duplikat idempotent.' }
+  };
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeBtn.textContent = next === 'dark' ? 'Tema Terang' : 'Tema Gelap';
+  });
+
+  function getFilteredRows() {
+    return RAW_ORDERS.filter((r) => {
+      const unitOk = currentUnit === 'all' || r.unit === currentUnit;
+      const q = searchQuery.trim().toLowerCase();
+      const qOk = !q || `${r.id} ${r.label} ${r.month} ${r.status}`.toLowerCase().includes(q);
+      return unitOk && qOk;
+    });
+  }
+
+  function formatRp(val) {
+    return 'Rp ' + Number(val).toLocaleString('id-ID');
+  }
+
+  function render() {
+    document.getElementById('periodLabel').textContent = `Horizon Aktif: ${HORIZON_LABELS[currentHorizon]} • Scope: ${currentUnit.toUpperCase()}`;
+    const container = document.getElementById('stateContainer');
+
+    if (currentVisualState === 'loading') {
+      container.innerHTML = `<div class="kpi-grid">${'<div class="skeleton"></div>'.repeat(4)}</div><div class="skeleton" style="height:240px;margin-top:0.9rem;"></div>`;
+      return;
+    }
+    if (currentVisualState === 'empty') {
+      container.innerHTML = `<div class="card" style="text-align:center;padding:2.5rem;"><h3 style="margin:0 0 0.4rem;">Tidak Ada Catatan pada Periode Ini</h3><p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Coba ubah filter unit atau pilih horizon waktu lain.</p></div>`;
+      return;
+    }
+    if (currentVisualState === 'error') {
+      container.innerHTML = `<div class="card" style="text-align:center;border-color:var(--rose);background:var(--rose-soft);padding:2rem;"><h3 style="margin:0 0 0.4rem;color:var(--rose);">Gagal Memuat Data Analitik (RFC 7807)</h3><p style="font-size:0.84rem;margin:0 0 0.9rem;">Layanan rollup sementara tidak merespons. Detail internal server diamankan.</p><button type="button" class="btn btn-danger" id="retryBtn">Coba Lagi</button></div>`;
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        currentVisualState = 'success';
+        syncButtons('#stateDemoGroup', 'data-state', 'success');
+        render();
+      });
+      return;
+    }
+
+    const rows = getFilteredRows();
+    const total = rows.length;
+    const completed = rows.filter((r) => r.status === 'completed').length;
+    const pending = rows.filter((r) => r.status === 'pending').length;
+    const rejected = rows.filter((r) => r.status === 'rejected').length;
+    const rate = total > 0 ? Number(((completed / total) * 100).toFixed(1)) : 0;
+    const pendingRate = total > 0 ? Number(((pending / total) * 100).toFixed(1)) : 0;
+    const rejectRate = total > 0 ? Number(((rejected / total) * 100).toFixed(1)) : 0;
+    const circ = 251.3;
+    const dashDone = (rate / 100) * circ;
+    const dashPend = (pendingRate / 100) * circ;
+    const dashRej = Math.max(0, circ - dashDone - dashPend);
+    const totalRev = rows.filter((r) => r.status === 'completed').reduce((acc, r) => acc + r.amount, 0);
+
+    // Small Multiples unit rates (Anti-Simpson)
+    const unitRates = ['operations', 'finance', 'support'].map((u) => {
+      const sub = RAW_ORDERS.filter((r) => r.unit === u);
+      const comp = sub.filter((r) => r.status === 'completed').length;
+      const pend = sub.filter((r) => r.status === 'pending').length;
+      const rej = sub.filter((r) => r.status === 'rejected').length;
+      const pct = sub.length ? Math.round((comp / sub.length) * 100) : 0;
+      const pendPct = sub.length ? Math.round((pend / sub.length) * 100) : 0;
+      const rejPct = Math.max(0, 100 - pct - pendPct);
+      return { unit: u, label: sub[0]?.label || u, pct, pendPct, rejPct, count: sub.length };
+    });
+
+    container.innerHTML = `
+      <!-- ZONA 1B: 4 KPI CARDS (MAX 5-SECOND RULE + INV-DASH-15..16) -->
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="flex-between" style="gap:0.25rem;">
+            <span class="kpi-label">Tingkat Penyelesaian (KRI)</span>
+            <button type="button" class="info-btn" data-info="kri" aria-label="Kamus Metrik KRI" title="${METRIC_DEFS.kri.def}">i</button>
+          </div>
+          ${activeMetricInfo === 'kri' ? `<div class="metric-pop"><strong>Definisi:</strong> ${METRIC_DEFS.kri.def}<br><span class="mono">Rumus: ${METRIC_DEFS.kri.formula}</span><br><strong>Eksklusi:</strong> ${METRIC_DEFS.kri.excl}</div>` : ''}
+          <div class="flex-between"><span class="kpi-val" style="color:${rate >= 95 ? 'var(--emerald)' : 'var(--amber)'};">${rate >= 95 ? '▲' : '▼'} ${rate}% <small style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">(n=${total})</small></span><span class="badge ${rate >= 95 ? 'badge-ok' : 'badge-warn'}">${rate >= 95 ? '▲ Tercapai' : '▼ Di bawah'} 95%</span></div>
+          ${total > 0 && total < 5 ? `<div style="margin-bottom:0.35rem;"><span class="badge badge-warn">▲ Sampel Kecil (n &lt; 5)</span></div>` : ''}
+          <svg class="viz" viewBox="0 0 100 14" style="height:14px;border-radius:3px;overflow:hidden;" aria-label="Bullet Graph">
+            <rect x="0" y="0" width="60" height="14" fill="#cbd5e1"/><rect x="60" y="0" width="25" height="14" fill="#e2e8f0"/><rect x="85" y="0" width="15" height="14" fill="#f1f5f9"/>
+            <rect x="0" y="3.5" width="${rate}" height="7" fill="#059669"/>
+            <line x1="95" y1="1" x2="95" y2="13" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card">
+          <div class="flex-between" style="gap:0.25rem;">
+            <span class="kpi-label">Guardrail Penolakan (Anti-Goodhart)</span>
+            <button type="button" class="info-btn" data-info="guardrail" aria-label="Kamus Metrik Guardrail" title="${METRIC_DEFS.guardrail.def}">i</button>
+          </div>
+          ${activeMetricInfo === 'guardrail' ? `<div class="metric-pop"><strong>Definisi:</strong> ${METRIC_DEFS.guardrail.def}<br><span class="mono">Rumus: ${METRIC_DEFS.guardrail.formula}</span><br><strong>Eksklusi:</strong> ${METRIC_DEFS.guardrail.excl}</div>` : ''}
+          <div class="flex-between"><span class="kpi-val" style="color:${rejectRate > 3 ? 'var(--rose)' : 'var(--text-main)'};">${rejectRate > 3 ? '▲' : '●'} ${rejectRate}%</span><span class="badge ${rejectRate > 3 ? 'badge-bad' : 'badge-ok'}">${rejectRate > 3 ? '▲ Melewati' : '● Aman'} ≤ 3.0%</span></div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Menjaga mutu agar kecepatan tak asal selesai (n=${total})</div>
+        </div>
+        <div class="card">
+          <div class="flex-between" style="gap:0.25rem;">
+            <span class="kpi-label">Realisasi Nilai Selesai</span>
+            <button type="button" class="info-btn" data-info="rev" aria-label="Kamus Metrik Realisasi" title="${METRIC_DEFS.rev.def}">i</button>
+          </div>
+          ${activeMetricInfo === 'rev' ? `<div class="metric-pop"><strong>Definisi:</strong> ${METRIC_DEFS.rev.def}<br><span class="mono">Rumus: ${METRIC_DEFS.rev.formula}</span><br><strong>Eksklusi:</strong> ${METRIC_DEFS.rev.excl}</div>` : ''}
+          <div class="kpi-val" style="font-size:1.35rem;">${formatRp(totalRev)}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Hanya status completed (Zero-Leak)</div>
+        </div>
+        <div class="card">
+          <div class="flex-between" style="gap:0.25rem;">
+            <span class="kpi-label">Volume Atomik Terhitung</span>
+            <button type="button" class="info-btn" data-info="vol" aria-label="Kamus Metrik Volume" title="${METRIC_DEFS.vol.def}">i</button>
+          </div>
+          ${activeMetricInfo === 'vol' ? `<div class="metric-pop"><strong>Definisi:</strong> ${METRIC_DEFS.vol.def}<br><span class="mono">Rumus: ${METRIC_DEFS.vol.formula}</span><br><strong>Eksklusi:</strong> ${METRIC_DEFS.vol.excl}</div>` : ''}
+          <div class="flex-between"><span class="kpi-val">${total}</span><span class="badge badge-ok">● 100% Utuh</span></div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Rasio atomik tanpa Averaging of Averages</div>
+        </div>
+      </div>
+
+      <!-- ZONA 2: VIEW SWITCHER (PRESERVE 5-SECOND RULE COGNITIVE BUDGET: MAX 3 CHARTS AT ONCE) -->
+      <div class="flex-between no-print" style="margin-top:0.9rem;">
+        <span class="kpi-label">Zona 2 — 4 Lensa Visualisasi Pure SVG (0 KB Library, Maks 3 Chart/Layar)</span>
+        <div class="pill-group" id="zone2Tabs" role="group" aria-label="Pilih Lensa Grafik">
+          <button type="button" class="btn ${currentZone2Mode === 'classic' ? 'active' : ''}" data-z2="classic">Fundamental Klasik (Line, Donut &lt;8, Histogram)</button>
+          <button type="button" class="btn ${currentZone2Mode === 'exec' ? 'active' : ''}" data-z2="exec">Eksekutif &amp; Diagnostik (Waterfall, Small Multiples, Box + Dots)</button>
+          <button type="button" class="btn ${currentZone2Mode === 'senior' ? 'active' : ''}" data-z2="senior">Senior Ops (Pareto 80/20, SPC Control, Forest 95% CI)</button>
+          <button type="button" class="btn ${currentZone2Mode === 'strategy' ? 'active' : ''}" data-z2="strategy">Strategi &amp; Alur (Funnel Bar, 100% Stacked, Bump Chart)</button>
+        </div>
+      </div>
+
+      ${currentZone2Mode === 'classic' ? `
+      <div class="chart-grid" style="margin-top:0.55rem;">
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">K1. Line + Area Tren Omzet Bulanan (Baseline 0, Anotasi &amp; Parsial MTD)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Line dan Area Chart Bulanan">
+            <line x1="28" y1="110" x2="295" y2="110" stroke="currentColor" stroke-opacity="0.35"/>
+            <path d="M 55 110 L 55 58 L 155 44 L 240 28 L 240 110 Z" fill="rgba(5,150,105,0.16)"/>
+            <polyline points="55,58 155,44 240,28" fill="none" stroke="#059669" stroke-width="2.5"/>
+            <line x1="240" y1="28" x2="285" y2="48" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <line x1="155" y1="16" x2="155" y2="110" stroke="#0284c7" stroke-dasharray="2 2"/>
+            <text x="155" y="13" text-anchor="middle" font-size="8" font-weight="700" fill="#0284c7">★ Rilis Otomasi SLA</text>
+            <circle cx="55" cy="58" r="4" fill="#059669"/><circle cx="155" cy="44" r="4" fill="#059669"/><circle cx="240" cy="28" r="4" fill="#059669"/><circle cx="285" cy="48" r="4" fill="#d97706"/>
+            <text x="55" y="124" text-anchor="middle" font-size="9" fill="currentColor">Jan</text>
+            <text x="155" y="124" text-anchor="middle" font-size="9" fill="currentColor">Feb</text>
+            <text x="240" y="124" text-anchor="middle" font-size="9" fill="currentColor">Mar</text>
+            <text x="285" y="124" text-anchor="middle" font-size="8.5" fill="#d97706">Apr (MTD)</text>
+            <text x="245" y="21" font-size="8.5" font-weight="700" fill="#059669">▲ Tren Positif</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">K2. Donut Chart 2D (&lt; 8 Kategori: 3 Status Order)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Donut Chart 3 Status Order">
+            <circle cx="95" cy="65" r="40" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+            <circle cx="95" cy="65" r="40" fill="none" stroke="#059669" stroke-width="14" stroke-dasharray="${dashDone.toFixed(1)} ${circ}" transform="rotate(-90 95 65)"/>
+            <circle cx="95" cy="65" r="40" fill="none" stroke="#d97706" stroke-width="14" stroke-dasharray="${dashPend.toFixed(1)} ${circ}" stroke-dashoffset="${(-dashDone).toFixed(1)}" transform="rotate(-90 95 65)"/>
+            <circle cx="95" cy="65" r="40" fill="none" stroke="#dc2626" stroke-width="14" stroke-dasharray="${dashRej.toFixed(1)} ${circ}" stroke-dashoffset="${(-(dashDone + dashPend)).toFixed(1)}" transform="rotate(-90 95 65)"/>
+            <text x="95" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" font-family="monospace">${rate}%</text>
+            <text x="160" y="45" font-size="9.5" font-weight="700" fill="#059669">● Selesai: ${completed} (${rate}%)</text>
+            <text x="160" y="67" font-size="9.5" font-weight="700" fill="#d97706">● Pending: ${pending} (${pendingRate}%)</text>
+            <text x="160" y="89" font-size="9.5" font-weight="700" fill="#dc2626">● Ditolak: ${rejected} (${rejectRate}%)</text>
+            <text x="160" y="110" font-size="8" fill="currentColor" opacity="0.75">Aturan: &lt; 8 kategori 2D, urut jam 12</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">K3. Histogram Sebaran SLA (Audit Skewness Sebelum Mean)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Histogram SLA">
+            <rect x="35" y="22" width="56" height="86" fill="#0284c7" stroke="#fff"/><text x="63" y="122" text-anchor="middle" font-size="8.5" fill="currentColor">≤20m (10)</text>
+            <rect x="91" y="54" width="56" height="54" fill="#0284c7" stroke="#fff"/><text x="119" y="122" text-anchor="middle" font-size="8.5" fill="currentColor">21-60m (5)</text>
+            <rect x="147" y="94" width="56" height="14" fill="#d97706" stroke="#fff"/><text x="175" y="122" text-anchor="middle" font-size="8.5" fill="#d97706">61-500m (2)</text>
+            <rect x="203" y="102" width="56" height="6" fill="#dc2626" stroke="#fff"/><text x="231" y="122" text-anchor="middle" font-size="8.5" fill="#dc2626">&gt;500m</text>
+            <text x="175" y="32" font-size="8.5" fill="#d97706" font-weight="700">Right-Skewed ➔ Pakai Median!</text>
+          </svg>
+        </div>
+      </div>` : currentZone2Mode === 'exec' ? `
+      <div class="chart-grid" style="margin-top:0.55rem;">
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">1. Waterfall Arus Nilai (Awal + Selesai − Pending/Ditolak)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Waterfall chart">
+            <rect x="20" y="35" width="44" height="75" fill="#64748b"/><text x="42" y="124" text-anchor="middle" font-size="9" fill="currentColor">Total</text>
+            <rect x="92" y="35" width="44" height="58" fill="#059669"/><text x="114" y="124" text-anchor="middle" font-size="9" fill="#059669">Selesai</text>
+            <rect x="164" y="93" width="44" height="17" fill="#dc2626"/><text x="186" y="124" text-anchor="middle" font-size="9" fill="#dc2626">-Ditolak</text>
+            <rect x="236" y="52" width="44" height="58" fill="#0284c7"/><text x="258" y="124" text-anchor="middle" font-size="9" fill="#0284c7">Bersih</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">2. Small Multiples per Unit (Klik untuk Cross-Filter!)</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
+            ${unitRates.map((u) => `
+              <button type="button" class="micro cross-unit-btn" data-unit="${u.unit}" style="text-align:center;cursor:pointer;">
+                <div style="font-size:0.74rem;font-weight:700;">${u.label}</div>
+                <div class="mono" style="font-size:1.1rem;font-weight:800;color:${u.pct < 70 ? 'var(--rose)' : 'var(--emerald)'};margin:0.2rem 0;">${u.pct < 70 ? '▼' : '▲'} ${u.pct}%</div>
+                <svg viewBox="0 0 100 10" style="width:100%;height:10px;"><rect x="0" y="0" width="100" height="10" rx="3" fill="#e2e8f0"/><rect x="0" y="0" width="${u.pct}" height="10" rx="3" fill="${u.pct < 70 ? '#dc2626' : '#059669'}"/></svg>
+                <div style="font-size:0.68rem;color:${u.count < 5 ? 'var(--amber)' : 'var(--text-muted)'};margin-top:0.2rem;font-weight:${u.count < 5 ? '700' : '400'};">n=${u.count}${u.count < 5 ? ' (Sampel Kecil)' : ''}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">3. Strip / Box Plot + Raw Dots SLA (Wilke 2019: Bimodal &amp; Outlier)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Box Plot dengan Titik Observasi Asli SLA">
+            <line x1="30" y1="60" x2="170" y2="60" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="30" y1="48" x2="30" y2="72" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="170" y1="48" x2="170" y2="72" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="65" y="40" width="75" height="40" fill="rgba(2,132,199,0.16)" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="95" y1="40" x2="95" y2="80" stroke="#059669" stroke-width="2.5"/>
+            <!-- Raw Dots Overlay -->
+            <circle cx="42" cy="54" r="3" fill="#0284c7"/><circle cx="54" cy="64" r="3" fill="#0284c7"/>
+            <circle cx="74" cy="49" r="3" fill="#059669"/><circle cx="83" cy="67" r="3" fill="#059669"/><circle cx="96" cy="57" r="3" fill="#059669"/>
+            <circle cx="114" cy="52" r="3" fill="#0284c7"/><circle cx="128" cy="66" r="3" fill="#0284c7"/><circle cx="152" cy="58" r="3" fill="#d97706"/>
+            <circle cx="245" cy="60" r="4.5" fill="#dc2626"/><circle cx="280" cy="60" r="4.5" fill="#dc2626"/>
+            <text x="102" y="102" text-anchor="middle" font-size="9" fill="currentColor">Median 19m • Raw Dots tampilkan n=${total}</text>
+            <text x="262" y="84" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">Outlier 380m &amp; 450m!</text>
+          </svg>
+        </div>
+      </div>` : currentZone2Mode === 'senior' ? `
+      <div class="chart-grid" style="margin-top:0.55rem;">
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">4. Pareto 80/20 Risiko Kegagalan per Unit</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Pareto 80/20 Chart">
+            <rect x="35" y="30" width="55" height="80" fill="#0284c7"/><text x="62" y="124" text-anchor="middle" font-size="9" fill="currentColor">Layanan (53%)</text>
+            <rect x="120" y="56" width="55" height="54" fill="#0284c7"/><text x="147" y="124" text-anchor="middle" font-size="9" fill="currentColor">Ops (89%)</text>
+            <rect x="205" y="92" width="55" height="18" fill="#94a3b8"/><text x="232" y="124" text-anchor="middle" font-size="9" fill="currentColor">Keu (100%)</text>
+            <polyline points="62,65 147,30 232,20" fill="none" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="20" y1="36" x2="290" y2="36" stroke="#dc2626" stroke-dasharray="3 2"/>
+            <text x="294" y="39" font-size="8.5" fill="#dc2626" font-weight="700">80%</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">5. SPC Control Chart SLA (Common vs Special Cause)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="SPC Control Chart">
+            <line x1="20" y1="28" x2="275" y2="28" stroke="#dc2626" stroke-dasharray="3 2"/>
+            <line x1="20" y1="78" x2="275" y2="78" stroke="#059669"/>
+            <line x1="20" y1="106" x2="275" y2="106" stroke="#dc2626" stroke-dasharray="3 2"/>
+            <polyline points="28,82 70,76 112,80 154,74 196,18 238,79" fill="none" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="196" cy="18" r="4.5" fill="#dc2626"/>
+            <text x="280" y="31" font-size="8" fill="#dc2626">UCL</text>
+            <text x="280" y="81" font-size="8" fill="#059669">CL</text>
+            <text x="280" y="109" font-size="8" fill="#dc2626">LCL</text>
+            <text x="150" y="125" text-anchor="middle" font-size="8.5" fill="#dc2626" font-weight="700">Order #117 (450m) melewati UCL ➔ Anomali Nyata!</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">6. Forest Plot A/B Experiment (95% Confidence Interval)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Forest 95% CI Plot">
+            <line x1="120" y1="16" x2="120" y2="104" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 2"/>
+            <line x1="80" y1="42" x2="175" y2="42" stroke="#d97706" stroke-width="2.5"/><circle cx="128" cy="42" r="4.5" fill="#d97706"/>
+            <text x="182" y="45" font-size="8.5" fill="#d97706">Sampel Kecil (Z=1.83, Noise)</text>
+            <line x1="145" y1="78" x2="230" y2="78" stroke="#059669" stroke-width="2.5"/><circle cx="188" cy="78" r="4.5" fill="#059669"/>
+            <text x="188" y="96" text-anchor="middle" font-size="8.5" fill="#059669" font-weight="700">Rollout Baru (+6.2% Lift Nyata)</text>
+            <text x="120" y="122" text-anchor="middle" font-size="8" fill="currentColor">0% Baseline</text>
+          </svg>
+        </div>
+      </div>` : `
+      <div class="chart-grid" style="margin-top:0.55rem;">
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">7. Left-Aligned Conversion Funnel Bar (View &rarr; Cart &rarr; Paid)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Left-Aligned Conversion Funnel Bar Chart">
+            <rect x="24" y="20" width="180" height="22" rx="4" fill="#0284c7"/>
+            <text x="210" y="34" font-size="8.5" font-weight="700" fill="currentColor">100% View (n=5)</text>
+            <rect x="24" y="54" width="108" height="22" rx="4" fill="#059669"/>
+            <text x="138" y="68" font-size="8.5" font-weight="700" fill="#059669">60% Cart (step 60%)</text>
+            <rect x="24" y="88" width="72" height="22" rx="4" fill="#059669"/>
+            <text x="102" y="102" font-size="8.5" font-weight="700" fill="#059669">40% Paid (step 66.7%)</text>
+            <text x="160" y="126" text-anchor="middle" font-size="8" fill="currentColor">Rata kiri jujur (bukan corong trapesium miring)</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">8. 100% Stacked Bar Komposisi Status per Unit (Knaflic)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="100% Stacked Bar Chart Komposisi Unit">
+            ${unitRates.map((u, idx) => {
+              const y = 20 + idx * 30;
+              const wDone = (u.pct / 100) * 190;
+              const wPend = (u.pendPct / 100) * 190;
+              const wRej = Math.max(0, 190 - wDone - wPend);
+              return `
+                <text x="18" y="${y + 13}" font-size="8.5" font-weight="700" fill="currentColor">${u.label}</text>
+                <rect x="88" y="${y}" width="${wDone.toFixed(1)}" height="18" fill="#059669"/>
+                <rect x="${(88 + wDone).toFixed(1)}" y="${y}" width="${wPend.toFixed(1)}" height="18" fill="#d97706"/>
+                <rect x="${(88 + wDone + wPend).toFixed(1)}" y="${y}" width="${wRej.toFixed(1)}" height="18" fill="#dc2626"/>
+                <text x="92" y="${y + 12}" font-size="7.5" font-weight="700" fill="#fff">${u.pct}%</text>
+              `;
+            }).join('')}
+            <text x="183" y="122" text-anchor="middle" font-size="8" fill="currentColor">Hijau: Selesai • Kuning: Pending • Merah: Ditolak</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="margin-bottom:0.45rem;">9. Bump Chart Pergeseran Peringkat Omzet (Jan &rarr; Feb &rarr; Mar)</div>
+          <svg class="viz" viewBox="0 0 320 135" role="img" aria-label="Bump Chart Pergeseran Peringkat Unit">
+            <polyline points="68,30 160,30 245,62" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+            <polyline points="68,62 160,62 245,30" fill="none" stroke="#059669" stroke-width="3.2"/>
+            <polyline points="68,94 160,94 245,94" fill="none" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="68" cy="62" r="4" fill="#059669"/><circle cx="160" cy="62" r="4" fill="#059669"/><circle cx="245" cy="30" r="4.5" fill="#059669"/>
+            <circle cx="68" cy="30" r="4" fill="#0284c7"/><circle cx="160" cy="30" r="4" fill="#0284c7"/><circle cx="245" cy="62" r="4" fill="#0284c7"/>
+            <text x="18" y="33" font-size="8.5" fill="#0284c7">#1 Keu</text><text x="252" y="33" font-size="8.5" font-weight="700" fill="#059669">#1 Ops (▲)</text>
+            <text x="18" y="65" font-size="8.5" font-weight="700" fill="#059669">#2 Ops</text><text x="252" y="65" font-size="8.5" fill="#0284c7">#2 Keu (▼)</text>
+            <text x="18" y="97" font-size="8.5" fill="#94a3b8">#3 Lyn</text><text x="252" y="97" font-size="8.5" fill="#94a3b8">#3 Lyn</text>
+            <text x="68" y="122" text-anchor="middle" font-size="8" fill="currentColor">Jan</text>
+            <text x="160" y="122" text-anchor="middle" font-size="8" fill="currentColor">Feb</text>
+            <text x="245" y="122" text-anchor="middle" font-size="8" fill="currentColor">Mar</text>
+          </svg>
+        </div>
+      </div>`}
+
+      <!-- ZONA 3: ACTIONABLE COMPACT TABLE (IN-MEMORY SEARCH < 0.1ms) -->
+      <div class="card" style="margin-top:0.9rem;">
+        <div class="flex-between" style="margin-bottom:0.65rem;">
+          <strong style="font-size:0.9rem;">Rincian Transaksi Aktif (${rows.length})</strong>
+          <input type="search" id="tableSearch" value="${searchQuery}" placeholder="Cari instan in-memory..." class="btn no-print" style="min-width:220px;text-align:left;">
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Unit</th><th>Bulan</th><th style="text-align:right;">Nilai</th><th style="text-align:right;">Durasi SLA</th><th>Status</th></tr>
+            </thead>
+            <tbody class="mono">
+              ${rows.map((r) => `
+                <tr>
+                  <td>#${r.id}</td>
+                  <td style="font-family:var(--font-sans);font-weight:600;">${r.label}</td>
+                  <td>${r.month}</td>
+                  <td style="text-align:right;">${formatRp(r.amount)}</td>
+                  <td style="text-align:right;color:${r.sla > 60 ? 'var(--rose)' : 'inherit'};font-weight:${r.sla > 60 ? '700' : '400'};">${r.sla} mnt</td>
+                  <td><span class="badge ${r.status === 'completed' ? 'badge-ok' : r.status === 'pending' ? 'badge-warn' : 'badge-bad'}">${r.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll('.cross-unit-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const u = btn.getAttribute('data-unit');
+        currentUnit = currentUnit === u ? 'all' : u;
+        syncButtons('#unitGroup', 'data-unit', currentUnit);
+        render();
+      });
+    });
+
+    document.querySelectorAll('.info-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-info');
+        activeMetricInfo = activeMetricInfo === key ? null : key;
+        render();
+      });
+    });
+
+    document.querySelectorAll('#zone2Tabs .btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentZone2Mode = btn.getAttribute('data-z2');
+        render();
+      });
+    });
+
+    const tSearch = document.getElementById('tableSearch');
+    if (tSearch) {
+      tSearch.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById('tableSearch');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+    }
+  }
+
+  function syncButtons(groupSel, attr, val) {
+    document.querySelectorAll(`${groupSel} .btn`).forEach((b) => {
+      b.classList.toggle('active', b.getAttribute(attr) === val);
+    });
+  }
+
+  document.querySelectorAll('#unitGroup .btn').forEach((b) => b.addEventListener('click', () => {
+    currentUnit = b.getAttribute('data-unit');
+    syncButtons('#unitGroup', 'data-unit', currentUnit);
+    render();
+  }));
+  document.querySelectorAll('#horizonGroup .btn').forEach((b) => b.addEventListener('click', () => {
+    currentHorizon = b.getAttribute('data-horizon');
+    syncButtons('#horizonGroup', 'data-horizon', currentHorizon);
+    render();
+  }));
+  document.querySelectorAll('#stateDemoGroup .btn').forEach((b) => b.addEventListener('click', () => {
+    currentVisualState = b.getAttribute('data-state');
+    syncButtons('#stateDemoGroup', 'data-state', currentVisualState);
+    render();
+  }));
+
+  // Client-side In-Memory CSV Export (UTF-8 BOM + CWE-1236 Formula Guard)
+  function sanitizeCsv(v) {
+    const s = String(v ?? '');
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const rows = getFilteredRows();
+    if (!rows.length) return;
+    const headers = ['ID', 'Unit', 'Bulan', 'Nilai', 'SLA_Menit', 'Status'];
+    const lines = [headers, ...rows.map((r) => [r.id, r.label, r.month, r.amount, r.sla, r.status])];
+    const csv = '\uFEFF' + lines.map((l) => l.map(sanitizeCsv).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `portfolio-dashboard-${currentHorizon}-${currentUnit}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
