@@ -25,8 +25,9 @@
 4. **Kata Kerja Manusiawi vs. Bahasa Robot/Brosur:**
    - Gunakan kata kerja nyata sehari-hari: **merapikan, mempercepat, memisahkan, menjaga, memangkas, memandu, memastikan**.
    - **Dilarang Keras (AI/Corporate Slop):** *passionate, hardworking, fast learner, synergy, leverage, cutting-edge, holistic, world-class, revolusioner, mengoptimalkan secara menyeluruh*.
-5. **Nada Hangat-Profesional (Humanis Tanpa Bertele-tele):**
+5. **Nada Hangat-Profesional & Baku (Humanis Tanpa Kasual):**
    - Tunjukkan dampak kerja bagi orang lain (staf keuangan, guru, santri, klien notaris, atau pengguna akhir), bukan sekadar memamerkan daftar teknologi.
+   - **Ramah awam bukan berarti kasual:** seluruh kalimat wajib tetap baku sesuai EYD V dan mematuhi [`.agents/rules/professional_language_invariants.md`](../../../rules/professional_language_invariants.md) (bebas kata percakapan, sapaan kasual, dan singkatan chat).
 
 ---
 
@@ -76,4 +77,5 @@ Sebelum menyimpan atau memublikasikan tulisan portofolio/CV, pastikan seluruh bu
 - [ ] **Pendek & Bernapas:** Kalimat rata-rata 12–20 kata; tidak ada paragraf padat > 3–4 baris.
 - [ ] **Istilah Teknis Terjembatani:** Setiap istilah teknis/akronim memiliki konteks manfaat yang jelas.
 - [ ] **Humanis & Bebas Klise:** Terasa ditulis oleh profesional nyata; nol kata klise (*passionate, synergy, dynamic, cutting-edge*).
+- [ ] **Baku & Non-Kasual:** Mematuhi EYD V dan [`.agents/rules/professional_language_invariants.md`](../../../rules/professional_language_invariants.md) (nol kata percakapan, nol sapaan kasual, nol *negative framing*).
 - [ ] **Selaras Lowongan (Jika Ada JD):** 5–10 kata kunci inti dari lowongan masuk secara natural ke kalimat bukti kerja tanpa merusak kelancaran baca.

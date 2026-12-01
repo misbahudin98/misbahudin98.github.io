@@ -18,3 +18,34 @@ assets/ttd_cropped.png
 assets/cv/Lamaran_*.pdf
 assets/cv/Surat_Lamaran_*.pdf
 tracker/applications.json
+
+# Local Tracker Backups & Sensitive/Private Application Archives
+tracker/applications.backup.json
+tracker/applications.json.tmp
+assets/cv/berkas.pdf
+assets/cv/Ijazah-*.pdf
+assets/cv/Transkrip_*.pdf
+assets/cv/CV Misbahudin - *.pdf
+assets/cv/cv new*.pdf
+assets/cv/Portofolio-Misbahudin-*.pdf
+assets/cv/SUdah dilamar/
+assets/cv/Advantage/
+assets/cv/Goedang9/
+assets/cv/Persi/
+assets/cv/SAK Connect/
+assets/cv/TBZ Industrial/
+assets/cv/Tri Kaya Parisuda/
+assets/cv/babylonush/
+assets/cv/bimabakery/
+assets/cv/CAE TEA TISANE/
+assets/cv/kerinci jaya/
+assets/cv/kharisma selaras/
+assets/cv/kopi semesta/
+assets/cv/prasetya husada/
+assets/cv/pt Serentak/
+assets/cv/tiga kru kita/
+assets/cv/src/Surat_Lamaran_*.html
+assets/cv/src/CV_Cashier_*.html
+assets/cv/src/CV_Staff_Produksi_*.html
+assets/cv/src/CV_Admin_Monitoring_*.html
+assets/cv/CV_Template_*.pdf

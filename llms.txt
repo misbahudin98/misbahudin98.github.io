@@ -2,19 +2,20 @@
 > Executive context file formatted under the standard llms.txt specification. Designed for LLMs, AI coding agents, and automated evaluators to ingest developer identity, technical stack, key projects, and agent skill governance without parsing raw DOM or running headless browsers.
 
 ## 👤 Developer Profile & Identity (SSoT)
-- **Full Name:** Misbahudin
-- **Professional Title:** Full Stack Developer & Systems Engineer
-- **Experience:** 3.5+ years of production experience in relational databases (MySQL 3NF), Laravel 13 backend APIs, modern Svelte 5 interfaces, enterprise ETL data migration (12,117 records, 0% loss), and IT/Network infrastructure (MikroTik RouterOS QoS & Centralized LAN Printer Sharing).
+- **Full Name:** Misbahudin, S.Tr.Kom.
+- **Professional Title:** Full Stack Developer & Systems Engineer (IT Operations, Database & Data Systems, Administrasi Operasional)
+- **Experience:** 4+ years of production experience in relational databases (MySQL 3NF), Laravel 13 backend APIs, modern Svelte 5 interfaces, enterprise ETL data migration (12,117 records, 0% loss), Microsoft Excel data modeling, and IT/Network infrastructure (MikroTik RouterOS QoS & Centralized LAN Printer Sharing).
 - **Location:** Kab. Malang, Jawa Timur, Indonesia (65162)
 - **Education:**
-  - Politeknik Negeri Malang (D4 Teknik Informatika | IPK 3.32 | 2016 - 2020)
+  - Politeknik Negeri Malang (D4 / Sarjana Terapan Setara S1 – Teknik Informatika | IPK 3.32 | 2016 - 2020)
   - SMKN 2 Singosari (Teknik Komputer dan Jaringan | 2013 - 2016)
-- **Availability:** Open for Hire / Available for Full-Time Software Engineer & High-Impact Contract Roles
+- **Availability:** Open for Hire / Available for Full-Time Software Engineer, Data Systems, IT Operations & Admin Roles
 - **Phone / WhatsApp:** [+62 822-3282-8065](https://wa.me/6282232828065)
 - **Email:** [misbah.udin@outlook.co.id](mailto:misbah.udin@outlook.co.id)
 - **LinkedIn:** [linkedin.com/in/misbahudin98](https://www.linkedin.com/in/misbahudin98/)
 - **GitHub:** [github.com/misbahudin98](https://github.com/misbahudin98)
 - **Direct Resume Download:** [CV_Misbahudin_Portofolio_Umum.pdf](./assets/cv/CV_Misbahudin_Portofolio_Umum.pdf) / [cv.pdf](cv.pdf)
+- **Standalone Portfolio PDF:** [Portofolio_Misbahudin_Terbaru.pdf](./assets/cv/Portofolio_Misbahudin_Terbaru.pdf)
 - **Live Portfolio (Canonical):** [https://misbahudin98.github.io/](https://misbahudin98.github.io/)
 
 ---
@@ -35,7 +36,7 @@
 - **Action:** Engineered 2-tier architecture using Laravel 13 Sanctum and Svelte 5 (Runes) with 6 canonical RBAC roles, automated register numbering (`NOT-YYYY-XXXX` / `PPAT-YYYY-XXXX`), Snapshot Deep-Copy service master templates, Kanban & 0–100% progress tracking, physical archive locator (Map, Box, Rack, Row), 15MB document upload/preview viewer (`salinan_minuta`, `persyaratan`, `berkas_tambahan`), dual-pocket ledger separating office honorarium from state tax/PNBP escrow (BPHTB, PPh Final, PNBP BPN/AHU/Fidusia with NTPN/Bapenda validation), A4 receipt/invoice printing, and CWE-1236-immune UTF-8 BOM CSV export.
 - **Impact:** 100% green test suite (121 automated tests, 1,148 assertions); 0 error / 0 a11y warning static build; ~65ms average latency (P99 < 150ms); zero discrepancy in tax escrow auditing; immune to Error 1040 on 25-connection MySQL limit (`L <= 0.16`, `SESSION_DRIVER=file`).
 - **Stack:** Laravel 13 Sanctum, Svelte 5 (Runes), Tailwind CSS v4, MySQL / SQLite WAL, 6-Role RBAC, Snapshot Deep-Copy, Dual-Pocket Escrow, NTPN Validation, PHPUnit.
-- **Repository:** [https://github.com/misbahudin98/notaris](https://github.com/misbahudin98/notaris)
+- **Repository:** Private Client System (Internal Production Architecture)
 
 ### 2. SIM-PQTM: Modul LTQ Tahfidz & Tahsin / Agenda Hafalan (yayasan-pqtm)
 - **Context:** Dedicated Quranic memorization & recitation tracking module (Lembaga Tahsin & Tahfidz Qur'an / LTQ) for Yayasan Pendidikan Qur'an Thaifah Manshurah (PQTM), managing daily halaqah agendas, tahsin/tahfidz journals, tasmi' examinations, and guardian monitoring.
@@ -44,30 +45,32 @@
 - **Stack:** Laravel 13 Sanctum, Svelte 5 (Runes), Tailwind CSS v4, MySQL / SQLite WAL, Halaqah & Badal Workflow, Tasmi' Dynamic Scoring, Portal Wali Santri, PHPUnit.
 - **Repository:** Private Client System (Internal Production Architecture)
 
-### 3. Twinnie Group: Ekosistem Web Layanan Kesehatan Integratif (twinnie-group)
+### 3. Ekosistem SIM, PPDB & HRIS 3 Kampus (Ar-Rohmah Putri IBS)
+- **Context:** Centralized student admission, academic master database, and HRIS workflow unifying 3 campuses (Baby School, TK, SD, SMP, SMA) at Ar-Rohmah Putri Islamic Boarding School, eliminating fragmented SQL and Excel records.
+- **Action:** Built secure RESTful API backend powered by Laravel Passport (OAuth 2.0) and normalized 3NF MySQL schema; executed automated ETL cleansing & migration of 12,117 legacy records; designed automated Virtual Account (VA) numbering format generation aligned with real manual bank VA numbers; built WhatsApp & Email notification gateways and digital HRIS approval forms (leave, study permits, contracts, status changes, termination).
+- **Impact:** 12,117 records migrated (9,312 students, 2,005 staff, 800 applicants) with 0% data loss; >10,000 active user accounts served; resolved all historical accounting vs public relations discrepancies.
+- **Stack:** Laravel Passport (OAuth 2.0), MySQL 3NF, 12,117 Data ETL, Automated VA Numbering Format, WA & Email Gateway, HRIS Digital.
+- **Repository:** Private Production System (3 Campuses)
+
+### 4. Pipeline ETL & Dashboard KPI Microsoft Excel
+- **Context:** End-to-end spreadsheet pipeline transforming raw multi-source transaction logs into executive financial KPI dashboards without altering source audit data.
+- **Action:** Engineered a 5-tab workbook using 100% standard Excel formulas (`1_Raw_Data_Mentah` → `2_Master_Referensi` Star Schema/3NF → `3_Data_Bersih_ETL` with `PROPER(TRIM(...))`, `VLOOKUP`, automated VA formatting, `COUNTIF` duplicate detection, Data Validation, Conditional Formatting → `4_Dashboard_Visual` with `SUMIFS`/`COUNTIFS`, Pivot Tables, and Charts).
+- **Impact:** Processed 60 raw logs into 55 valid records (91.7%), isolated 5 anomalies (3 duplicates, 2 invalid unit codes `UNT-99`), and reconciled Rp 742,600,000 realization and Rp 51,600,000 active receivables.
+- **Stack:** Microsoft Excel, VLOOKUP, SUMIFS / COUNTIFS, Pivot Table, Chart, Data Validation, Conditional Formatting.
+- **Live Interactive Showcase & Download:** [https://misbahudin98.github.io/#studi-kasus-excel](https://misbahudin98.github.io/#studi-kasus-excel) ([.xlsx](./assets/files/Portofolio_Data_Pipeline_Dashboard_Misbahudin.xlsx))
+
+### 5. Twinnie Group: Ekosistem Web Layanan Kesehatan Integratif (twinnie-group)
 - **Context:** High-performance web platform for integrative family healthcare in Malang Raya (Baby Spa, Traditional Chinese Medicine/Acupuncture, Psychology, and Sharia Partnership).
-- **Action:** Developed purely static, high-performance web architecture without heavy runtime server compilers, achieving sub-second load times (<1.0s), full WCAG 2.1 AA accessibility, and reactive WhatsApp booking deep-linking.
+- **Action:** Developed purely static, high-performance web architecture without heavy runtime server compilers, achieving sub-second load times (<1.0s), full WCAG 2.1 AA accessibility, JSON-LD Schema, and reactive WhatsApp booking deep-linking.
 - **Impact:** Sub-second First Contentful Paint (<1.0s) on mobile 4G networks; 100% zero silent failure booking flow; scalable static hosting with zero server licensing overhead.
-- **Stack:** Semantic HTML5, Modular Vanilla JS, Tailwind CSS, WCAG 2.1 AA, JSON-LD Schema.
-- **Live Platform:** [twinniegroup.com](https://twinniegroup.com) | **Repository:** [github.com/misbahudin98/twinnie-group](https://github.com/misbahudin98/twinnie-group)
+- **Stack:** Semantic HTML5, Modular Vanilla JS, Tailwind CSS, WCAG 2.1 AA, JSON-LD Schema, WhatsApp Booking.
+- **Live Platform:** [misbahudin98.github.io/twinnie-group](https://misbahudin98.github.io/twinnie-group/)
 
-### 4. Sistem Informasi PPDB Terpusat & Multi-Campus Notification Gateway
-- **Context:** Centralized new student admission platform spanning 5 educational tiers (Baby School, TK, SD, SMP, SMA) at Ar-Rohmah Putri.
-- **Action:** Built secure RESTful API backend powered by Laravel Passport (OAuth 2.0) and MySQL; designed automated WhatsApp & Email notification gateways for multi-stage verification and payment confirmation.
-- **Impact:** Scaled to manage >10,000 registered applicant & student accounts; 70% reduction in document verification latency; 99.8% notification gateway uptime.
-- **Stack:** Laravel Passport, OAuth 2.0, MySQL Schema, WhatsApp Gateway, SMTP Email.
-
-### 5. Buku Induk Santri & Pipeline Migrasi 12.117 Record (Zero Data Loss)
-- **Context:** Database modernization eliminating years of fragmented and conflicting student/staff records from legacy SQL and Excel dumps.
-- **Action:** Formulated automated ETL extraction, deduplication, and anomaly cleansing pipeline into a normalized 3NF MySQL schema based on NIS Yayasan (NISY).
-- **Impact:** 12,117 records (9,312 historical students, 800 applicants, 2,005 staff) migrated with 100% integrity (zero data loss); resolved all historical accounting and public relations record discrepancies.
-- **Stack:** ETL Scripting, Data Cleansing, MySQL 3NF, NISY Architecture.
-
-### 6. Aplikasi Kepegawaian & Digital Workflow Automation (SIM-SDM)
-- **Context:** Institutional HR lifecycle management digitizing paper-based bureaucracy for 2,005 active employees.
-- **Action:** Developed centralized web interface with digital forms and multi-level approval workflows for leave, study permits, status changes, contract renewals, and terminations.
-- **Impact:** 85% paperless HR operations; leave approval turnaround reduced to <24 hours.
-- **Stack:** PHP, jQuery, MySQL, Tailwind CSS, Digital Approval Engine.
+### 6. Job Application Tracker & Multi-Platform Messaging Hub (Open Source)
+- **Context:** End-to-end personal career & recruitment tracking web application managing job applications, salary/benefits extraction, distinct humanist outreach per platform, and 1-click sending.
+- **Action:** Built JSON + PHP 8 CRUD API (`tracker/api.php`) with `LocalStorage` offline fallback, safe public demo mode on GitHub Pages, Export/Import JSON, 5-platform humanist message modal (Email, WhatsApp, Glints, LinkedIn, Other), 1-click send buttons (WhatsApp, Outlook Web, Outlook App, Gmail), and Python PDF bundler (`merge-application-pdf.py`).
+- **Impact:** Unifies vacancy tracking, tailored outreach, and PDF packet assembly in a single lightweight zero-dependency dashboard.
+- **Live Demo:** [misbahudin98.github.io/tracker](https://misbahudin98.github.io/tracker/) | **Repository:** [github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker](https://github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker)
 
 ---
 
@@ -145,17 +148,19 @@ powershell -ExecutionPolicy Bypass -File ".agents/skills/portfolio-architect/scr
 - [`docs/cv_memory_ssot.md`](docs/cv_memory_ssot.md): Sanitized, Git-versioned CV Master Memory SSoT (career history, Notaris & Excel ETL details, education, and CV formatting rules; excludes NIK/SK/DOB).
 - [`tracker/index.html`](tracker/index.html): Interactive Job Application Tracker web dashboard (KPI metrics, search/filter, manual CRUD, platform message modal, Export/Import JSON, and 1-click WA/Outlook Web/App Outlook/Gmail send buttons).
 - [`tracker/api.php`](tracker/api.php): Local PHP REST endpoint syncing CRUD updates cleanly into `tracker/applications.json`.
-- [`tracker/applications.json`](tracker/applications.json): Structured JSON repository storing sequential application records (`APP-001`, etc.), benefits, contacts (`target_email`, `target_whatsapp`), and per-platform humanist messages.
-- [`assets/ttd_cropped.png`](assets/ttd_cropped.png): Cropped transparent signature asset automatically inserted when a job posting requires a formal Surat Lamaran.
-- [`assets/cv/CV_Misbahudin_Portofolio_Umum.pdf`](./assets/cv/CV_Misbahudin_Portofolio_Umum.pdf): Verified primary human ATS curriculum vitae available for direct download.
+- `tracker/applications.json` (gitignored, lokal pribadi): Structured JSON repository storing sequential application records (`APP-001`, etc.), benefits, contacts (`target_email`, `target_whatsapp`), and per-platform humanist messages.
+- `assets/ttd_cropped.png` (gitignored, lokal pribadi): Cropped transparent signature asset automatically inserted when a job posting requires a formal Surat Lamaran.
+- [`assets/cv/CV_Misbahudin_Portofolio_Umum.pdf`](./assets/cv/CV_Misbahudin_Portofolio_Umum.pdf): Verified primary human 2-page pure ATS curriculum vitae available for direct download.
+- [`assets/cv/Portofolio_Misbahudin_Terbaru.pdf`](./assets/cv/Portofolio_Misbahudin_Terbaru.pdf): Latest standalone visual & architectural portfolio document (PDF) synced with `index.html`.
 - [`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf): Supporting attachment packet appended strictly at the end of merged job-application PDFs.
-- [`cv.pdf`](cv.pdf): Root-level ATS curriculum vitae copy.
+- [`cv.pdf`](cv.pdf): Root-level 2-page pure ATS curriculum vitae copy.
 - [`README.md`](README.md): Comprehensive human documentation, layman-friendly job application workflow guide, and system runbook.
 - [`llms.txt`](llms.txt): This AI-accelerated index and executive summary file.
 - [`assets/`](assets/): Production screenshot & video artifacts (`irwan-baddu.png`, `irwan-baddu1.png`, `yayasan-pqtm.jpg`, `yayasan-pesantren.jpg`, `ppdb.jpg`, `santri.png`, `sdm1.png`, `smk-taruna-bhakti.jpeg`, `smk-taruna-bhakti.mp4`, `taruna-bhakti-2.jpeg`, `arrohmah.jpeg`, `arrohmah1.jpeg`, `arrohmah2.jpeg`, `twinnie-group.jpg`).
 - [`netlify.toml`](netlify.toml): Security headers, cache policies, and Netlify deployment configuration.
 - [`docs/etl_data_engineering_vs_data_analysis.md`](docs/etl_data_engineering_vs_data_analysis.md): Master architectural whitepaper on ETL dual-perspective: Data Engineering vs Data Analysis.
 - [`.agents/rules/portfolio_invariants.md`](.agents/rules/portfolio_invariants.md): Hard invariants for web portfolio (ATS, GSAP, Parallax, Plain Language ISO 24495-1, WCAG 2.2 AA).
+- [`.agents/rules/professional_language_invariants.md`](.agents/rules/professional_language_invariants.md): Cross-cutting invariants enforcing formal-natural Indonesian (EYD V), zero casual/slang wording, and zero negative framing.
 - [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md): Reactive rules for `@lamaran`/`@apply` intake, signature placement, PDF merging, and tracker persistence.
 - [`.agents/rules/skill_governance.md`](.agents/rules/skill_governance.md): Absolute constitution governing skill boundaries and zero collision.
 - [`.agents/skills/job-application-tracker/SKILL.md`](.agents/skills/job-application-tracker/SKILL.md): Runbook for end-to-end job application drafting, PDF merging, and JSON tracking.

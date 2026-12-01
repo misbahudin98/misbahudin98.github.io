@@ -33,10 +33,23 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
+    $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (!in_array($remoteAddr, ['127.0.0.1', '::1'], true)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'Akses tulis hanya diizinkan dari lingkungan lokal (localhost).']);
+        exit;
+    }
+
     $body = file_get_contents('php://input');
     if ($body === false || trim($body) === '') {
         http_response_code(400);
         echo json_encode(['ok' => false, 'error' => 'Payload JSON kosong.']);
+        exit;
+    }
+
+    if (strlen($body) > 5 * 1024 * 1024) {
+        http_response_code(413);
+        echo json_encode(['ok' => false, 'error' => 'Ukuran payload JSON melebihi batas maksimal 5 MB.']);
         exit;
     }
 
@@ -60,11 +73,24 @@ if ($method === 'POST') {
         exit;
     }
 
-    $written = file_put_contents($jsonFile, $encoded . PHP_EOL, LOCK_EX);
-    if ($written === false) {
-        http_response_code(500);
-        echo json_encode(['ok' => false, 'error' => 'Gagal menulis ke applications.json.']);
-        exit;
+    $content = $encoded . PHP_EOL;
+    if (file_exists($jsonFile) && filesize($jsonFile) > 0) {
+        $backupFile = __DIR__ . DIRECTORY_SEPARATOR . 'applications.backup.json';
+        @copy($jsonFile, $backupFile);
+    }
+
+    $tmpFile = __DIR__ . DIRECTORY_SEPARATOR . 'applications.json.tmp';
+    $written = file_put_contents($tmpFile, $content, LOCK_EX);
+    if ($written === false || !@rename($tmpFile, $jsonFile)) {
+        if (file_exists($tmpFile)) {
+            @unlink($tmpFile);
+        }
+        $fallbackWritten = file_put_contents($jsonFile, $content, LOCK_EX);
+        if ($fallbackWritten === false) {
+            http_response_code(500);
+            echo json_encode(['ok' => false, 'error' => 'Gagal menulis ke applications.json.']);
+            exit;
+        }
     }
 
     echo json_encode(['ok' => true, 'updated_at' => $payload['updated_at'], 'count' => count($payload['applications'])]);

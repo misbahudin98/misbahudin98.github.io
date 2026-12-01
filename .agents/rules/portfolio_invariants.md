@@ -90,7 +90,7 @@ Setiap perubahan kode portofolio harus lolos uji:
 1. `audit-portfolio.ps1` menghasilkan skor **Tier 1 (≥ 85/100)**.
 2. Print preview (`Ctrl + P`) menampilkan tata letak resume yang rapi, bersih, dan hemat kertas.
 3. Tidak ada error di console browser saat transisi ScrollTrigger berlangsung.
-4. **SSoT Documentation Sync:** `design.md`, `README.md`, dan `llms.txt` wajib selalu sinkron dengan arsitektur visual aktual pada `index.html` serta URL kanonikal `https://misbahudin98.github.io/`.
+4. **SSoT Documentation Sync:** `design.md`, `README.md`, `llms.txt`, dan `docs/cv_memory_ssot.md` wajib selalu sinkron dengan arsitektur visual dan isi aktual pada `index.html` serta URL kanonikal `https://misbahudin98.github.io/`.
 
 ---
 
@@ -131,3 +131,5 @@ Setiap perubahan kode portofolio harus lolos uji:
    - Batasi maksimal **2 istilah teknis per kalimat**; dilarang melakukan *keyword stuffing* (menjejalkan kata kunci hingga kalimat kaku atau tidak masuk akal).
 5. **Uji Baca Pembaca Awam (*5-Second Comprehension Gate*):**
    - Jika pembaca non-IT harus membaca ulang sebuah kalimat dua kali untuk menangkap inti maknanya, kalimat tersebut wajib dipecah atau disederhanakan.
+6. **Baku & Non-Kasual (Kepatuhan `professional_language_invariants.md`):**
+   - Bahasa lugas dan ramah awam wajib tetap baku sesuai EYD V; dilarang memakai kata percakapan, sapaan kasual, singkatan chat, atau slang di seluruh teks portofolio dan CV (rujuk `.agents/rules/professional_language_invariants.md`).

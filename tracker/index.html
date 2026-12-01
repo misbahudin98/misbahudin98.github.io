@@ -153,6 +153,9 @@
         </select>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-templates" type="button" class="px-3.5 py-2 rounded-md border border-navy/40 bg-surface text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
+          Template Pesan &amp; Surat
+        </button>
         <button id="btn-add" type="button" class="px-4 py-2 rounded-md bg-navy text-white text-xs font-semibold hover:bg-ink transition-colors">
           + Tambah Lamaran
         </button>
@@ -323,6 +326,21 @@
           </div>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="f-work-days" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Hari Kerja</label>
+            <input id="f-work-days" type="text" placeholder="Senin - Jumat / 6 Hari Kerja" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
+          </div>
+          <div>
+            <label for="f-work-hours" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Jam Kerja</label>
+            <input id="f-work-hours" type="text" placeholder="08.00 - 17.00 WIB / Shift" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
+          </div>
+          <div>
+            <label for="f-placement" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Penempatan</label>
+            <input id="f-placement" type="text" placeholder="Kantor Pusat Malang / WFO" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="f-channel" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Platform Utama</label>
@@ -385,7 +403,24 @@
         </div>
 
         <div class="pt-2 border-t border-hairline space-y-3">
-          <p class="font-mono text-xs font-bold text-navy uppercase">Pesan Terpisah Per Platform</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-mono text-xs font-bold text-navy uppercase">Pesan Terpisah Per Platform</p>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="f-tpl-role" aria-label="Pilih template posisi" class="px-2.5 py-1.5 rounded border border-hairline bg-surface font-mono text-[11px] font-semibold text-ink">
+                <option value="programmer">Template: Programmer</option>
+                <option value="admin">Template: Admin (Anti-Overqualified)</option>
+              </select>
+              <button id="btn-form-fill-tpl" type="button" class="px-2.5 py-1.5 rounded bg-navy text-white font-mono text-[11px] font-semibold hover:bg-ink">
+                Isi 5 Pesan Otomatis
+              </button>
+              <button id="btn-form-print-surat" type="button" class="px-2.5 py-1.5 rounded border border-copper/50 bg-amber-50 font-mono text-[11px] font-semibold text-copper hover:bg-amber-100">
+                Cetak Surat Lamaran (TTD)
+              </button>
+              <button id="btn-form-open-tpl" type="button" class="px-2.5 py-1.5 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-navy hover:border-navy">
+                Pratinjau Modal Template
+              </button>
+            </div>
+          </div>
           <div>
             <label for="f-email-sub" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Subjek Email</label>
             <input id="f-email-sub" type="text" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-xs text-ink" />
@@ -419,6 +454,95 @@
           <button type="submit" class="px-5 py-2 rounded-md bg-navy text-white text-xs font-semibold hover:bg-ink">Simpan Lamaran</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- REUSABLE TEMPLATE MODAL (OFFLINE / HEMAT TOKEN) -->
+  <div id="template-modal" role="dialog" aria-modal="true" aria-labelledby="template-modal-title" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-ink/75 backdrop-blur-xs">
+    <div class="bg-paper border border-hairline rounded-md shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-surface border-b border-hairline flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <span class="font-mono text-[10.5px] font-semibold text-copper uppercase tracking-wider">Mode Offline Hemat Token &middot; Profesional Baku-Hangat (EYD V)</span>
+          <h2 id="template-modal-title" class="text-base sm:text-lg font-bold text-ink truncate">Template Pesan &amp; Surat Lamaran Siap Pakai</h2>
+        </div>
+        <button id="template-modal-close" type="button" aria-label="Tutup modal template" class="p-2 rounded-md border border-hairline bg-paper text-ink hover:border-navy">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Role Switch & Quick-Fill Variables -->
+      <div class="px-5 py-3.5 bg-surface border-b border-hairline space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-md border border-hairline bg-paper p-1 gap-1" role="group" aria-label="Pilih posisi template">
+            <button type="button" data-tpl-role="programmer" class="tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-semibold bg-navy text-white">Programmer</button>
+            <button type="button" data-tpl-role="admin" class="tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-medium text-slateMuted hover:text-ink">Admin (Anti-Overqualified)</button>
+          </div>
+          <button id="btn-tpl-reset" type="button" class="px-2.5 py-1.5 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-slateMuted hover:text-ink hover:border-navy">Reset Isian</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div>
+            <label for="tpl-company" class="block font-mono text-[10px] font-semibold uppercase text-slateMuted mb-1">Nama Perusahaan</label>
+            <input id="tpl-company" type="text" placeholder="PT Contoh Nusantara" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/60 text-xs text-ink" />
+          </div>
+          <div>
+            <label for="tpl-position" class="block font-mono text-[10px] font-semibold uppercase text-slateMuted mb-1">Nama Posisi</label>
+            <input id="tpl-position" type="text" placeholder="Full Stack / Staf Admin" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/60 text-xs text-ink" />
+          </div>
+          <div>
+            <label for="tpl-source" class="block font-mono text-[10px] font-semibold uppercase text-slateMuted mb-1">Sumber Info</label>
+            <input id="tpl-source" type="text" placeholder="Glints / LinkedIn" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/60 text-xs text-ink" />
+          </div>
+          <div>
+            <label for="tpl-location" class="block font-mono text-[10px] font-semibold uppercase text-slateMuted mb-1">Kota / Penempatan</label>
+            <input id="tpl-location" type="text" placeholder="Malang" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/60 text-xs text-ink" />
+          </div>
+          <div>
+            <label for="tpl-hrd" class="block font-mono text-[10px] font-semibold uppercase text-slateMuted mb-1">Sapaan Narahubung</label>
+            <input id="tpl-hrd" type="text" placeholder="Bapak/Ibu Tim Rekrutmen" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/60 text-xs text-ink" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Channel Sub-Tabs -->
+      <div class="px-5 pt-3 bg-surface border-b border-hairline flex flex-wrap gap-1.5" role="tablist">
+        <button type="button" data-tpl-channel="email" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-semibold border border-b-0 border-hairline bg-paper text-navy">Email</button>
+        <button type="button" data-tpl-channel="whatsapp" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">WhatsApp</button>
+        <button type="button" data-tpl-channel="glints" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Chat Glints</button>
+        <button type="button" data-tpl-channel="surat" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Surat Lamaran</button>
+      </div>
+
+      <!-- Preview Body -->
+      <div class="p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div id="tpl-subject-wrap" class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-semibold uppercase text-slateMuted">Subjek Email</span>
+            <button id="btn-tpl-copy-subject" type="button" class="px-2.5 py-1 rounded border border-hairline bg-surface font-mono text-[11px] font-semibold text-navy hover:border-navy">Salin Subjek</button>
+          </div>
+          <div id="tpl-subject-box" class="bg-surface border border-hairline rounded-md p-3 font-mono text-xs text-ink select-all"></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="tpl-body-label" class="font-mono text-[11px] font-semibold uppercase text-slateMuted">Isi Template Siap Salin</span>
+            <button id="btn-tpl-copy-body" type="button" class="px-3 py-1 rounded bg-navy text-white font-mono text-[11px] font-semibold hover:bg-ink">Salin Teks</button>
+          </div>
+          <pre id="tpl-body-box" class="bg-surface border border-hairline rounded-md p-4 text-xs sm:text-[13px] text-ink whitespace-pre-wrap font-sans leading-relaxed select-all"></pre>
+        </div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="px-5 py-3.5 bg-surface border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+        <span class="font-mono text-[10.5px] text-slateMuted">Tips: Tambahkan 1-2 kata kunci persis dari poster lowongan sebelum mengirim.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-tpl-print-surat" type="button" class="hidden px-3.5 py-2 rounded-md border border-copper/50 bg-amber-50 font-mono text-xs font-semibold text-copper hover:bg-amber-100">
+            Cetak / Simpan PDF (TTD)
+          </button>
+          <button id="btn-tpl-apply-form" type="button" class="px-4 py-2 rounded-md bg-navy text-white text-xs font-semibold hover:bg-ink">
+            Gunakan ke Form Tambah Lamaran
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -494,65 +618,91 @@
           .replace(/"/g, '&quot;');
       }
 
+      function normalizeApplication(a) {
+        if (!a || typeof a !== 'object') return a;
+        if (!a.created_at && a.date) a.created_at = a.date;
+        if (!a.salary_range && a.salary) a.salary_range = a.salary;
+        if (!a.primary_channel && a.source_platform) a.primary_channel = a.source_platform;
+        if (!a.target_contact && a.source_contact) a.target_contact = a.source_contact;
+        if (typeof a.merged_pdf === 'undefined' && a.pdf_path) a.merged_pdf = a.pdf_path === '#' ? '' : a.pdf_path;
+        if (a.messages && !a.messages.email && (a.messages.email_subject || a.messages.email_body)) {
+          a.messages.email = {
+            subject: a.messages.email_subject || '',
+            body: a.messages.email_body || ''
+          };
+        }
+        return a;
+      }
+
       function createPublicDemoData() {
         return {
-          version: '1.0',
+          schema_version: '1.0',
           updated_at: '2026-11-27T00:00:00+07:00',
           owner: 'Misbahudin, S.Tr.Kom. (Mode Demo Publik)',
           portfolio_url: 'https://misbahudin98.github.io/',
           applications: [
             {
               id: 'DEMO-001',
-              date: '2026-11-25',
+              created_at: '2026-11-25',
+              applied_at: '',
               company: 'PT Contoh Nusantara Digital (Demo)',
               position: 'IT Operations & Data Support',
               location: 'Malang / Hybrid',
-              work_type: 'Hybrid',
-              salary: 'Rp 5.500.000 - Rp 6.500.000 (Simulasi)',
+              work_days: 'Senin - Jumat',
+              work_hours: '08.00 - 17.00 WIB',
+              placement: 'Kantor Pusat Malang (Hybrid)',
+              salary_range: 'Rp 5.500.000 - Rp 6.500.000 (Simulasi)',
               benefits: ['BPJS Kesehatan & Ketenagakerjaan', 'Tunjangan Makan & Transport', 'Lingkungan Kerja Kolaboratif'],
-              source_platform: 'Email',
-              source_contact: 'Portal Karir Perusahaan (Data Contoh)',
+              primary_channel: 'Email',
               target_email: 'hrd@contoh-perusahaan.id',
               target_whatsapp: '+62 812-0000-0000',
+              target_contact: 'Portal Karir Perusahaan (Data Contoh)',
               status: 'Siap Kirim',
               required_docs: ['CV ATS', 'Surat Lamaran Bertanda Tangan', 'Berkas Pendukung'],
               filename_rule: 'Nama_Posisi_Perusahaan.pdf',
               keywords: ['IT Support', 'Excel ETL', 'MySQL', 'MikroTik', 'Administrasi'],
-              pdf_path: '#',
-              notes: 'Ini adalah data contoh aman untuk demo publik di GitHub Pages. Data asli lokal dilindungi .gitignore.',
+              merged_pdf: '',
+              notes: 'Data contoh aman untuk demo publik di GitHub Pages. Data asli lokal dilindungi .gitignore.',
               messages: {
-                email_subject: 'Lamaran Pekerjaan IT Operations & Data Support - Misbahudin',
-                email_body: 'Yth. Bapak/Ibu Tim Rekrutmen PT Contoh Nusantara Digital,\n\nPerkenalkan saya Misbahudin, lulusan D4 Teknik Informatika Politeknik Negeri Malang dengan pengalaman 3,5+ tahun di bidang IT Operations, pengolahan data Excel, dan pengelolaan sistem informasi.\n\nMelalui email ini saya melampirkan CV dan berkas pendukung sesuai ketentuan. Ringkasan proyek juga dapat dilihat di https://misbahudin98.github.io/.\n\nTerima kasih atas waktu dan kesempatannya.\n\nHormat saya,\nMisbahudin',
-                whatsapp: 'Selamat pagi Bapak/Ibu, perkenalkan saya Misbahudin. Izin konfirmasi, saya telah mengirimkan lamaran dan berkas PDF untuk posisi IT Operations & Data Support melalui email perusahaan. Terima kasih banyak atas waktunya.',
-                glints: 'Halo tim rekrutmen, saya tertarik bergabung sebagai IT Operations & Data Support. Berpengalaman lebih dari 3,5 tahun menangani operasional IT, migrasi 12.117 data tanpa data loss, serta Excel KPI dashboard.',
-                linkedin: 'Halo Bapak/Ibu Rekruter, saya Misbahudin. Saya baru saja mengajukan lamaran untuk posisi IT Operations & Data Support dan melampirkan CV serta portofolio kerja di https://misbahudin98.github.io/.',
-                other: 'Mengajukan lamaran untuk posisi IT Operations & Data Support dengan lampiran CV & berkas pendukung dalam 1 file PDF.'
+                email: {
+                  subject: 'Lamaran Pekerjaan IT Operations & Data Support - Misbahudin',
+                  body: 'Yth. Bapak/Ibu Tim Rekrutmen PT Contoh Nusantara Digital,\n\nPerkenalkan, saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang IT Operations, pengolahan data Microsoft Excel, dan pengelolaan sistem informasi.\n\nMelalui email ini saya melampirkan CV dan berkas pendukung sesuai ketentuan. Ringkasan proyek juga dapat ditinjau melalui https://misbahudin98.github.io/.\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+                },
+                whatsapp: 'Selamat pagi Bapak/Ibu, mohon maaf mengganggu waktunya. Saya Misbahudin, izin mengonfirmasi bahwa saya telah mengirimkan berkas lamaran untuk posisi IT Operations & Data Support melalui email resmi perusahaan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+                glints: 'Selamat siang Bapak/Ibu Tim Rekrutmen. Saya Misbahudin, tertarik melamar posisi IT Operations & Data Support. Berpengalaman lebih dari 4 tahun menangani operasional IT, migrasi 12.117 data tanpa kehilangan data, serta penyusunan dashboard KPI Microsoft Excel.',
+                linkedin: 'Selamat siang Bapak/Ibu Tim Rekrutmen. Saya Misbahudin, telah mengajukan lamaran untuk posisi IT Operations & Data Support serta melampirkan CV dan portofolio kerja di https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
+                other: 'Mengajukan lamaran untuk posisi IT Operations & Data Support dengan lampiran CV dan berkas pendukung dalam satu berkas PDF.'
               }
             },
             {
               id: 'DEMO-002',
-              date: '2026-11-26',
+              created_at: '2026-11-26',
+              applied_at: '2026-11-26',
               company: 'CV Karya Sistem Mandiri (Demo)',
               position: 'Full Stack Web Developer (Laravel)',
               location: 'Surabaya / Remote',
-              work_type: 'Remote',
-              salary: 'Rp 7.000.000 - Rp 9.000.000 (Simulasi)',
-              benefits: ['Remote Work Allowance', 'Bonus Kinerja Proyek', 'Flexible Hours'],
-              source_platform: 'LinkedIn',
-              source_contact: 'https://www.linkedin.com/jobs/',
+              work_days: 'Senin - Jumat',
+              work_hours: '09.00 - 17.00 WIB (Fleksibel)',
+              placement: 'Remote (Indonesia)',
+              salary_range: 'Rp 7.000.000 - Rp 9.000.000 (Simulasi)',
+              benefits: ['Tunjangan Kerja Jarak Jauh', 'Bonus Kinerja Proyek', 'Jam Kerja Fleksibel'],
+              primary_channel: 'LinkedIn',
               target_email: 'talent@contoh-karya.id',
               target_whatsapp: '+62 813-0000-0000',
+              target_contact: 'https://www.linkedin.com/jobs/',
               status: 'Wawancara',
               required_docs: ['CV ATS', 'Portofolio Web'],
               filename_rule: 'CV_FullStack_Misbahudin.pdf',
               keywords: ['Laravel', 'Svelte', 'MySQL 3NF', 'PHPUnit', 'REST API'],
-              pdf_path: '#',
+              merged_pdf: '',
               notes: 'Contoh catatan lamaran tahap wawancara. Anda dapat mencoba Tambah, Edit, Hapus, Filter, maupun tombol Kirim WA/Outlook/Gmail.',
               messages: {
-                email_subject: 'Lamaran Full Stack Web Developer - Misbahudin',
-                email_body: 'Yth. Tim Engineering & HR CV Karya Sistem Mandiri,\n\nSaya Misbahudin, pengembang web berbasis Laravel dan Svelte dengan pengalaman membangun sistem informasi notaris/escrow, portal PPDB multi-kampus, dan 250+ pengujian otomatis PHPUnit.\n\nDetail proyek dapat ditinjau di https://misbahudin98.github.io/.\n\nSalam hangat,\nMisbahudin',
-                whatsapp: 'Halo Bapak/Ibu HR, saya Misbahudin yang melamar posisi Full Stack Web Developer via LinkedIn. Terima kasih atas responsnya, saya siap mengikuti sesi wawancara sesuai jadwal.',
-                glints: 'Pengembang Laravel & Svelte berpengalaman membangun arsitektur database MySQL 3NF dan pengujian otomatis PHPUnit.',
+                email: {
+                  subject: 'Lamaran Full Stack Web Developer - Misbahudin',
+                  body: 'Yth. Tim Engineering dan HRD CV Karya Sistem Mandiri,\n\nSaya Misbahudin, pengembang web berbasis Laravel dan Svelte dengan pengalaman membangun sistem informasi notaris/escrow, portal PPDB multi-kampus, serta 250+ pengujian otomatis PHPUnit.\n\nDetail proyek dapat ditinjau melalui https://misbahudin98.github.io/.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+                },
+                whatsapp: 'Selamat siang Bapak/Ibu Tim Rekrutmen, saya Misbahudin yang melamar posisi Full Stack Web Developer melalui LinkedIn. Terima kasih atas responsnya, saya siap mengikuti sesi wawancara sesuai jadwal yang ditentukan.',
+                glints: 'Selamat siang Bapak/Ibu Tim Rekrutmen. Saya pengembang Laravel dan Svelte yang berpengalaman membangun arsitektur basis data MySQL 3NF serta pengujian otomatis PHPUnit, dan siap mengikuti tahap wawancara.',
                 linkedin: 'Terima kasih atas kesempatannya, Bapak/Ibu. Berikut tautan ringkas studi kasus web saya: https://misbahudin98.github.io/.',
                 other: 'Lamaran tahap wawancara posisi Full Stack Web Developer.'
               }
@@ -618,6 +768,9 @@
               });
           })
           .finally(function () {
+            if (store && Array.isArray(store.applications)) {
+              store.applications = store.applications.map(normalizeApplication);
+            }
             renderAll();
           });
       }
@@ -704,7 +857,7 @@
           if (chFilter && a.primary_channel !== chFilter) return false;
           if (!q) return true;
           var hay = [
-            a.id, a.company, a.position, a.location, a.notes,
+            a.id, a.company, a.position, a.location, a.placement, a.work_days, a.work_hours, a.notes,
             (a.keywords || []).join(' '), (a.benefits || []).join(' '),
             a.target_email, a.target_whatsapp, a.target_contact
           ].join(' ').toLowerCase();
@@ -732,6 +885,23 @@
           }).join('');
 
           var stClass = statusStyles[a.status] || statusStyles['Draft'];
+          var followUpDays = getFollowUpDays(a);
+          var followUpBadge = followUpDays >= 7
+            ? '<div class="mt-1.5 inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300 font-mono text-[10px] font-semibold">Perlu Follow-up (H+' + followUpDays + ')</div>'
+            : '';
+          var hasEmail = !!getEmailTarget(a);
+          var hasWa = !!normalizeWaDigits(a.target_whatsapp || a.target_contact || '');
+          var waBtnCls = hasWa
+            ? 'px-2.5 py-1 rounded bg-emerald-700 text-white font-semibold hover:bg-emerald-800'
+            : 'px-2.5 py-1 rounded bg-emerald-700 text-white font-semibold hover:bg-emerald-800 opacity-60';
+          var waBtnTitle = hasWa
+            ? 'Buka WhatsApp dengan pesan siap kirim'
+            : 'Nomor WhatsApp tujuan belum diisi (pilih kontak secara manual di WhatsApp)';
+          var emailClsSuffix = hasEmail ? '' : ' opacity-60';
+          var emailTitleNote = hasEmail ? '' : ' (Email tujuan belum diisi — membuka draf tanpa penerima)';
+          var scheduleParts = [];
+          if (a.work_days) scheduleParts.push('Hari Kerja: ' + escapeHtml(a.work_days));
+          if (a.work_hours) scheduleParts.push('Jam Kerja: ' + escapeHtml(a.work_hours));
           var pdfCell = a.merged_pdf
             ? '<a href="' + escapeHtml(a.merged_pdf) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-navy hover:border-navy">Buka PDF &nearr;</a>'
             : '<span class="font-mono text-[11px] text-slateMuted">Belum ada</span>';
@@ -744,6 +914,8 @@
             '<td class="py-3.5 px-4 min-w-[230px]">' +
               '<div class="font-bold text-ink">' + escapeHtml(a.company) + '</div>' +
               '<div class="text-xs font-semibold text-navy mt-0.5">' + escapeHtml(a.position) + (a.location ? ' &middot; ' + escapeHtml(a.location) : '') + '</div>' +
+              (a.placement ? '<div class="text-[11px] text-slateMuted mt-0.5">Penempatan: ' + escapeHtml(a.placement) + '</div>' : '') +
+              (scheduleParts.length ? '<div class="font-mono text-[11px] text-slateMuted mt-0.5">' + scheduleParts.join(' &middot; ') + '</div>' : '') +
               (a.salary_range ? '<div class="font-mono text-[11px] text-slateMuted mt-1">Gaji: ' + escapeHtml(a.salary_range) + '</div>' : '') +
               ((a.benefits && a.benefits.length) ? '<div class="text-[11px] text-emerald-800 mt-0.5">Fasilitas: ' + escapeHtml(a.benefits.join(', ')) + '</div>' : '') +
             '</td>' +
@@ -755,14 +927,15 @@
             '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap">' +
               '<select data-action="status" data-id="' + escapeHtml(a.id) + '" aria-label="Ubah status ' + escapeHtml(a.id) + '" class="px-2 py-1 rounded border font-mono text-[11px] font-semibold ' + stClass + '">' + statusOpts + '</select>' +
+              followUpBadge +
             '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap">' + pdfCell + '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap text-right">' +
               '<div class="inline-flex flex-wrap justify-end items-center gap-1.5 font-mono text-[11px]">' +
-                '<a href="' + escapeHtml(buildWaUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-semibold hover:bg-emerald-800" title="Buka WhatsApp dengan pesan siap kirim">Kirim WA</a>' +
-                '<a href="' + escapeHtml(buildOutlookWebUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim">Outlook Web</a>' +
-                '<a href="' + escapeHtml(buildMailtoUrl(a)) + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100" title="Buka aplikasi Outlook / Mail bawaan laptop">App Outlook</a>' +
-                '<a href="' + escapeHtml(buildGmailUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800" title="Buka Gmail Web">Gmail</a>' +
+                '<a href="' + escapeHtml(buildWaUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
+                '<a href="' + escapeHtml(buildOutlookWebUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
+                '<a href="' + escapeHtml(buildMailtoUrl(a)) + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
+                '<a href="' + escapeHtml(buildGmailUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
                 '<button type="button" data-action="view" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded bg-navy text-white font-semibold hover:bg-ink">Pesan</button>' +
                 '<button type="button" data-action="edit" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded border border-hairline bg-paper text-ink hover:border-navy">Edit</button>' +
                 '<button type="button" data-action="delete" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-100">Hapus</button>' +
@@ -776,6 +949,17 @@
       function renderAll() {
         renderDashboard();
         renderTable();
+      }
+
+      function getFollowUpDays(app) {
+        if (!app || app.status !== 'Terkirim' || !app.applied_at) return 0;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(app.applied_at).trim());
+        if (!m) return 0;
+        var applied = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = Math.floor((today.getTime() - applied.getTime()) / 86400000);
+        return diff > 0 ? diff : 0;
       }
 
       function findApp(id) {
@@ -856,12 +1040,31 @@
             : '<span class="font-mono text-xs text-slateMuted">Belum digabung</span>') +
           '</div>';
 
-        document.getElementById('btn-send-outlook-web').href = buildOutlookWebUrl(app);
-        document.getElementById('btn-send-gmail').href = buildGmailUrl(app);
-        document.getElementById('btn-send-mailto').href = buildMailtoUrl(app);
-        document.getElementById('btn-send-wa').href = buildWaUrl(app);
+        var modalHasEmail = !!getEmailTarget(app);
+        var modalHasWa = !!normalizeWaDigits(app.target_whatsapp || app.target_contact || '');
+        var btnOutlook = document.getElementById('btn-send-outlook-web');
+        var btnGmail = document.getElementById('btn-send-gmail');
+        var btnMailto = document.getElementById('btn-send-mailto');
+        var btnWa = document.getElementById('btn-send-wa');
+        btnOutlook.href = buildOutlookWebUrl(app);
+        btnGmail.href = buildGmailUrl(app);
+        btnMailto.href = buildMailtoUrl(app);
+        btnWa.href = buildWaUrl(app);
+        [btnOutlook, btnGmail, btnMailto].forEach(function (el) {
+          el.classList.toggle('opacity-60', !modalHasEmail);
+          el.title = modalHasEmail ? '' : 'Email tujuan belum diisi (membuka draf tanpa penerima)';
+        });
+        btnWa.classList.toggle('opacity-60', !modalHasWa);
+        btnWa.title = modalHasWa ? '' : 'Nomor WhatsApp tujuan belum diisi (pilih kontak secara manual di WhatsApp)';
 
+        var workDetails = [];
+        if (app.placement) workDetails.push('<strong>Penempatan:</strong> ' + escapeHtml(app.placement));
+        if (app.work_days) workDetails.push('<strong>Hari Kerja:</strong> ' + escapeHtml(app.work_days));
+        if (app.work_hours) workDetails.push('<strong>Jam Kerja:</strong> ' + escapeHtml(app.work_hours));
         document.getElementById('msg-notes-box').innerHTML =
+          (workDetails.length
+            ? '<div class="mb-1.5 text-ink">' + workDetails.join(' &middot; ') + '</div>'
+            : '') +
           ((app.benefits && app.benefits.length)
             ? '<div class="mb-1.5 text-emerald-800"><strong>Fasilitas / Benefit:</strong> ' + escapeHtml(app.benefits.join(' · ')) + '</div>'
             : '') +
@@ -972,6 +1175,9 @@
           document.getElementById('f-company').value = app.company || '';
           document.getElementById('f-position').value = app.position || '';
           document.getElementById('f-location').value = app.location || '';
+          document.getElementById('f-work-days').value = app.work_days || '';
+          document.getElementById('f-work-hours').value = app.work_hours || '';
+          document.getElementById('f-placement').value = app.placement || '';
           document.getElementById('f-salary').value = app.salary_range || '';
           document.getElementById('f-status').value = app.status || 'Draft';
           document.getElementById('f-channel').value = app.primary_channel || 'Email';
@@ -1010,7 +1216,25 @@
         if (!idVal) return;
 
         function splitCsv(val) {
-          return val.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var result = [];
+          var current = '';
+          var depth = 0;
+          var str = String(val || '');
+          for (var i = 0; i < str.length; i++) {
+            var ch = str[i];
+            if (ch === '(') depth++;
+            else if (ch === ')' && depth > 0) depth--;
+            if (ch === ',' && depth === 0) {
+              var trimmed = current.trim();
+              if (trimmed) result.push(trimmed);
+              current = '';
+            } else {
+              current += ch;
+            }
+          }
+          var last = current.trim();
+          if (last) result.push(last);
+          return result;
         }
 
         var item = {
@@ -1020,6 +1244,9 @@
           company: document.getElementById('f-company').value.trim(),
           position: document.getElementById('f-position').value.trim(),
           location: document.getElementById('f-location').value.trim(),
+          work_days: document.getElementById('f-work-days').value.trim(),
+          work_hours: document.getElementById('f-work-hours').value.trim(),
+          placement: document.getElementById('f-placement').value.trim(),
           salary_range: document.getElementById('f-salary').value.trim(),
           benefits: splitCsv(document.getElementById('f-benefits').value),
           primary_channel: document.getElementById('f-channel').value,
@@ -1134,10 +1361,308 @@
         e.target.value = '';
       });
 
+      /* REUSABLE OFFLINE TEMPLATES (EYD V BAKU-HANGAT, ZERO CASUAL, ZERO AI WATERMARK) */
+      var REUSABLE_TEMPLATES = {
+        programmer: {
+          email: {
+            subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin, S.Tr.Kom.',
+            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nSelamat pagi/siang Bapak/Ibu,\n\nPerkenalkan, nama saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun dalam membangun dan memelihara aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan basis data MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung dalam satu file PDF. Ringkasan proyek serta demo aplikasi dapat ditinjau melalui tautan berikut:\n\nPortofolio: https://misbahudin98.github.io/\nGitHub: https://github.com/misbahudin98\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+          },
+          whatsapp: 'Selamat pagi/siang [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, lulusan D4 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] yang saya peroleh informasinya melalui [Sumber Info].\n\nSaya berpengalaman lebih dari 4 tahun mengembangkan aplikasi web menggunakan PHP (Laravel), JavaScript (Svelte), dan MySQL, termasuk menangani migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio kerja saya dapat ditinjau di https://misbahudin98.github.io/.\n\nApabila berkenan, saya siap mengirimkan CV dan mengikuti tahap tes atau wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          glints: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema dan berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya memiliki pengalaman lebih dari 4 tahun membangun aplikasi web dengan PHP (Laravel), JavaScript, dan MySQL (3NF), mulai dari perancangan API, pengelolaan hak akses pengguna, migrasi data dalam jumlah besar, hingga pengujian otomatis PHPUnit. Saya juga siap bekerja sama dengan tim untuk mengerjakan fitur yang sesuai kebutuhan pengguna.\n\nPortofolio dan demo proyek saya dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98. Saya siap mengikuti tahap seleksi atau wawancara kapan saja sesuai jadwal tim rekrutmen. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          linkedin: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang), bermaksud melamar posisi [Nama Posisi]. Berpengalaman lebih dari 4 tahun membangun sistem web PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), termasuk migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
+          other: 'Misbahudin, S.Tr.Kom. (D4 / Setara S1 Teknik Informatika Politeknik Negeri Malang, domisili Kab. Malang). Berpengalaman 4+ tahun membangun aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), perancangan API, migrasi 12.117 data tanpa kehilangan data, serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98 | WhatsApp: +62 822-3282-8065.',
+          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun dalam membangun dan memelihara aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan basis data MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya melampirkan CV dan berkas pendukung, sedangkan ringkasan proyek serta demo aplikasi dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98'
+        },
+        admin: {
+          email: {
+            subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin',
+            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nSelamat pagi/siang Bapak/Ibu,\n\nPerkenalkan, nama saya Misbahudin, berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun di bidang administrasi kantor, pembukuan kas, dan pengolahan data. Pada pekerjaan terakhir sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang, tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, disiplin pada tenggat kerja, serta siap bekerja penuh waktu di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung sesuai ketentuan lowongan.\n\nPortofolio: https://misbahudin98.github.io/\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin'
+          },
+          whatsapp: 'Selamat pagi/siang [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan di [Sumber Info].\n\nSaya berpengalaman lebih dari 4 tahun di bidang administrasi, pembukuan kas, dan pengolahan data menggunakan Microsoft Excel (terakhir sebagai Tata Usaha dan Bendahara sekolah). Saya terbiasa menginput data dengan teliti, memeriksa kelengkapan berkas, serta menjaga kerapian arsip sesuai SOP.\n\nApabila diperkenankan, saya siap mengirimkan CV serta berkas lamaran dan mengikuti tahap wawancara. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          glints: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, berdomisili di Kabupaten Malang dan siap bekerja di lokasi [Kota/Penempatan]. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya berpengalaman lebih dari 4 tahun menangani administrasi perkantoran, pencatatan kas, pengarsipan dokumen, serta rekap dan verifikasi data harian menggunakan Microsoft Office (Excel dan Word). Pada pengalaman terakhir sebagai Tata Usaha dan Bendahara sekolah, saya terbiasa mencocokkan angka agar tidak ada selisih, menjaga kelengkapan berkas, dan menyelesaikan laporan rutin tepat waktu sesuai SOP.\n\nSaya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          linkedin: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin dari Malang, bermaksud melamar posisi [Nama Posisi]. Saya berpengalaman lebih dari 4 tahun di bidang administrasi perkantoran, pembukuan kas, pengarsipan, serta pengolahan dan verifikasi data Microsoft Excel (terakhir sebagai Tata Usaha dan Bendahara SMKS Taruna Bhakti Malang) dengan akurasi 100% sesuai SOP. Portofolio: https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
+          other: 'Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema, berdomisili di Kab. Malang. Berpengalaman 4+ tahun di bidang administrasi perkantoran, pembukuan kas (Tata Usaha dan Bendahara sekolah), pengarsipan dokumen fisik maupun digital, serta verifikasi data menggunakan Microsoft Office (Excel dan Word) sesuai SOP. Siap bekerja penuh waktu di [Kota/Penempatan]. WhatsApp: +62 822-3282-8065.',
+          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun di bidang administrasi perkantoran, pembukuan kas, dan pengolahan data. Pada pekerjaan terakhir sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang, tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, menjaga kerapian pengarsipan fisik dan digital, disiplin pada tenggat kerja, serta siap bekerja penuh waktu di [Kota/Penempatan]. Bersama surat ini saya lampirkan CV dan berkas pendukung sebagai bahan pertimbangan.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Portofolio: https://misbahudin98.github.io/'
+        }
+      };
+
+      var templateModal = document.getElementById('template-modal');
+      var templateModalClose = document.getElementById('template-modal-close');
+      var activeTplRole = 'programmer';
+      var activeTplChannel = 'email';
+
+      function formatIndonesianDate(d) {
+        var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        var dt = d || new Date();
+        return dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear();
+      }
+
+      function getTemplateVars() {
+        var c = (document.getElementById('tpl-company').value || '').trim();
+        var p = (document.getElementById('tpl-position').value || '').trim();
+        var s = (document.getElementById('tpl-source').value || '').trim();
+        var l = (document.getElementById('tpl-location').value || '').trim();
+        var h = (document.getElementById('tpl-hrd').value || '').trim();
+        return {
+          company: c || '[Nama Perusahaan]',
+          position: p || '[Nama Posisi]',
+          source: s || '[Sumber Info]',
+          location: l || '[Kota/Penempatan]',
+          hrd: h || 'Bapak/Ibu Tim Rekrutmen',
+          tanggal: formatIndonesianDate(new Date())
+        };
+      }
+
+      function fillTemplatePlaceholders(text, vars) {
+        return String(text || '')
+          .replace(/\[Nama Perusahaan\]/g, vars.company)
+          .replace(/\[Nama Posisi\]/g, vars.position)
+          .replace(/\[Sumber Info\]/g, vars.source)
+          .replace(/\[Kota\/Penempatan\]/g, vars.location)
+          .replace(/\[Sapaan Narahubung\]/g, vars.hrd)
+          .replace(/\[Tanggal Surat\]/g, vars.tanggal);
+      }
+
+      function renderTemplatePreview() {
+        document.querySelectorAll('.tpl-role-btn').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-tpl-role') === activeTplRole;
+          btn.className = isAct
+            ? 'tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-semibold bg-navy text-white'
+            : 'tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-medium text-slateMuted hover:text-ink';
+        });
+        document.querySelectorAll('.tpl-ch-tab').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-tpl-channel') === activeTplChannel;
+          btn.className = isAct
+            ? 'tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-semibold border border-b-0 border-hairline bg-paper text-navy'
+            : 'tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink';
+        });
+
+        var tplSet = REUSABLE_TEMPLATES[activeTplRole] || REUSABLE_TEMPLATES.programmer;
+        var vars = getTemplateVars();
+        var subWrap = document.getElementById('tpl-subject-wrap');
+        var subBox = document.getElementById('tpl-subject-box');
+        var bodyBox = document.getElementById('tpl-body-box');
+        var bodyLbl = document.getElementById('tpl-body-label');
+        var printBtn = document.getElementById('btn-tpl-print-surat');
+
+        if (activeTplChannel === 'email') {
+          subWrap.classList.remove('hidden');
+          subBox.textContent = fillTemplatePlaceholders(tplSet.email.subject, vars);
+          bodyBox.textContent = fillTemplatePlaceholders(tplSet.email.body, vars);
+          bodyLbl.textContent = 'Isi Email Siap Salin';
+          printBtn.classList.add('hidden');
+        } else {
+          subWrap.classList.add('hidden');
+          bodyBox.textContent = fillTemplatePlaceholders(tplSet[activeTplChannel], vars);
+          bodyLbl.textContent = activeTplChannel === 'surat' ? 'Redaksi Surat Lamaran Formal' : 'Isi Pesan Siap Salin';
+          if (activeTplChannel === 'surat') printBtn.classList.remove('hidden');
+          else printBtn.classList.add('hidden');
+        }
+      }
+
+      function openTemplateModal() {
+        lastFocus = document.activeElement;
+        renderTemplatePreview();
+        templateModal.classList.remove('hidden');
+        templateModal.classList.add('flex');
+        document.getElementById('tpl-company').focus();
+      }
+
+      function detectTemplateRole(positionText) {
+        var s = String(positionText || '').toLowerCase();
+        if (!s) return null;
+        if (/(program|developer|dev\b|coder|engineer|backend|back end|frontend|front end|full stack|fullstack|laravel|react|next|svelte|software|web\b)/.test(s)) {
+          return 'programmer';
+        }
+        if (/(admin|tata usaha|\btu\b|bendahara|kasir|cashier|produksi|gudang|entry|monitoring|staf|staff|operasional|sekretaris|keuangan)/.test(s)) {
+          return 'admin';
+        }
+        return null;
+      }
+
+      function buildVarsFromForm() {
+        var c = (document.getElementById('f-company').value || '').trim();
+        var p = (document.getElementById('f-position').value || '').trim();
+        var place = (document.getElementById('f-placement').value || '').trim();
+        var loc = (document.getElementById('f-location').value || '').trim();
+        var ch = (document.getElementById('f-channel').value || '').trim();
+        return {
+          company: c || '[Nama Perusahaan]',
+          position: p || '[Nama Posisi]',
+          source: (ch && ch !== 'Lainnya') ? ch : '[Sumber Info]',
+          location: place || loc || '[Kota/Penempatan]',
+          hrd: 'Bapak/Ibu Tim Rekrutmen',
+          tanggal: formatIndonesianDate(new Date())
+        };
+      }
+
+      function printSuratLamaranByRoleAndVars(role, vars) {
+        var tplSet = REUSABLE_TEMPLATES[role] || REUSABLE_TEMPLATES.programmer;
+        var filled = fillTemplatePlaceholders(tplSet.surat, vars);
+        var paragraphs = filled.split('\n\n');
+        var bodyParas = [];
+        var footerLine = '';
+        paragraphs.forEach(function (blk) {
+          if (blk.indexOf('Hormat saya,') === 0) {
+            var lines = blk.split('\n');
+            if (lines.length >= 3) footerLine = lines.slice(2).join(' | ');
+          } else {
+            bodyParas.push('<p>' + escapeHtml(blk).replace(/\n/g, '<br>') + '</p>');
+          }
+        });
+        var sigHtml = '<div class="sig"><p style="margin-bottom:4px">Hormat saya,</p>' +
+          '<img src="../assets/ttd_cropped.png" alt="Tanda tangan Misbahudin" onerror="this.style.display=\'none\'">' +
+          '<p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p></div>' +
+          (footerLine ? '<p style="margin-top:14px;font-size:9.5pt;color:#334155">' + escapeHtml(footerLine) + '</p>' : '');
+        var docHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Surat Lamaran - ' +
+          escapeHtml(vars.position) + ' - ' + escapeHtml(vars.company) + '</title>' +
+          '<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;padding:1.8cm 2.1cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.5pt;line-height:1.42;color:#1F2937}p{margin:0 0 9px;text-align:justify}.sig{margin-left:55%;margin-top:12px}.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}</style>' +
+          '</head><body>' + bodyParas.join('') + sigHtml + '</body></html>';
+        var w = window.open('', '_blank');
+        if (!w) {
+          showToast('Izinkan popup browser untuk mencetak Surat Lamaran.');
+          return;
+        }
+        w.document.open();
+        w.document.write(docHtml);
+        w.document.close();
+        w.focus();
+        setTimeout(function () { w.print(); }, 250);
+      }
+
+      function printFilledSuratLamaran() {
+        printSuratLamaranByRoleAndVars(activeTplRole, getTemplateVars());
+      }
+
+      function fillFormMessagesFromTemplate() {
+        var role = document.getElementById('f-tpl-role').value || 'programmer';
+        var roleLabel = role === 'admin' ? 'Admin' : 'Programmer';
+        var hasExisting = ['f-email-body', 'f-wa', 'f-glints', 'f-linkedin', 'f-other'].some(function (fid) {
+          return (document.getElementById(fid).value || '').trim().length > 0;
+        });
+        if (hasExisting && !window.confirm('Timpa isi pesan yang sudah ada dengan template ' + roleLabel + '?')) {
+          return;
+        }
+        var tplSet = REUSABLE_TEMPLATES[role] || REUSABLE_TEMPLATES.programmer;
+        var vars = buildVarsFromForm();
+        document.getElementById('f-email-sub').value = fillTemplatePlaceholders(tplSet.email.subject, vars);
+        document.getElementById('f-email-body').value = fillTemplatePlaceholders(tplSet.email.body, vars);
+        document.getElementById('f-wa').value = fillTemplatePlaceholders(tplSet.whatsapp, vars);
+        document.getElementById('f-glints').value = fillTemplatePlaceholders(tplSet.glints, vars);
+        document.getElementById('f-linkedin').value = fillTemplatePlaceholders(tplSet.linkedin, vars);
+        document.getElementById('f-other').value = fillTemplatePlaceholders(tplSet.other, vars);
+        if (!(document.getElementById('f-docs').value || '').trim()) {
+          document.getElementById('f-docs').value = 'CV, Surat Lamaran, Berkas Pendukung';
+        }
+        var rawCompany = (document.getElementById('f-company').value || '').trim();
+        var rawPosition = (document.getElementById('f-position').value || '').trim();
+        if (!(document.getElementById('f-filename-rule').value || '').trim() && rawCompany && rawPosition) {
+          var safePos = rawPosition.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+          var safeComp = rawCompany.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+          document.getElementById('f-filename-rule').value = 'Lamaran_' + safePos + '_' + safeComp + '_Misbahudin.pdf';
+        }
+        showToast('5 pesan template ' + roleLabel + ' berhasil diisi.');
+      }
+
+      function applyTemplateToForm() {
+        var tplSet = REUSABLE_TEMPLATES[activeTplRole] || REUSABLE_TEMPLATES.programmer;
+        var vars = getTemplateVars();
+        var rawCompany = (document.getElementById('tpl-company').value || '').trim();
+        var rawPosition = (document.getElementById('tpl-position').value || '').trim();
+        var rawLocation = (document.getElementById('tpl-location').value || '').trim();
+        var rawSource = (document.getElementById('tpl-source').value || '').trim().toLowerCase();
+        closeModal(templateModal);
+        openFormModal(null);
+        document.getElementById('f-tpl-role').value = activeTplRole;
+        if (rawCompany) document.getElementById('f-company').value = rawCompany;
+        if (rawPosition) document.getElementById('f-position').value = rawPosition;
+        if (rawLocation) {
+          document.getElementById('f-location').value = rawLocation;
+          document.getElementById('f-placement').value = rawLocation;
+        }
+        if (rawSource.indexOf('glints') !== -1) document.getElementById('f-channel').value = 'Glints';
+        else if (rawSource.indexOf('linkedin') !== -1) document.getElementById('f-channel').value = 'LinkedIn';
+        else if (rawSource.indexOf('whatsapp') !== -1 || rawSource === 'wa') document.getElementById('f-channel').value = 'WhatsApp';
+        else if (rawSource.indexOf('email') !== -1) document.getElementById('f-channel').value = 'Email';
+        document.getElementById('f-email-sub').value = fillTemplatePlaceholders(tplSet.email.subject, vars);
+        document.getElementById('f-email-body').value = fillTemplatePlaceholders(tplSet.email.body, vars);
+        document.getElementById('f-wa').value = fillTemplatePlaceholders(tplSet.whatsapp, vars);
+        document.getElementById('f-glints').value = fillTemplatePlaceholders(tplSet.glints, vars);
+        document.getElementById('f-linkedin').value = fillTemplatePlaceholders(tplSet.linkedin, vars);
+        document.getElementById('f-other').value = fillTemplatePlaceholders(tplSet.other, vars);
+        document.getElementById('f-docs').value = 'CV, Surat Lamaran, Berkas Pendukung';
+        showToast('Template ' + (activeTplRole === 'admin' ? 'Admin' : 'Programmer') + ' dimasukkan ke formulir.');
+      }
+
+      document.getElementById('f-position').addEventListener('input', function () {
+        var detected = detectTemplateRole(this.value);
+        if (detected) document.getElementById('f-tpl-role').value = detected;
+      });
+      document.getElementById('btn-form-fill-tpl').addEventListener('click', fillFormMessagesFromTemplate);
+      document.getElementById('btn-form-print-surat').addEventListener('click', function () {
+        var role = document.getElementById('f-tpl-role').value || 'programmer';
+        printSuratLamaranByRoleAndVars(role, buildVarsFromForm());
+      });
+      document.getElementById('btn-form-open-tpl').addEventListener('click', function () {
+        var rawComp = (document.getElementById('f-company').value || '').trim();
+        var rawPos = (document.getElementById('f-position').value || '').trim();
+        var rawLoc = (document.getElementById('f-placement').value || document.getElementById('f-location').value || '').trim();
+        var rawCh = (document.getElementById('f-channel').value || '').trim();
+        if (rawComp) document.getElementById('tpl-company').value = rawComp;
+        if (rawPos) document.getElementById('tpl-position').value = rawPos;
+        if (rawLoc) document.getElementById('tpl-location').value = rawLoc;
+        if (rawCh && rawCh !== 'Lainnya') document.getElementById('tpl-source').value = rawCh;
+        activeTplRole = document.getElementById('f-tpl-role').value || 'programmer';
+        closeModal(formModal);
+        openTemplateModal();
+      });
+
+      document.getElementById('btn-templates').addEventListener('click', openTemplateModal);
+      templateModalClose.addEventListener('click', function () { closeModal(templateModal); });
+      templateModal.addEventListener('click', function (e) { if (e.target === templateModal) closeModal(templateModal); });
+
+      document.querySelectorAll('.tpl-role-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTplRole = btn.getAttribute('data-tpl-role');
+          renderTemplatePreview();
+        });
+      });
+
+      document.querySelectorAll('.tpl-ch-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTplChannel = btn.getAttribute('data-tpl-channel');
+          renderTemplatePreview();
+        });
+      });
+
+      ['tpl-company', 'tpl-position', 'tpl-source', 'tpl-location', 'tpl-hrd'].forEach(function (fid) {
+        document.getElementById(fid).addEventListener('input', renderTemplatePreview);
+      });
+
+      document.getElementById('btn-tpl-reset').addEventListener('click', function () {
+        ['tpl-company', 'tpl-position', 'tpl-source', 'tpl-location', 'tpl-hrd'].forEach(function (fid) {
+          document.getElementById(fid).value = '';
+        });
+        renderTemplatePreview();
+      });
+
+      document.getElementById('btn-tpl-copy-subject').addEventListener('click', function () {
+        copyString(document.getElementById('tpl-subject-box').textContent, 'Subjek Email');
+      });
+
+      document.getElementById('btn-tpl-copy-body').addEventListener('click', function () {
+        copyString(document.getElementById('tpl-body-box').textContent, 'Template teks');
+      });
+
+      document.getElementById('btn-tpl-print-surat').addEventListener('click', printFilledSuratLamaran);
+      document.getElementById('btn-tpl-apply-form').addEventListener('click', applyTemplateToForm);
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           if (!msgModal.classList.contains('hidden')) closeModal(msgModal);
           if (!formModal.classList.contains('hidden')) closeModal(formModal);
+          if (!templateModal.classList.contains('hidden')) closeModal(templateModal);
         }
       });
 

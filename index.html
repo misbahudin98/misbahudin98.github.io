@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Misbahudin, S.Tr.Kom. - Portofolio IT Operations, Database &amp; Web</title>
-  <meta name="description" content="Portofolio profesional Misbahudin, S.Tr.Kom. Lulusan D4 Teknik Informatika Politeknik Negeri Malang berpengalaman lebih dari 3,5 tahun di bidang IT Operations, Database MySQL, Pengolahan Data Microsoft Excel, Administrasi Operasional, dan Pengembangan Web Laravel." />
+  <meta name="description" content="Portofolio profesional Misbahudin, S.Tr.Kom. Lulusan D4 Teknik Informatika Politeknik Negeri Malang berpengalaman lebih dari 4 tahun di bidang IT Operations, Database MySQL, Pengolahan Data Microsoft Excel, Administrasi Operasional, dan Pengembangan Web Laravel." />
   <link rel="canonical" href="https://misbahudin98.github.io/" />
 
   <!-- Favicon & Identity Icons -->
@@ -15,7 +15,7 @@
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Misbahudin, S.Tr.Kom. - Portofolio IT, Data &amp; Sistem Web" />
-  <meta property="og:description" content="Pengalaman 3,5+ tahun mengelola sistem informasi, migrasi 12.117 data tanpa kehilangan data, manajemen jaringan MikroTik, dan pembukuan operasional." />
+  <meta property="og:description" content="Pengalaman 4+ tahun mengelola sistem informasi, migrasi 12.117 data tanpa kehilangan data, manajemen jaringan MikroTik, dan pembukuan operasional." />
   <meta property="og:url" content="https://misbahudin98.github.io/" />
 
   <!-- Structured Data (JSON-LD Person Schema for HRD & ATS Parsers) -->
@@ -28,7 +28,7 @@
     "email": "mailto:misbah.udin@outlook.co.id",
     "telephone": "+62-822-3282-8065",
     "jobTitle": "IT Operations, Database & Data Systems, Full Stack Web Developer",
-    "description": "Portofolio profesional Misbahudin, S.Tr.Kom. Lulusan D4 Teknik Informatika Politeknik Negeri Malang berpengalaman lebih dari 3,5 tahun di bidang IT Operations, Database MySQL, Pengolahan Data Microsoft Excel, Administrasi Operasional, dan Pengembangan Web Laravel.",
+    "description": "Portofolio profesional Misbahudin, S.Tr.Kom. Lulusan D4 Teknik Informatika Politeknik Negeri Malang berpengalaman lebih dari 4 tahun di bidang IT Operations, Database MySQL, Pengolahan Data Microsoft Excel, Administrasi Operasional, dan Pengembangan Web Laravel.",
     "knowsAbout": [
       "IT Operations",
       "Database Administration",
@@ -763,7 +763,7 @@
             </p>
 
             <p class="body-reveal text-sm sm:text-base text-slateMuted leading-relaxed max-w-2xl">
-              Berpengalaman lebih dari 3,5 tahun mengelola sistem informasi, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menata jaringan MikroTik, mengelola pembukuan keuangan serta validitas data instansi 100%, dan membangun aplikasi web berbasis Laravel serta MySQL untuk kebutuhan kerja harian yang tertib dan terukur.
+              Berpengalaman lebih dari 4 tahun mengelola sistem informasi, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menata jaringan MikroTik, mengelola pembukuan keuangan serta validitas data instansi 100%, dan membangun aplikasi web berbasis Laravel serta MySQL untuk kebutuhan kerja harian yang tertib dan terukur.
             </p>
 
             <!-- Primary CTA (Single Universal CV) + Secondary CTA -->
@@ -849,7 +849,7 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-hairline border-b border-hairline bg-surface/80">
             <div class="metric-card p-5 sm:p-6 cursor-pointer hover:bg-surface active:scale-[0.99] transition-all" title="Klik untuk memutar ulang animasi metrik">
               <div class="mask-wrap">
-                <p class="masked-metric tabular-nums font-mono text-2xl sm:text-3xl font-semibold text-navy" data-count-target="3.5" data-count-format="decimal-tahun">3,5+ Tahun</p>
+                <p class="masked-metric tabular-nums font-mono text-2xl sm:text-3xl font-semibold text-navy" data-count-target="4" data-count-format="int-tahun">4+ Tahun</p>
               </div>
               <p class="font-mono text-[11px] uppercase tracking-wider text-slateMuted mt-1.5">Pengalaman Operasional &amp; Sistem</p>
               <span aria-hidden="true" class="metric-bar bg-navy"></span>
@@ -3946,6 +3946,9 @@
          7. GSAP 3 + SCROLLTRIGGER STORY MOTION PARALLAX
       -------------------------------------------------------- */
       function formatMetricValue(val, fmt) {
+        if (fmt === 'int-tahun') {
+          return Math.round(val) + '+ Tahun';
+        }
         if (fmt === 'decimal-tahun') {
           return val.toFixed(1).replace('.', ',') + '+ Tahun';
         }

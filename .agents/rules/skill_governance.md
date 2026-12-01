@@ -62,4 +62,6 @@ Untuk mematuhi arsitektur Antigravity:
 | **Rekayasa Prompt & Tata Kelola Agen** | `prompt-architect` | `@prompt`, `@pa`, `@prompt-architect` | `.agents/rules/skill_governance.md` |
 | **Pelacak & Bundler Lamaran Kerja** | `job-application-tracker` | `@lamaran`, `@apply` | `.agents/rules/lamaran_trigger.md` |
 
+> **Cross-Cutting Invariant:** Seluruh output komunikasi karier dan portofolio pada `portfolio-architect` maupun `job-application-tracker` wajib mematuhi [`.agents/rules/professional_language_invariants.md`](./professional_language_invariants.md) (EYD V baku-hangat, bebas bahasa kasual, dan bebas *negative framing*).
+
 Jika Anda hendak menambahkan *skill* baru di masa mendatang (misal: `seo-architect`, `performance-architect`), wajib mendaftarkannya terlebih dahulu pada tabel matriks di atas dan memastikan tag pemicunya tidak bertabrakan.

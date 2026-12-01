@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portofolio Proyek - Misbahudin, S.Tr.Kom.</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 1.0cm 1.3cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      color: #1E293B;
+      background: #FFFFFF;
+    }
+
+    a {
+      color: #1B365D;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Clean Human Portfolio Header (Page 1 Only) */
+    .cover-header {
+      border-bottom: 2px solid #1B365D;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cover-title-block h1 {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .cover-subtitle {
+      margin: 2px 0 0;
+      font-size: 10pt;
+      font-weight: 600;
+      color: #1B365D;
+    }
+
+    .cover-intro {
+      margin: 5px 0 0;
+      font-size: 8.6pt;
+      color: #475569;
+      max-width: 98%;
+    }
+
+    .contact-bar {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 12px;
+      font-size: 7.8pt;
+      color: #334155;
+    }
+
+    .contact-item {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .contact-item strong {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Running Top Bar on Pages 2 & 3 */
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 8pt;
+      color: #64748B;
+    }
+
+    .running-header strong {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* Showcase Project Row (Horizontal Card: Large Screenshot + Human Narrative) */
+    .project-block {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background: #FFFFFF;
+      overflow: hidden;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .project-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .project-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .project-head h2 {
+      margin: 0;
+      font-size: 10.6pt;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .project-meta {
+      font-size: 7.8pt;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .project-content {
+      padding: 10px 12px;
+    }
+
+    .screenshot-frame {
+      width: 100%;
+      height: 162px;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #F1F5F9;
+      margin-bottom: 8px;
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .project-story p {
+      margin: 0 0 5px;
+      text-align: justify;
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    .project-points {
+      margin: 0 0 7px;
+      padding-left: 15px;
+    }
+
+    .project-points li {
+      margin-bottom: 2.5px;
+      text-align: justify;
+      font-size: 8.3pt;
+      color: #334155;
+      line-height: 1.36;
+    }
+
+    .project-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-foot {
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 8pt;
+    }
+
+    .tools-text {
+      color: #475569;
+    }
+
+    .tools-text strong {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .project-links a {
+      color: #1B365D;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .project-note {
+      color: #64748B;
+      font-style: italic;
+    }
+
+    /* Simple Footer on Final Page */
+    .end-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HALAMAN 1: PENGANTAR SINGKAT & PROYEK 1 - 2
+  ========================================================== -->
+  <header class="cover-header">
+    <div class="cover-top">
+      <div class="cover-title-block">
+        <h1>Misbahudin, S.Tr.Kom.</h1>
+        <p class="cover-subtitle">Portofolio Proyek &amp; Hasil Pengerjaan</p>
+        <p class="cover-intro">
+          Kumpulan sistem web, pengelolaan data, dan aplikasi operasional yang saya kerjakan untuk perkantoran, lembaga pendidikan, dan usaha layanan. Seluruh gambar di bawah ini adalah tampilan nyata dari sistem yang dibangun.
+        </p>
+      </div>
+    </div>
+    <div class="contact-bar">
+      <span class="contact-item"><strong>Domisili:</strong> Kab. Malang, Jawa Timur</span>
+      <span class="contact-item"><strong>WhatsApp:</strong> <a href="https://wa.me/6282232828065">+62 822-3282-8065</a></span>
+      <span class="contact-item"><strong>Email:</strong> <a href="mailto:misbah.udin@outlook.co.id">misbah.udin@outlook.co.id</a></span>
+      <span class="contact-item"><strong>Web:</strong> <a href="https://misbahudin98.github.io/">https://misbahudin98.github.io/</a></span>
+      <span class="contact-item"><strong>GitHub:</strong> <a href="https://github.com/misbahudin98">https://github.com/misbahudin98</a></span>
+      <span class="contact-item"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/misbahudin98">https://www.linkedin.com/in/misbahudin98</a></span>
+    </div>
+  </header>
+
+  <!-- Proyek 1 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>1. Aplikasi Operasional Kantor Notaris &amp; PPAT</h2>
+      <span class="project-meta">Sistem Web Internal Klien &middot; 2026</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../project-notaris.jpg" alt="Tampilan Dashboard Sistem Kantor Notaris dan PPAT" />
+      </div>
+      <div class="project-story">
+        <p>
+          Kantor Notaris dan PPAT menangani banyak berkas akta sekaligus dengan pembagian wewenang antara staf, bagian keuangan, dan pejabat. Aplikasi ini saya bangun untuk menggantikan pencatatan terpisah agar alur berkas dan keuangannya tertib dalam satu sistem.
+        </p>
+        <ul class="project-points">
+          <li><strong>Register Berkas &amp; Arsip Fisik:</strong> Penomoran otomatis berkas (<span style="font-family: Consolas, monospace;">NOT/PPAT</span>), papan pantau progres pengerjaan, pratinjau dokumen lampiran, serta pelacakan posisi berkas fisik hingga nomor map, boks, dan rak.</li>
+          <li><strong>Pemisahan Kas &amp; Pajak:</strong> Memisahkan uang jasa kantor dari uang titipan pajak klien (PPh, BPHTB, dan PNBP) lengkap dengan catatan kode setor NTPN dan cetak kuitansi A4.</li>
+          <li><strong>Kestabilan &amp; Pengujian:</strong> Dilengkapi 6 peran hak akses, 121 pengujian otomatis PHPUnit, serta pengaturan koneksi database agar tetap lancar dipakai bersama di server shared hosting.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> Laravel 13, Svelte 5, MySQL / SQLite, PHPUnit</span>
+        <span class="project-note">Sistem internal klien (kode tidak dipublikasikan)</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Proyek 2 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>2. SIM-PQTM: Pencatatan Halaqah &amp; Hafalan Al-Qur'an</h2>
+      <span class="project-meta">Yayasan Pendidikan Qur'an PQTM &middot; 2026</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../project-simpqtm.jpg" alt="Tampilan Dashboard Tahfidz dan Tahsin SIM-PQTM" />
+      </div>
+      <div class="project-story">
+        <p>
+          Di lembaga tahfidz, satu santri menyetor hafalan beberapa kali dalam sehari dan sewaktu-waktu pengajarnya digantikan oleh ustadzah badal. Saya mengerjakan modul khusus LTQ untuk mencatat setoran harian kelas sekaligus menyediakan laporan perkembangan bagi wali santri.
+        </p>
+        <ul class="project-points">
+          <li><strong>Pengaturan Halaqah &amp; Pengajar Pengganti:</strong> Mencegah satu santri terdaftar ganda pada tahun ajaran yang sama dan mencatat kehadiran ustadzah badal.</li>
+          <li><strong>Jurnal 4 Sesi, Ujian Tasmi' &amp; Portal Wali:</strong> Pencatatan setoran Ziyadah, Muraja'ah, Talaqqi, dan Tahsin secara massal, penilaian ujian tasmi' 1&ndash;30 juz hingga penerbitan syahadah, serta halaman pantau langsung untuk orang tua.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> Laravel 13, Svelte 5, MySQL / SQLite, PHPUnit</span>
+        <span class="project-note">Sistem internal lembaga (kode tidak dipublikasikan)</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       HALAMAN 2: PROYEK 3 - 4
+  ========================================================== -->
+  <div class="page-break"></div>
+
+  <div class="running-header">
+    <span><strong>Misbahudin, S.Tr.Kom.</strong> &mdash; Portofolio Proyek</span>
+    <span>Halaman 2 dari 3</span>
+  </div>
+
+  <!-- Proyek 3 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>3. Sistem PSB, Data Santri &amp; Kepegawaian 3 Kampus</h2>
+      <span class="project-meta">Ar-Rohmah Putri Islamic Boarding School &middot; 2021 &ndash; 2025</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../project-ppdb.jpg" alt="Tampilan Rekap Proses PSB 3 Kampus Ar-Rohmah Putri" />
+      </div>
+      <div class="project-story">
+        <p>
+          Sebelumnya, data pendaftar, santri lama, dan pegawai tersebar di berbagai file Excel dan database terpisah sehingga sering terjadi selisih catatan antara bagian Humas, TU, dan Keuangan. Saya merapikan datanya sekaligus membangun sistem backend yang menyatukan alur 3 kampus dari Baby School hingga SMA.
+        </p>
+        <ul class="project-points">
+          <li><strong>Pembersihan &amp; Migrasi 12.117 Data:</strong> Memeriksa data ganda, salah ketik, dan format tanggal dari file SQL dan Excel lama, lalu memindahkan 800 calon santri, 9.312 santri lama, dan 2.005 pegawai ke database MySQL baru tanpa ada data yang hilang.</li>
+          <li><strong>Penomoran Virtual Account &amp; Administrasi Pegawai:</strong> Membangun backend untuk lebih dari 10.000 pengguna aktif, membuat format penomoran Virtual Account otomatis yang selaras dengan nomor VA manual di bank/keuangan, notifikasi WhatsApp &amp; Email, serta digitalisasi formulir cuti, izin belajar, kontrak, hingga PHK.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> Laravel Passport, MySQL, WhatsApp &amp; Email Gateway</span>
+        <span class="project-note">Sistem produksi internal 3 kampus</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Proyek 4 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>4. Olah Data Transaksi &amp; Dashboard Keuangan Excel</h2>
+      <span class="project-meta">Studi Kasus Pengolahan Data &middot; File .xlsx Siap Unduh</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../project-excel-dashboard.jpg" alt="Tampilan Dashboard Olah Data Microsoft Excel" />
+      </div>
+      <div class="project-story">
+        <p>
+          Rekap transaksi harian sering berasal dari banyak sumber (Excel cabang, formulir web, kasir, dan ekspor SQL) dengan penulisan huruf berantakan, spasi berlebih, kode unit keliru, hingga baris ganda. Saya menyusun workbook Excel 5 tab yang memproses data tersebut otomatis memakai rumus standar tanpa menyentuh lembar data mentah.
+        </p>
+        <ul class="project-points">
+          <li><strong>Pembersihan &amp; Pengecekan Otomatis:</strong> Menggunakan <span style="font-family: Consolas, monospace;">PROPER</span>, <span style="font-family: Consolas, monospace;">TRIM</span>, <span style="font-family: Consolas, monospace;">VLOOKUP</span>, format penomoran VA, <span style="font-family: Consolas, monospace;">COUNTIF</span> untuk mendeteksi duplikat, serta <em>Data Validation</em> untuk tindak lanjut staf admin.</li>
+          <li><strong>Hasil Rekapitulasi:</strong> Dari 60 log transaksi, sistem menyaring 55 data valid (91,7%) dan menandai 5 anomali (3 duplikat, 2 kode unit salah), lalu merangkum realisasi Rp 742.600.000 dan piutang aktif Rp 51.600.000 dalam grafik bulanan dan per unit.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> Microsoft Excel (VLOOKUP, SUMIFS, COUNTIFS, Pivot Table, Chart)</span>
+        <div class="project-links">
+          <a href="https://misbahudin98.github.io/#studi-kasus-excel">Simulasi &amp; Unduh File Excel (.xlsx)</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       HALAMAN 3: PROYEK 5 - 6
+  ========================================================== -->
+  <div class="page-break"></div>
+
+  <div class="running-header">
+    <span><strong>Misbahudin, S.Tr.Kom.</strong> &mdash; Portofolio Proyek</span>
+    <span>Halaman 3 dari 3</span>
+  </div>
+
+  <!-- Proyek 5 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>5. Website Layanan Kesehatan Keluarga Twinnie Group</h2>
+      <span class="project-meta">Website Usaha Kesehatan Malang Raya &middot; Live</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../twinnie-group.jpg" alt="Tampilan Website Twinnie Group Layanan Kesehatan Keluarga" />
+      </div>
+      <div class="project-story">
+        <p>
+          Twinnie Group menyediakan layanan bidan home visit, baby spa, akupunktur, dan biro psikologi keluarga di Malang Raya. Mereka membutuhkan situs web yang cepat dibuka dari ponsel pelanggan serta memudahkan calon pasien langsung memesan layanan lewat WhatsApp.
+        </p>
+        <ul class="project-points">
+          <li><strong>Ringan &amp; Tanpa Biaya Server Aplikasi:</strong> Dibangun sebagai halaman web statis yang cepat dibuka di jaringan seluler tanpa memerlukan server backend berbayar.</li>
+          <li><strong>Pemesanan WhatsApp Terarah:</strong> Setiap kartu layanan langsung mengarahkan calon pelanggan ke chat WhatsApp dengan format pesan sesuai layanan yang dipilih.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> HTML5, Tailwind CSS, JavaScript</span>
+        <div class="project-links">
+          <a href="https://misbahudin98.github.io/twinnie-group/">Buka Website: https://misbahudin98.github.io/twinnie-group/</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Proyek 6 -->
+  <article class="project-block">
+    <div class="project-head">
+      <h2>6. Aplikasi Rekap Lamaran Kerja &amp; Kirim Pesan</h2>
+      <span class="project-meta">Proyek Terbuka &middot; Live Demo &amp; GitHub</span>
+    </div>
+    <div class="project-content">
+      <div class="screenshot-frame">
+        <img src="../../project-tracker.jpg" alt="Tampilan Aplikasi Rekap Lamaran Kerja" />
+      </div>
+      <div class="project-story">
+        <p>
+          Ketika melamar ke banyak lowongan, rincian posisi, kisaran gaji, fasilitas, kontak HRD, dan status lamaran mudah tercecer. Saya membuat aplikasi web sederhana untuk menyimpan seluruh catatan lamaran ke dalam file JSON, memantau statusnya, dan mengirim pesan ke HRD lebih cepat.
+        </p>
+        <ul class="project-points">
+          <li><strong>Pencatatan &amp; Penyimpanan Fleksibel:</strong> Menyimpan data langsung ke file JSON melalui PHP lokal atau lewat penyimpanan browser (<span style="font-family: Consolas, monospace;">LocalStorage</span>), dilengkapi pencarian, filter status, dan ekspor/impor JSON.</li>
+          <li><strong>Kirim 1-Klik &amp; Penggabung Berkas:</strong> Menyediakan tombol kirim langsung ke WhatsApp, Outlook Web, aplikasi Outlook, dan Gmail dengan teks siap pakai, ditambah skrip Python untuk menggabung file CV dan lampiran PDF.</li>
+        </ul>
+      </div>
+      <div class="project-foot">
+        <span class="tools-text"><strong>Dibangun dengan:</strong> HTML5, Tailwind CSS, JavaScript, PHP, Python</span>
+        <div class="project-links">
+          <a href="https://misbahudin98.github.io/tracker/">Live Demo</a>
+          <a href="https://github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker">Kode di GitHub</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="end-footer">
+    <span>Misbahudin, S.Tr.Kom. &middot; Kab. Malang, Jawa Timur &middot; +62 822-3282-8065</span>
+    <span>Portofolio Lengkap: <a href="https://misbahudin98.github.io/">https://misbahudin98.github.io/</a></span>
+  </footer>
+
+</body>
+</html>

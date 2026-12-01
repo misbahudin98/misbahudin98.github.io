@@ -1,11 +1,11 @@
-# Trigger Tag Protocol: @portfolio & @portfolio-architect
+# Trigger Tag Protocol: @portfolio, @portofolio & @portfolio-architect
 > **Standard:** Antigravity Skill Tag Trigger Protocol
 
 ---
 
 ## ATURAN REAKTIF TRIGGER TAG
 
-Ketika pengguna menyertakan tag `@portfolio` atau `@portfolio-architect` (atau tag pagar `#portfolio`, `#audit-portfolio`) pada instruksi:
+Ketika pengguna menyertakan tag `@portfolio`, `@portofolio`, atau `@portfolio-architect` (atau tag pagar `#portfolio`, `#portofolio`, `#audit-portfolio`) pada instruksi:
 
 1. **Wajib Mengaktifkan Skill `portfolio-architect`**:
    - Agen WAJIB segera mengaktifkan dan mematuhi tata cara di `.agents/skills/portfolio-architect/SKILL.md`.

@@ -14,6 +14,9 @@
       "company": "Nama Perusahaan / Lembaga",
       "position": "Nama Posisi",
       "location": "Kota",
+      "work_days": "Senin - Jumat / 6 Hari Kerja",
+      "work_hours": "08.00 - 17.00 WIB / Shift",
+      "placement": "Kantor Pusat / Cabang / WFO / Hybrid",
       "salary_range": "Rp X - Rp Y",
       "benefits": ["Fasilitas 1 (mis. BPJS/Makan)", "Fasilitas 2 (mis. Pelatihan/WFH)"],
       "primary_channel": "Email | WhatsApp | Glints | LinkedIn | Lainnya",
@@ -45,19 +48,23 @@
 1. **Email (Formal-Hangat):**
    - Ada `Subjek` sesuai aturan lowongan.
    - Struktur: Salam pembuka sopan → perkenalan singkat (domisili & Setara S1) → 2 paragraf pengalaman paling relevan → daftar berkas terlampir & link `https://misbahudin98.github.io/` → penutup wajar.
-2. **WhatsApp (Singkat & Santun):**
-   - Awali permohonan maaf mengganggu waktu, maks. 3 paragraf pendek agar terbaca nyaman di layar HP tanpa menggulir panjang.
+2. **WhatsApp (Singkat, Baku & Santun):**
+   - Awali permohonan maaf mengganggu waktu secara baku, maks. 3 paragraf pendek agar terbaca nyaman di layar perangkat seluler tanpa menggulir panjang.
+   - Hindari partikel lisan dan kata percakapan (*ya, Bu/Pak*, *kalau*, *lewat*, *pakai*, *HP*).
    - Cantumkan tautan `https://misbahudin98.github.io/` secara utuh.
-3. **Glints (Kasual-Profesional):**
-   - Langsung ke kecocokan posisi dan pekerjaan harian yang dicari; ringkas, ramah, dan ajak lanjut ke tahap wawancara.
+3. **Glints (Profesional-Ringkas & Baku — Non-Kasual):**
+   - Gunakan sapaan formal-hangat (`Selamat pagi/siang Bapak/Ibu Tim Rekrutmen`), dilarang keras memakai *"Halo Kak"* atau sapaan kasual lainnya.
+   - Langsung ke kecocokan posisi dan pekerjaan harian yang dicari; ringkas, baku sesuai EYD V, santun, dan ajak lanjut ke tahap wawancara.
 4. **LinkedIn (Padat & Berbasis Dampak):**
    - Menonjolkan pencapaian terukur yang relevan dengan peran + tautan `https://misbahudin98.github.io/`.
 5. **Other (JobStreet / Portal Web):**
    - Paragraf ringkas siap tempel di kolom *Additional Info / Cover Note*.
 
-### Larangan Gaya AI (Wajib Dihindari)
+### Larangan Gaya AI, Bahasa Kasual & Negative Framing (Wajib Dihindari)
+* Patuhi sepenuhnya [`.agents/rules/professional_language_invariants.md`](../../../rules/professional_language_invariants.md) sebagai aturan mutlak di seluruh saluran tanpa pengecualian.
 * Jangan pakai pembuka klise seperti *"Dengan penuh antusiasme dan semangat yang membara..."* atau *"Saya adalah individu yang dinamis, berdedikasi tinggi, dan pembelajar cepat..."*.
-* Gunakan kalimat sederhana yang biasa diucapkan profesional Indonesia saat berbicara langsung.
+* Dilarang memakai bahasa kasual/lisan (*Halo Kak, ya Bu, pakai, lewat, kalau, HP, cek ulang, sampai beres*) dan dilarang memakai *negative framing* (*"Saya sadar hal ini baru bagi saya"*, *"memang belum pernah"*).
+* Gunakan kalimat baku EYD V yang sederhana, lugas, dan tetap hangat saat dibaca oleh HRD.
 
 ---
 

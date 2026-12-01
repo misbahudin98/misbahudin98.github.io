@@ -16,36 +16,43 @@
    - Setiap tautan wajib tampil utuh (`Label: Nilai`) dengan `white-space: nowrap` pada HTML/PDF, tanpa ellipsis (`...`) atau titik di akhir URL.
 3. **Akurasi Fakta Virtual Account (Non-API):**
    - Pada Ar-Rohmah Putri IBS, tekankan **sistem otomatisasi format penomoran Virtual Account (VA)** yang selaras dengan nomor VA riil manual pada sistem bank/keuangan (bukan integrasi API bank atau Payment Gateway API).
-4. **Tautan Resmi, Setara S1 & Gaya Bahasa Lugas:**
+4. **Tautan Resmi, Setara S1 & Gaya Bahasa Lugas Baku:**
    - Selalu gunakan `https://misbahudin98.github.io/` dan cantumkan `D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (S.Tr.Kom.)`.
    - Patuhi standar penulisan lugas, ramah pembaca awam/HRD, dan humanis pada [`.agents/skills/portfolio-architect/references/plain_language_writing_guide.md`](../.agents/skills/portfolio-architect/references/plain_language_writing_guide.md) (ISO 24495-1).
+   - Patuhi aturan bahasa profesional baku-hangat, bebas bahasa kasual/slang, dan bebas *negative framing* pada [`.agents/rules/professional_language_invariants.md`](../.agents/rules/professional_language_invariants.md).
 
 ---
 
 ## 2. IDENTITAS & KONTAK RESMI (UTUH)
 
 - **Nama Lengkap & Gelar:** Misbahudin, S.Tr.Kom.
+- **Headline Web Portofolio (`index.html`):** IT Operations, Database & Data Systems, Administrasi Operasional, Full Stack Web
+- **Headline Teknis / CV:** Full Stack Developer & Data Systems Engineer / Systems Engineer
 - **Domisili:** Kab. Malang, Jawa Timur, 65162
 - **WhatsApp:** +62 822-3282-8065
 - **Email:** misbah.udin@outlook.co.id
 - **Portofolio:** https://misbahudin98.github.io/
 - **LinkedIn:** https://www.linkedin.com/in/misbahudin98
 - **GitHub:** https://github.com/misbahudin98
+- **Dokumen Portofolio PDF Terbaru:** `assets/cv/Portofolio_Misbahudin_Terbaru.pdf`
 
 ---
 
-## 3. RINGKASAN KARIER (EXECUTIVE SUMMARY — SSoT)
+## 3. RINGKASAN KARIER & METRIK HERO (EXECUTIVE SUMMARY — SSoT)
 
-Full Stack Developer & Systems Engineer dengan pengalaman **3,5+ tahun** membangun sistem web **Laravel 13** & **Svelte 5**, basis data **MySQL (3NF)**, pengolahan data **Microsoft Excel**, administrasi operasional, serta infrastruktur jaringan (**MikroTik QoS & LAN Printer Sharing**). Terbukti mengeksekusi migrasi **12.117 data dengan 0% data loss**, melayani **>10.000 pengguna aktif**, menjaga validitas data portal dinas & keuangan **100%**, menstabilkan koneksi **300–400 Mbps** untuk 60+ pengguna, serta menjamin keandalan aplikasi melalui **250+ pengujian otomatis PHPUnit** (termasuk **121 tests / 1.148 assertions** pada SIM Notaris & PPAT).
+- **Ringkasan Utama (Teknis & Sistem):** Full Stack Developer & Systems Engineer dengan pengalaman **4+ tahun** membangun sistem web **Laravel 13** & **Svelte 5**, basis data **MySQL (3NF)**, pengolahan data **Microsoft Excel**, administrasi operasional, serta infrastruktur jaringan (**MikroTik QoS & LAN Printer Sharing**). Terbukti mengeksekusi migrasi **12.117 data dengan 0% data loss**, melayani **>10.000 pengguna aktif**, menjaga validitas data portal dinas & keuangan **100%**, menstabilkan koneksi **300–400 Mbps** untuk 60+ pengguna, serta menjamin keandalan aplikasi melalui **250+ pengujian otomatis PHPUnit** (termasuk **121 tests / 1.148 assertions** pada SIM Notaris & PPAT).
+- **Ringkasan Versi Web Portofolio (`index.html` Hero):** Berpengalaman lebih dari 4 tahun mengelola sistem informasi, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menata jaringan MikroTik, mengelola pembukuan keuangan serta validitas data instansi 100%, dan membangun aplikasi web berbasis Laravel serta MySQL untuk kebutuhan kerja harian yang tertib dan terukur.
+- **4 Metrik Kunci (`index.html`):** `4+ Tahun` Pengalaman Operasional & Sistem | `12.117 Data` Migrasi & Pembersihan 0% Data Loss | `100%` Validitas Data Instansi & Keuangan | `250+` Pengujian Otomatis PHPUnit.
 
 ---
 
-## 4. KEAHLIAN TEKNIS UTAMA
+## 4. KEAHLIAN TEKNIS UTAMA (4 PILAR KOMPETENSI `index.html`)
 
-- **Data, Database & Microsoft Excel:** MySQL (Normalisasi 3NF, Query Optimization, Mitigasi Error 1040), ETL & Pembersihan Data (12.117+ rekaman, 0% data loss), Rekonsiliasi Data Lintas Sumber, Microsoft Excel Lanjutan (`VLOOKUP`, `SUMIFS`, `COUNTIFS`, `COUNTIF`, `PROPER/TRIM`, `Pivot Table`, `Chart`, `Data Validation`, `Conditional Formatting`), Otomasi Format Penomoran Virtual Account.
-- **Backend & Pengembangan Web:** PHP (termasuk PHP 8.3/8.4), Laravel 13 (Sanctum, Passport OAuth 2.0, Blade), RESTful API, Granular RBAC, Svelte 5 (Runes), Tailwind CSS v4, JavaScript (ES6+), GSAP 3.12 (ScrollTrigger), HTML5/CSS3.
-- **Pengujian & Workflow AI:** PHPUnit (**121 passed / 1.148 assertions** pada SIM Notaris & PPAT; **250+ automated tests** lintas proyek), TDD / AAA Pattern, Prompt Engineering Terstruktur (XML/SSoT), AI Pair-Programming (Antigravity CLI), `llms.txt`, Git/GitHub, Vite, Composer.
-- **IT Operations, Jaringan & Administrasi:** Optimasi Shared Hosting (`SESSION_DRIVER=file` NVMe lokal, Inode GC, Little's Law `L <= 0.16` pada kuota 25 koneksi MySQL), MikroTik hEX RB750Gr3 (QoS Simple Queue), Perawatan PC spek rendah (Intel Celeron RAM 4GB), LAN Printer Sharing Terpusat, Backup & Recovery, Pembukuan Dana BOS/PIP/Prasejahtera, serta Sinkronisasi Dapodik, Datadik & e-Ijazah.
+1. **Data, Database & Microsoft Excel:** MySQL (Normalisasi 3NF, Query Optimization, Mitigasi Error 1040), Pembersihan & Migrasi Data ETL (12.117+ rekaman, 0% data loss), Rekonsiliasi Data Lintas Sumber (SQL & Excel), Microsoft Excel Lanjutan (`VLOOKUP`, `SUMIFS`, `COUNTIFS`, `COUNTIF`, `PROPER/TRIM`, `Pivot Table`, `Chart`, `Data Validation`, `Conditional Formatting`), Validasi & Sinkronisasi Portal Dinas, Otomasi Format Penomoran Virtual Account.
+2. **Backend & Pengembangan Web:** PHP (termasuk PHP 8.3/8.4), Laravel 13 (Sanctum, Passport OAuth 2.0, Blade), RESTful API & Manajemen Hak Akses (Granular RBAC), Svelte 5 (Runes), Tailwind CSS v4, JavaScript (ES6+), GSAP 3.12 (ScrollTrigger), HTML5/CSS3, Pengujian Otomatis PHPUnit (**121 passed / 1.148 assertions** pada SIM Notaris & PPAT; **250+ automated tests** lintas proyek), TDD / AAA Pattern.
+3. **IT Operations, Jaringan & Support:** MikroTik hEX RB750Gr3 & QoS Simple Queue, Jaringan LAN/WAN (300–400 Mbps untuk 60+ pengguna), Optimasi Shared Hosting (`SESSION_DRIVER=file` NVMe lokal, Inode GC, Little's Law `L <= 0.16` pada kuota 25 koneksi MySQL / Error 1040), Hardware Tuning PC Spek Rendah (Intel Celeron RAM 4GB), Backup & Recovery Data Berkala, LAN Printer Sharing Terpusat.
+4. **Administrasi Operasional & Keuangan:** Pembukuan Dana BOS, PIP & Prasejahtera, Buku Register Berkas & Pelacakan Arsip Fisik (Map/Box/Rak), Pemisahan Kas Kantor & Escrow Titipan Pajak/PNBP (PPh/BPHTB/PNBP ber-NTPN), Sinkronisasi Dapodik, Datadik & e-Ijazah (termasuk ANBK, Sulinjar, TKA, KSP, Siredi, IJOP), Digitalisasi Formulir Kepegawaian (HRIS).
+- **Workflow AI & Tooling Pendukung:** Prompt Engineering Terstruktur (XML/SSoT), AI Pair-Programming (Antigravity CLI), Optimasi Konteks LLM (`llms.txt`), Git/GitHub, Vite, Composer.
 
 ---
 
@@ -71,15 +78,31 @@ Full Stack Developer & Systems Engineer dengan pengalaman **3,5+ tahun** membang
 
 ---
 
-## 6. STUDI KASUS UNGGULAN: PIPELINE ETL & DASHBOARD KPI EXCEL
+## 6. KATALOG 6 PROYEK PORTOFOLIO TERPILIH (SINKRON DENGAN `index.html`)
 
-- **Pipeline Data & Dashboard KPI Microsoft Excel** (interaktif & tersedia unduh `.xlsx` di `https://misbahudin98.github.io/`):
-  - **Workbook 5 Tab (100% Formula Standar tanpa Mengubah Data Mentah):** `1_Raw_Data_Mentah` → `2_Master_Referensi` (3NF / Star Schema) → `3_Data_Bersih_ETL` (`PROPER`, `TRIM`, `VLOOKUP`, `COUNTIF`, format VA, Data Validation, Conditional Formatting) → `4_Dashboard_Visual` (`SUMIFS`, `COUNTIFS`, grafik tren bulanan & unit).
-  - **Hasil:** Memproses **60 log transaksi** → **55 data valid (91,7%)**, mengisolasi **5 anomali** (3 duplikat & 2 kode unit salah `UNT-99`), dan merekonsiliasi **Realisasi Rp 742.600.000** serta **Piutang Aktif Rp 51.600.000**.
+1. **01 — SIM Notaris & PPAT (Enterprise Vault `v6.31.0`):**
+   - *Status:* Sistem Produksi Klien · Repositori Privat (`notaris-ppat / register-berkas-escrow`).
+   - *Ringkasan:* Platform operasional kantor Notaris & PPAT berbasis **Laravel 13 Sanctum**, **Svelte 5 Runes**, dan **MySQL/SQLite WAL**. Mencakup 6 peran RBAC yuridis, Buku Register Berkas otomatis (`NOT-YYYY-XXXX` / `PPAT-YYYY-XXXX`), Master Layanan dengan *Snapshot Deep-Copy*, papan Kanban & progres 0–100%, pelacakan lokasi arsip fisik (Map, Box, Rak, Baris) & pratinjau dokumen warkah/minuta 15MB, keuangan **Dual-Pocket Escrow** (pemisahan mutlak kas honorarium kantor vs titipan pajak/PNBP ber-NTPN), cetak Kuitansi & Invoice A4, ekspor CSV aman CWE-1236, serta **121 PHPUnit tests (1.148 assertions)** dan optimasi Error 1040 (`L <= 0.16`, latensi `~65ms`).
+2. **02 — SIM-PQTM: Modul LTQ & Agenda Hafalan:**
+   - *Status:* Sistem Internal Lembaga · Repositori Privat (`sim-pqtm / ltq-agenda-hafalan`).
+   - *Ringkasan:* Modul manajemen hafalan Al-Qur'an untuk Yayasan Pendidikan Qur'an Thaifah Manshurah (PQTM) berbasis **Laravel 13 Sanctum** dan **Svelte 5**. Mencakup pengelolaan halaqah & Rumah Tahfidz (anti-konflik anggota per tahun ajaran + fitur **ustadzah badal**), jurnal setoran harian tahfidz 4 sesi (*Ziyadah, Muraja'ah, Talaqqi*) & tahsin dengan input massal atomik, ujian tasmi' 1–30 juz berbobot dinamis & approval penerbitan nomor syahadah, portal pantau wali santri real-time, pembatasan akses per halaqah (*BOLA defense*), dan **6 test suite LTQ**.
+3. **03 — Ekosistem SIM, PPDB & HRIS 3 Kampus (Ar-Rohmah Putri IBS):**
+   - *Status:* Sistem Produksi 3 Kampus · Repositori Privat (`sim-ppdb-hris / 3-kampus`).
+   - *Ringkasan:* Backend **Laravel Passport (OAuth 2.0)** dan **MySQL (3NF)** yang melayani **>10.000 pengguna aktif** lintas 3 kampus (Baby School, TK, SD, SMP, SMA). Didukung migrasi & pembersihan **12.117 data** (9.312 santri lama, 2.005 pegawai, 800 calon santri) dengan **0% data loss**, otomatisasi **format penomoran Virtual Account (VA)** yang selaras dengan nomor VA riil manual di bank/keuangan, notifikasi WhatsApp & Email Gateway, serta digitalisasi formulir HRIS (cuti, izin belajar, kontrak, perubahan status, PHK).
+4. **04 — Pipeline ETL & Dashboard KPI Microsoft Excel:**
+   - *Status:* Studi Kasus Interaktif & Unduh `.xlsx` (`https://misbahudin98.github.io/#studi-kasus-excel`, file `assets/files/Portofolio_Data_Pipeline_Dashboard_Misbahudin.xlsx`).
+   - *Workbook 5 Tab (100% Formula Standar tanpa Mengubah Data Mentah):* `1_Raw_Data_Mentah` → `2_Master_Referensi` (3NF / Star Schema) → `3_Data_Bersih_ETL` (`PROPER`, `TRIM`, `VLOOKUP`, `COUNTIF`, format VA `="8801"&TEXT(MONTH(B3),"00")&RIGHT(A3,3)`, Data Validation, Conditional Formatting) → `4_Dashboard_Visual` (`SUMIFS`, `COUNTIFS`, Pivot Table, grafik tren bulanan & kinerja per unit).
+   - *Hasil:* Memproses **60 log transaksi** (Excel Cabang, Form Web, Kasir, SQL) → **55 data valid (91,7%)**, mengisolasi **5 anomali** (3 duplikat & 2 kode unit salah `UNT-99`), dan merekonsiliasi **Realisasi Rp 742.600.000** serta **Piutang Aktif Rp 51.600.000**.
+5. **05 — Twinnie Group: Web Kesehatan Integratif:**
+   - *Status:* Live Demo Aktif (`https://misbahudin98.github.io/twinnie-group/`).
+   - *Ringkasan:* Platform web statis berkecepatan tinggi untuk layanan kesehatan keluarga integratif di Malang Raya (Baby Spa, Akupunktur/TCM, Psikologi Keluarga, & Kemitraan Syariah). Menggunakan HTML5 semantik, Tailwind CSS, Vanilla JS, JSON-LD Schema, memenuhi standar **WCAG 2.1 AA**, mencapai **FCP < 1,0 detik** di jaringan 4G tanpa biaya runtime server, serta dilengkapi alur reservasi **WhatsApp Booking Deep-Link**.
+6. **06 — Job Application Tracker & Multi-Platform Messaging Hub (Open Source):**
+   - *Status:* Open Source Repo Tool · Live Demo (`https://misbahudin98.github.io/tracker/`) | Source Code (`https://github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker`).
+   - *Ringkasan:* Aplikasi manajemen lamaran kerja berbasis HTML5, Tailwind CSS, Vanilla JS, **PHP 8 JSON API (`tracker/api.php`)** + fallback `LocalStorage`, dan **Python PDF Merger (`merge-application-pdf.py`)**. Merekam gaji, fasilitas/benefit, email & WhatsApp HRD ke JSON, menyusun redaksi pesan humanis berbeda per 5 platform (Email, WhatsApp, Glints, LinkedIn, Lainnya), menyediakan tombol kirim 1-klik ke **WhatsApp, Outlook Web, App Outlook, & Gmail**, Export/Import JSON, serta Mode Demo Publik Aman di GitHub Pages.
 
 ---
 
 ## 7. PENDIDIKAN
 
-- **Politeknik Negeri Malang (2016 – 2020):** D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (`S.Tr.Kom.`), **IPK 3.32 / 4.00** (153 SKS, Sangat Memuaskan, Terakreditasi A BAN-PT & ASIC-UK). PKL di **PT. DELIV TEHNOLOGI INDORAYA (Nilai A)**.
+- **Politeknik Negeri Malang (2016 – 2020):** D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (`S.Tr.Kom.`), **IPK 3.32 / 4.00** (153 SKS, Sangat Memuaskan, Terakreditasi A BAN-PT & ASIC-UK). PKL di **PT. DELIV TEHNOLOGI INDORAYA (Nilai A)**. Mata kuliah relevan sorotan portofolio: **Sistem Manajemen Basisdata (A)**, **Praktikum Algoritma & Struktur Data (A)**, **Business Intelligence (B+)**, **Statistika Terapan (B+)**.
 - **SMKN 2 Singosari (2013 – 2016):** Teknik Komputer dan Jaringan (TKJ).
