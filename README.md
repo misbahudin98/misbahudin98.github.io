@@ -250,6 +250,57 @@ Semua hasil rekapan di atas bisa langsung Anda lihat, ubah, dan kirim melalui ha
   "Buatkan surat lamaran kerja untuk posisi Admin"
   ```
 
+#### D. Template Prompt Lamaran Aman Model Ringan (Hydrogen Low / Hemat Token)
+
+Gunakan template terstruktur ini jika mengeksekusi lamaran kerja pada model ringan (*low-reasoning* seperti **Hydrogen Low**). Template ini dirancang berbasis **slot-filling** (mengambil fakta dari SSoT dan blueprint workspace), dilengkapi proteksi anti-halusinasi tautan Glints, *Anti-Overqualified / Flight-Risk Shield* (tanpa nada minder), serta opsi cetak **1 file HTML gabungan (Surat Lamaran + CV A4)**:
+
+```xml
+@lamaran
+
+<role>
+Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, ringkas, profesional).
+</role>
+
+<ssot_files>
+- Profil Kandidat: docs/cv_memory_ssot.md
+- Blueprint & Kerangka HTML: .agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md
+- Database Tracker: tracker/applications.json
+- Tautan Portofolio Wajib: https://misbahudin98.github.io/
+</ssot_files>
+
+<job_input>
+- Sumber Lowongan (URL / path gambar poster / teks copy-paste):
+  [Tempel URL Glints, path gambar di assets/cv/..., atau teks lowongan di sini]
+</job_input>
+
+<execution_steps>
+1. CEK SUMBER DULU: Baca detail lowongan (perusahaan, posisi persis JD, lokasi, penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD). Jika URL gagal dibuka/terblokir login, BERHENTI dan minta saya menempelkan teks/gambar lowongannya (DILARANG mengarang).
+2. KALIBRASI PERAN: Pilih tepat 1 Track (TRACK-A..D) dari blueprint. Terapkan Anti-Overqualified / Flight-Risk Shield: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih.
+3. BUAT 1 FILE HTML GABUNGAN SIAP CETAK A4 di assets/cv/src/Lamaran_Gabungan_<Posisi>_<Perusahaan>.html:
+   - Halaman 1: Surat Lamaran (Kerangka #2, sertakan tanda tangan file:///D:/laragon/www/misbahudin-portfolio/assets/ttd_cropped.png).
+   - Pisahkan halaman dengan CSS: .page-break { page-break-after: always; break-after: page; }
+   - Halaman 2: CV ATS 1 halaman (Kerangka #1, 8 bullet Google XYZ, TANPA tanda tangan).
+   - Jangan generate PDF otomatis.
+4. SUSUN REDAKSI SIAP SALIN (isi slot dari blueprint):
+   - Email: 140–190 kata, subjek sesuai ketentuan poster/JD, Value-Hook di paragraf 1.
+   - WhatsApp: 55–90 kata, 3 paragraf pendek, santun.
+   - Chat Glints: 60–90 kata, sapaan formal "Bapak/Ibu Tim Rekrutmen".
+5. SIMPAN KE JSON: Tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) ke tracker/applications.json beserta seluruh pesan (email, whatsapp, glints, linkedin, other).
+</execution_steps>
+
+<strict_rules>
+- DILARANG memakai nada minder/apologetik ("meskipun saya lulusan...", "saya tidak keberatan...").
+- DILARANG memakai klise AI ("berkontribusi maksimal", "berdedikasi tinggi", "dinamis", "antusias", "sinergi"), em-dash ("—"), atau sapaan kasual ("Halo Kak", "Min").
+- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai link portofolio selain https://misbahudin98.github.io/.
+</strict_rules>
+
+<verification>
+1. Validasi tracker/applications.json bebas syntax error.
+2. Pastikan tanda tangan hanya di Halaman 1 (Surat Lamaran) dan ada page-break A4 sebelum Halaman 2 (CV).
+3. Tampilkan ringkasan ID (APP-XXX), 3 kata kunci JD, serta redaksi Email, WA, dan Chat Glints siap salin.
+</verification>
+```
+
 ---
 
 ### 5. Panduan Menambahkan Skill Baru (MECE Checklist)
