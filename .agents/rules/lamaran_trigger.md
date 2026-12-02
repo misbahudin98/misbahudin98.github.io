@@ -26,3 +26,10 @@ Ketika pengguna menyertakan tag `@lamaran` atau `@apply` (atau meminta pencatata
    - **Tanda Tangan Surat Lamaran (`ttd_cropped.png`):** Khusus jika membuat **Surat Lamaran**, wajib mencantumkan `assets/ttd_cropped.png` tepat di atas nama `Misbahudin, S.Tr.Kom.`. Jangan cantumkan tanda tangan pada CV.
    - **Larangan Generate PDF/DOCX Otomatis:** Dilarang meng-generate `.pdf`/`.docx`, menjalankan headless browser cetak PDF, atau menggabung PDF secara otomatis. Pengguna mencetak `.html` ke PDF sendiri melalui browser (`Ctrl+P`).
    - Wajib jalankan verifikasi `powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "..."` sebelum selesai.
+
+5. **Klasifikasi Peran Nomor WhatsApp (Deterministik / Hydrogen-Low Safe)**:
+   - Sebelum menyusun `messages.whatsapp`, wajib klasifikasikan nomor WA pada poster/tautan ke tepat 1 mode:
+     - **`WA-MODE-1` (WA = Jalur Melamar Resmi / HRD / Rekrutmen):** Nomor WA tertera di bagian *"Cara Melamar / Kirim CV / HRD"*. Gunakan template **Kirim Berkas (1 PDF gabungan)**; jika Email juga tercantum di kotak yang sama, tambahkan kalimat *"Saya juga telah mengirimkan berkas melalui email sebagai arsip."*
+     - **`WA-MODE-2` (WA = Bagian Informasi / CS / Admin Umum / Narahubung Non-HRD):** Jalur lamaran resmi adalah Email/Portal, sedangkan WA bertanda *"Info / More Info / CS / Hubungi"*. **DILARANG** menulis *"bersama pesan ini saya kirimkan berkas"*; gunakan template **Konfirmasi Sopan Tanpa File** (mohon izin diteruskan ke bagian rekrutmen).
+     - **`WA-MODE-3` (Tidak Ada Nomor WA di Poster):** Kosongkan `target_whatsapp: ""` (dilarang mengarang nomor) dan isi `messages.whatsapp` dengan draf cadangan konfirmasi singkat.
+   - Jika poster mencantumkan nama narahubung WA (mis. `Ibu Siti` / `Bapak Andi`), simpan di `target_whatsapp_name` dan sapa langsung namanya pada baris pertama WA.

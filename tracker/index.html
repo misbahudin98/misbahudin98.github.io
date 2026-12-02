@@ -395,7 +395,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="f-target-email" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Alamat Email Tujuan</label>
             <input id="f-target-email" type="email" placeholder="hrd@perusahaan.co.id" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
@@ -403,6 +403,10 @@
           <div>
             <label for="f-target-whatsapp" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Nomor WhatsApp Tujuan</label>
             <input id="f-target-whatsapp" type="text" placeholder="+62 812-3456-7890" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
+          </div>
+          <div>
+            <label for="f-target-wa-name" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Nama Kontak WA (Opsional)</label>
+            <input id="f-target-wa-name" type="text" placeholder="Ibu Siti / Bapak Andi" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink" />
           </div>
         </div>
 
@@ -991,7 +995,7 @@
             '<td class="py-3.5 px-4 min-w-[190px]">' +
               '<span class="inline-block px-2 py-0.5 rounded bg-paper border border-hairline font-mono text-[11px] font-semibold text-ink">' + escapeHtml(a.primary_channel || '-') + '</span>' +
               (a.target_email ? '<div class="text-xs text-navy mt-1 break-all">Email: ' + escapeHtml(a.target_email) + '</div>' : '') +
-              (a.target_whatsapp ? '<div class="text-xs text-emerald-800 mt-0.5 whitespace-nowrap">WA: ' + escapeHtml(a.target_whatsapp) + '</div>' : '') +
+              (a.target_whatsapp ? '<div class="text-xs text-emerald-800 mt-0.5 whitespace-nowrap">WA: ' + escapeHtml(a.target_whatsapp) + (a.target_whatsapp_name ? ' <span class="text-slateMuted">(' + escapeHtml(a.target_whatsapp_name) + ')</span>' : '') + '</div>' : '') +
               (a.target_contact ? '<div class="text-xs text-slateMuted mt-0.5 break-words max-w-[230px]">' + escapeHtml(a.target_contact) + '</div>' : '') +
             '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap">' +
@@ -1001,7 +1005,7 @@
             '<td class="py-3.5 px-4 whitespace-nowrap">' + pdfCell + '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap text-right">' +
               '<div class="inline-flex flex-wrap justify-end items-center gap-1.5 font-mono text-[11px]">' +
-                '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
+                '<a href="' + waUrl + '" data-wa-send="1" data-id="' + safeId + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
                 '<a href="' + outlookWebUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
                 '<a href="' + mailtoUrl + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
                 '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
@@ -1039,7 +1043,7 @@
                 '<div class="font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-1">Saluran &amp; Kontak</div>' +
                 '<span class="inline-block px-2 py-0.5 rounded bg-surface border border-hairline font-mono text-[11px] font-semibold text-ink">' + escapeHtml(a.primary_channel || '-') + '</span>' +
                 (a.target_email ? '<div class="text-xs text-navy mt-1 break-all">Email: ' + escapeHtml(a.target_email) + '</div>' : '') +
-                (a.target_whatsapp ? '<div class="text-xs text-emerald-800 mt-0.5 break-all">WA: ' + escapeHtml(a.target_whatsapp) + '</div>' : '') +
+                (a.target_whatsapp ? '<div class="text-xs text-emerald-800 mt-0.5 break-all">WA: ' + escapeHtml(a.target_whatsapp) + (a.target_whatsapp_name ? ' <span class="text-slateMuted">(' + escapeHtml(a.target_whatsapp_name) + ')</span>' : '') + '</div>' : '') +
                 (a.target_contact ? '<div class="text-xs text-slateMuted mt-0.5 break-words">' + escapeHtml(a.target_contact) + '</div>' : '') +
               '</div>' +
               '<div>' +
@@ -1048,7 +1052,7 @@
               '</div>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-[11px]">' +
-              '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
+              '<a href="' + waUrl + '" data-wa-send="1" data-id="' + safeId + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
               '<a href="' + outlookWebUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
               '<a href="' + mailtoUrl + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
               '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
@@ -1178,8 +1182,50 @@
           '&body=' + encodeURIComponent(emailObj.body || '');
       }
 
+      function getDynamicGreeting(now) {
+        var h = (now || new Date()).getHours();
+        if (h >= 5 && h < 11) return 'Selamat pagi';
+        if (h >= 11 && h < 15) return 'Selamat siang';
+        if (h >= 15 && h < 18) return 'Selamat sore';
+        return 'Salam hormat';
+      }
+
+      function isBusinessHours(now) {
+        var d = now || new Date();
+        var day = d.getDay();
+        var h = d.getHours();
+        return day >= 1 && day <= 5 && h >= 8 && h < 17;
+      }
+
+      function applyDynamicWaGreeting(text, app, now) {
+        var raw = String(text || '');
+        if (!raw) return raw;
+        var greet = getDynamicGreeting(now);
+        var out = raw;
+        if (out.indexOf('{{SAPAAN_WAKTU}}') !== -1) {
+          out = out.replace(/\{\{SAPAAN_WAKTU\}\}/g, greet);
+        } else {
+          out = out.replace(/^(Selamat\s+(?:pagi\/siang|pagi|siang|sore|malam)|Salam\s+hormat)\b/i, greet);
+        }
+        var waName = (app && app.target_whatsapp_name) ? String(app.target_whatsapp_name).trim() : '';
+        if (waName) {
+          if (out.indexOf('{{NAMA_WA}}') !== -1) {
+            out = out.replace(/\{\{NAMA_WA\}\}/g, waName);
+          } else {
+            var firstLine = out.split('\n')[0] || '';
+            if (firstLine.toLowerCase().indexOf(waName.toLowerCase()) === -1) {
+              out = out.replace(
+                /^((?:Selamat\s+(?:pagi|siang|sore|malam)|Salam\s+hormat)\s+)(Bapak\/Ibu(?:\s+Tim\s+Rekrutmen(?:\s+[^,\.\n]+)?)?)([,\.\n])/,
+                '$1' + waName + '$3'
+              );
+            }
+          }
+        }
+        return out;
+      }
+
       function buildWaUrl(app) {
-        var waText = (app.messages && app.messages.whatsapp) || '';
+        var waText = applyDynamicWaGreeting((app.messages && app.messages.whatsapp) || '', app);
         var digits = normalizeWaDigits(app.target_whatsapp || app.target_contact || '');
         if (digits) {
           return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(waText);
@@ -1202,7 +1248,7 @@
         var metaBar = document.getElementById('msg-meta-bar');
         var contactLines = [];
         if (app.target_email) contactLines.push('<div><strong>Email:</strong> ' + escapeHtml(app.target_email) + '</div>');
-        if (app.target_whatsapp) contactLines.push('<div><strong>WhatsApp:</strong> ' + escapeHtml(app.target_whatsapp) + '</div>');
+        if (app.target_whatsapp) contactLines.push('<div><strong>WhatsApp:</strong> ' + escapeHtml(app.target_whatsapp) + (app.target_whatsapp_name ? ' (' + escapeHtml(app.target_whatsapp_name) + ')' : '') + '</div>');
         if (app.target_contact) contactLines.push('<div class="text-slateMuted">' + escapeHtml(app.target_contact) + '</div>');
         metaBar.innerHTML =
           '<div><span class="font-mono text-[10px] uppercase text-slateMuted block mb-0.5">Kontak Tujuan &amp; Ketentuan File</span>' +
@@ -1282,7 +1328,7 @@
         } else {
           subWrap.classList.add('hidden');
           var textVal = msgs[tab] || '(Belum ada draf untuk platform ini)';
-          bodyBox.textContent = textVal;
+          bodyBox.textContent = (tab === 'whatsapp' && msgs[tab]) ? applyDynamicWaGreeting(textVal, activeMsgApp) : textVal;
           if (tab === 'whatsapp') {
             launchBtn.href = buildWaUrl(activeMsgApp);
             launchBtn.textContent = 'Kirim via WhatsApp';
@@ -1312,6 +1358,13 @@
 
       document.getElementById('btn-copy-body').addEventListener('click', function () {
         copyString(document.getElementById('msg-body-box').textContent, 'Isi pesan');
+      });
+
+      document.getElementById('btn-send-wa').addEventListener('click', function () {
+        if (activeMsgApp) this.href = buildWaUrl(activeMsgApp);
+        if (!isBusinessHours()) {
+          showToast('Di luar jam kerja (Senin–Jumat 08.00–17.00): sapaan WA disesuaikan otomatis.');
+        }
       });
 
       msgModalClose.addEventListener('click', function () { closeModal(msgModal); });
@@ -1357,6 +1410,7 @@
           document.getElementById('f-channel').value = app.primary_channel || 'Email';
           document.getElementById('f-target-email').value = app.target_email || '';
           document.getElementById('f-target-whatsapp').value = app.target_whatsapp || '';
+          document.getElementById('f-target-wa-name').value = app.target_whatsapp_name || '';
           document.getElementById('f-contact').value = app.target_contact || '';
           document.getElementById('f-docs').value = (app.required_docs || []).join(', ');
           document.getElementById('f-filename-rule').value = app.filename_rule || '';
@@ -1426,6 +1480,7 @@
           primary_channel: document.getElementById('f-channel').value,
           target_email: document.getElementById('f-target-email').value.trim(),
           target_whatsapp: document.getElementById('f-target-whatsapp').value.trim(),
+          target_whatsapp_name: document.getElementById('f-target-wa-name').value.trim(),
           target_contact: document.getElementById('f-contact').value.trim(),
           status: document.getElementById('f-status').value,
           required_docs: splitCsv(document.getElementById('f-docs').value),
@@ -1468,6 +1523,15 @@
 
       /* TABLE / CARD EVENTS, FILTERS & PAGINATION */
       document.getElementById('applications-list-wrap').addEventListener('click', function (e) {
+        var waLink = e.target.closest('a[data-wa-send="1"]');
+        if (waLink) {
+          var waApp = findApp(waLink.getAttribute('data-id'));
+          if (waApp) waLink.href = buildWaUrl(waApp);
+          if (!isBusinessHours()) {
+            showToast('Di luar jam kerja (Senin–Jumat 08.00–17.00): sapaan WA disesuaikan otomatis.');
+          }
+          return;
+        }
         var btn = e.target.closest('button[data-action]');
         if (!btn) return;
         var action = btn.getAttribute('data-action');
@@ -1576,24 +1640,24 @@
         programmer: {
           email: {
             subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin, S.Tr.Kom.',
-            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nSelamat pagi/siang Bapak/Ibu,\n\nPerkenalkan, nama saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun dalam membangun dan memelihara aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan basis data MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung dalam satu file PDF. Ringkasan proyek serta demo aplikasi dapat ditinjau melalui tautan berikut:\n\nPortofolio: https://misbahudin98.github.io/\nGitHub: https://github.com/misbahudin98\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nDengan hormat,\n\nPerkenalkan, nama saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman 4+ tahun dalam membangun dan memelihara sistem web serta basis data menggunakan PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis 250+ pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung. Ringkasan proyek serta demo aplikasi dapat ditinjau melalui tautan berikut:\n\nPortofolio: https://misbahudin98.github.io/\nGitHub: https://github.com/misbahudin98\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
           },
-          whatsapp: 'Selamat pagi/siang [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, lulusan D4 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] yang saya peroleh informasinya melalui [Sumber Info].\n\nSaya berpengalaman lebih dari 4 tahun mengembangkan aplikasi web menggunakan PHP (Laravel), JavaScript (Svelte), dan MySQL, termasuk menangani migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio kerja saya dapat ditinjau di https://misbahudin98.github.io/.\n\nApabila berkenan, saya siap mengirimkan CV dan mengikuti tahap tes atau wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
-          glints: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema dan berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya memiliki pengalaman lebih dari 4 tahun membangun aplikasi web dengan PHP (Laravel), JavaScript, dan MySQL (3NF), mulai dari perancangan API, pengelolaan hak akses pengguna, migrasi data dalam jumlah besar, hingga pengujian otomatis PHPUnit. Saya juga siap bekerja sama dengan tim untuk mengerjakan fitur yang sesuai kebutuhan pengguna.\n\nPortofolio dan demo proyek saya dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98. Saya siap mengikuti tahap seleksi atau wawancara kapan saja sesuai jadwal tim rekrutmen. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
-          linkedin: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang), bermaksud melamar posisi [Nama Posisi]. Berpengalaman lebih dari 4 tahun membangun sistem web PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), termasuk migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
-          other: 'Misbahudin, S.Tr.Kom. (D4 / Setara S1 Teknik Informatika Politeknik Negeri Malang, domisili Kab. Malang). Berpengalaman 4+ tahun membangun aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), perancangan API, migrasi 12.117 data tanpa kehilangan data, serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98 | WhatsApp: +62 822-3282-8065.',
-          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun dalam membangun dan memelihara aplikasi web berbasis PHP (Laravel), JavaScript (Svelte), dan basis data MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya melampirkan CV dan berkas pendukung, sedangkan ringkasan proyek serta demo aplikasi dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98'
+          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, lulusan D4 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] yang saya peroleh informasinya melalui [Sumber Info].\n\nSaya berpengalaman 4+ tahun mengembangkan sistem web dan basis data menggunakan PHP (Laravel), JavaScript (Svelte), dan MySQL, termasuk menangani migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio kerja saya dapat ditinjau di https://misbahudin98.github.io/.\n\nApabila berkenan, saya siap mengirimkan CV dan mengikuti tahap tes atau wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema dan berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya memiliki pengalaman 4+ tahun membangun sistem web dan basis data dengan PHP (Laravel), JavaScript, dan MySQL (3NF), mulai dari perancangan API, pengelolaan hak akses pengguna, migrasi data dalam jumlah besar, hingga pengujian otomatis PHPUnit. Saya juga siap bekerja sama dengan tim untuk mengerjakan fitur yang sesuai kebutuhan pengguna.\n\nPortofolio dan demo proyek saya dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98. Saya siap mengikuti tahap seleksi atau wawancara kapan saja sesuai jadwal tim rekrutmen. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang), bermaksud melamar posisi [Nama Posisi]. Berpengalaman 4+ tahun membangun sistem web dan basis data PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), termasuk migrasi 12.117 data tanpa kehilangan data serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
+          other: 'Misbahudin, S.Tr.Kom. (D4 / Setara S1 Teknik Informatika Politeknik Negeri Malang, domisili Kab. Malang). Berpengalaman 4+ tahun membangun sistem web dan basis data berbasis PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF), perancangan API, migrasi 12.117 data tanpa kehilangan data, serta pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98 | WhatsApp: +62 822-3282-8065.',
+          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nSaya memiliki pengalaman 4+ tahun dalam membangun dan memelihara sistem web serta basis data berbasis PHP (Laravel), JavaScript (Svelte), dan MySQL (3NF). Dalam keseharian kerja, saya terbiasa merancang API, mengatur hak akses pengguna, membersihkan dan memigrasikan 12.117 data tanpa kehilangan data, menjaga kestabilan aplikasi pada server berkapasitas terbatas, serta menulis 250+ pengujian otomatis PHPUnit untuk memastikan sistem berjalan konsisten.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem yang dibangun mudah digunakan dan sesuai alur kerja tim. Sebagai bahan pertimbangan, saya melampirkan CV dan berkas pendukung, sedangkan ringkasan proyek serta demo aplikasi dapat ditinjau melalui https://misbahudin98.github.io/ dan https://github.com/misbahudin98.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat berdiskusi lebih lanjut pada tahap wawancara.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98'
         },
         admin: {
           email: {
             subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin',
-            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nSelamat pagi/siang Bapak/Ibu,\n\nPerkenalkan, nama saya Misbahudin, berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun di bidang administrasi kantor, pembukuan kas, dan pengolahan data. Pada pekerjaan terakhir sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang, tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, disiplin pada tenggat kerja, serta siap bekerja penuh waktu di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung sesuai ketentuan lowongan.\n\nPortofolio: https://misbahudin98.github.io/\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin'
+            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nDengan hormat,\n\nPerkenalkan, nama saya Misbahudin, berdomisili di Kabupaten Malang. Melalui email ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang. Tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, disiplin pada tenggat kerja, serta siap bekerja penuh waktu jangka panjang di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung sesuai ketentuan lowongan.\n\nStudi Kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan yang Bapak/Ibu berikan. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin'
           },
-          whatsapp: 'Selamat pagi/siang [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan di [Sumber Info].\n\nSaya berpengalaman lebih dari 4 tahun di bidang administrasi, pembukuan kas, dan pengolahan data menggunakan Microsoft Excel (terakhir sebagai Tata Usaha dan Bendahara sekolah). Saya terbiasa menginput data dengan teliti, memeriksa kelengkapan berkas, serta menjaga kerapian arsip sesuai SOP.\n\nApabila diperkenankan, saya siap mengirimkan CV serta berkas lamaran dan mengikuti tahap wawancara. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
-          glints: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, berdomisili di Kabupaten Malang dan siap bekerja di lokasi [Kota/Penempatan]. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya berpengalaman lebih dari 4 tahun menangani administrasi perkantoran, pencatatan kas, pengarsipan dokumen, serta rekap dan verifikasi data harian menggunakan Microsoft Office (Excel dan Word). Pada pengalaman terakhir sebagai Tata Usaha dan Bendahara sekolah, saya terbiasa mencocokkan angka agar tidak ada selisih, menjaga kelengkapan berkas, dan menyelesaikan laporan rutin tepat waktu sesuai SOP.\n\nSaya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
-          linkedin: 'Selamat pagi/siang Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin dari Malang, bermaksud melamar posisi [Nama Posisi]. Saya berpengalaman lebih dari 4 tahun di bidang administrasi perkantoran, pembukuan kas, pengarsipan, serta pengolahan dan verifikasi data Microsoft Excel (terakhir sebagai Tata Usaha dan Bendahara SMKS Taruna Bhakti Malang) dengan akurasi 100% sesuai SOP. Portofolio: https://misbahudin98.github.io/. Terima kasih atas kesempatannya.',
-          other: 'Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema, berdomisili di Kab. Malang. Berpengalaman 4+ tahun di bidang administrasi perkantoran, pembukuan kas (Tata Usaha dan Bendahara sekolah), pengarsipan dokumen fisik maupun digital, serta verifikasi data menggunakan Microsoft Office (Excel dan Word) sesuai SOP. Siap bekerja penuh waktu di [Kota/Penempatan]. WhatsApp: +62 822-3282-8065.',
-          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman lebih dari 4 tahun di bidang administrasi perkantoran, pembukuan kas, dan pengolahan data. Pada pekerjaan terakhir sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang, tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, menjaga kerapian pengarsipan fisik dan digital, disiplin pada tenggat kerja, serta siap bekerja penuh waktu di [Kota/Penempatan]. Bersama surat ini saya lampirkan CV dan berkas pendukung sebagai bahan pertimbangan.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Portofolio: https://misbahudin98.github.io/'
+          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nPerkenalkan, saya Misbahudin, berdomisili di Kabupaten Malang. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan di [Sumber Info].\n\nSaya berpengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (termasuk 1 tahun sebagai Tata Usaha dan Bendahara sekolah) menggunakan Microsoft Excel. Saya terbiasa menginput data dengan teliti, memeriksa kelengkapan berkas, serta menjaga kerapian arsip sesuai SOP.\n\nApabila diperkenankan, saya siap mengirimkan CV serta berkas lamaran dan mengikuti tahap wawancara. Studi kasus Excel saya tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, berdomisili di Kabupaten Malang dan siap bekerja penuh waktu di lokasi [Kota/Penempatan]. Saya bermaksud melamar posisi [Nama Posisi] di [Nama Perusahaan].\n\nSaya berpengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara sekolah yang menangani pencatatan kas, pengarsipan dokumen, serta verifikasi data harian menggunakan Microsoft Office (Excel dan Word) dengan akurasi 100% sesuai SOP.\n\nStudi kasus Excel saya dapat ditinjau di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan. Terima kasih atas waktu dan perhatian Bapak/Ibu.',
+          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]. Saya Misbahudin dari Malang, bermaksud melamar posisi [Nama Posisi]. Saya berpengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara SMKS Taruna Bhakti Malang, dengan akurasi pengolahan data Microsoft Excel 100% sesuai SOP. Studi kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel. Terima kasih atas kesempatannya.',
+          other: 'Misbahudin, lulusan D4 (Setara S1) Teknik Informatika Polinema, berdomisili di Kab. Malang. Berpengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (termasuk 1 tahun sebagai Tata Usaha dan Bendahara sekolah), pengarsipan dokumen fisik maupun digital, serta verifikasi data Microsoft Office (Excel dan Word) sesuai SOP. Siap bekerja penuh waktu di [Kota/Penempatan]. Studi kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel | WhatsApp: +62 822-3282-8065.',
+          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dan berdomisili di Kabupaten Malang. Melalui surat ini, saya bermaksud mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan yang saya peroleh melalui [Sumber Info].\n\nSaya memiliki pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang. Tugas harian saya meliputi pencatatan kas masuk dan keluar, penyusunan laporan rutin, pemeriksaan kelengkapan berkas, serta penginputan dan verifikasi data di Microsoft Excel dengan tingkat akurasi 100%. Sebelumnya, saya juga terbiasa mencocokkan dan merapikan data antarbagian agar catatan keuangan serta administrasi tetap tertib tanpa selisih.\n\nSaya terbiasa bekerja mengikuti prosedur operasional standar (SOP), teliti terhadap angka maupun dokumen, menjaga kerapian pengarsipan fisik dan digital, disiplin pada tenggat kerja, serta siap bekerja penuh waktu jangka panjang di [Kota/Penempatan]. Bersama surat ini saya lampirkan CV dan berkas pendukung sebagai bahan pertimbangan.\n\nAtas waktu dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih. Besar harapan saya dapat mengikuti tahap seleksi berikutnya.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.\nWhatsApp: +62 822-3282-8065 | Email: misbah.udin@outlook.co.id | Studi Kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel'
         }
       };
 
@@ -1626,6 +1690,7 @@
 
       function fillTemplatePlaceholders(text, vars) {
         return String(text || '')
+          .replace(/\{\{SAPAAN_WAKTU\}\}/g, getDynamicGreeting())
           .replace(/\[Nama Perusahaan\]/g, vars.company)
           .replace(/\[Nama Posisi\]/g, vars.position)
           .replace(/\[Sumber Info\]/g, vars.source)
@@ -1697,12 +1762,13 @@
         var place = (document.getElementById('f-placement').value || '').trim();
         var loc = (document.getElementById('f-location').value || '').trim();
         var ch = (document.getElementById('f-channel').value || '').trim();
+        var waName = (document.getElementById('f-target-wa-name').value || '').trim();
         return {
           company: c || '[Nama Perusahaan]',
           position: p || '[Nama Posisi]',
           source: (ch && ch !== 'Lainnya') ? ch : '[Sumber Info]',
           location: place || loc || '[Kota/Penempatan]',
-          hrd: 'Bapak/Ibu Tim Rekrutmen',
+          hrd: waName || 'Bapak/Ibu Tim Rekrutmen',
           tanggal: formatIndonesianDate(new Date())
         };
       }

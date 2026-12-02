@@ -277,13 +277,13 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, ringkas, profesion
 1. CEK SUMBER DULU: Baca detail lowongan (perusahaan, posisi persis JD, lokasi, penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD). Jika URL gagal dibuka/terblokir login, BERHENTI dan minta saya menempelkan teks/gambar lowongannya (DILARANG mengarang).
 2. KALIBRASI PERAN: Pilih tepat 1 Track (TRACK-A..D) dari blueprint. Terapkan Anti-Overqualified / Flight-Risk Shield: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih.
 3. BUAT 1 FILE HTML GABUNGAN SIAP CETAK A4 di assets/cv/src/Lamaran_Gabungan_<Posisi>_<Perusahaan>.html:
-   - Halaman 1: Surat Lamaran (Kerangka #2, sertakan tanda tangan file:///D:/laragon/www/misbahudin-portfolio/assets/ttd_cropped.png).
+   - Halaman 1: Surat Lamaran (Kerangka #2, sertakan tanda tangan ../../ttd_cropped.png).
    - Pisahkan halaman dengan CSS: .page-break { page-break-after: always; break-after: page; }
    - Halaman 2: CV ATS 1 halaman (Kerangka #1, 8 bullet Google XYZ, TANPA tanda tangan).
    - Jangan generate PDF otomatis.
 4. SUSUN REDAKSI SIAP SALIN (isi slot dari blueprint):
    - Email: 140–190 kata, subjek sesuai ketentuan poster/JD, Value-Hook di paragraf 1.
-   - WhatsApp: 55–90 kata, 3 paragraf pendek, santun.
+   - WhatsApp: 55–90 kata, 3 paragraf pendek, santun. Wajib cek peran nomor WA: WA-MODE-1 (WA = HRD/Cara Melamar → kirim 1 PDF gabungan) vs WA-MODE-2 (WA = Info/CS → konfirmasi sopan TANPA file) vs WA-MODE-3 (tanpa WA → target_whatsapp kosong). Jika ada nama kontak WA, simpan ke target_whatsapp_name.
    - Chat Glints: 60–90 kata, sapaan formal "Bapak/Ibu Tim Rekrutmen".
 5. SIMPAN KE JSON: Tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) ke tracker/applications.json beserta seluruh pesan (email, whatsapp, glints, linkedin, other).
 </execution_steps>
