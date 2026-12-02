@@ -13,7 +13,7 @@
    - **Partikel & Penanda Lisan:** *"ya, Bu/Pak"*, *"nih"*, *"sih"*, *"dong"*, *"kok"*, *"deh"*, *"lho"*, *"kan"*.
    - **Kosakata Percakapan / Tidak Baku:** *"pakai"*, *"lewat"*, *"kalau"*, *"jadi"*, *"bikin"*, *"nggak/gak/enggak"*, *"banget"*, *"beres"*, *"ketemu"*, *"cek ulang"*, *"HP"*, *"pengen"*, *"kasih"*, *"coba-coba"*, *"ngurus"*, *"nyambung"*.
    - **Singkatan Chat & Informalitas:** *"yg"*, *"dgn"*, *"utk"*, *"tdk"*, *"tks"*, *"makasih"*, *"sy"*, *"bpk"*, *"sm"*, *"krn"*.
-   - **Klise Pasif & Brosur HRD (Weak Resume Fillers):** *"bertanggung jawab untuk"*, *"bertanggung jawab atas"*, *"mampu bekerja di bawah tekanan"*, *"pekerja keras"*, *"berdedikasi tinggi"*, *"jujur dan ulet"*, *"memiliki motivasi tinggi"*, *"siap belajar hal baru"* (tanpa bukti angka/SOP nyata).
+   - **Klise Pasif & Brosur HRD (Weak Resume Fillers):** *"bertanggung jawab untuk"*, *"bertanggung jawab atas"*, *"mampu bekerja di bawah tekanan"*, *"pekerja keras"*, *"berdedikasi tinggi"*, *"berkontribusi maksimal"*, *"antusias"*, *"sinergi"*, *"Besar harapan saya"*, *"jujur dan ulet"*, *"memiliki motivasi tinggi"*, *"siap belajar hal baru"* (tanpa bukti angka/SOP nyata).
    - **Pembuka Pasif pada Chat Singkat (WA/Glints/LinkedIn):** Dilarang membuang baris pertama dengan *"Perkenalkan, nama saya..."*; buka langsung dengan **Value Hook** (Jabatan + 4+ tahun + 1 bukti metrik).
    - **Emoji & Tanda Baca Berlebihan:** Dilarang menyematkan emoji, tanda seru berulang (`!!`), atau elipsis informal (`...`) pada pesan lamaran.
 

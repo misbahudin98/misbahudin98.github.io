@@ -83,9 +83,9 @@ ul{margin:2px 0 0;padding-left:15px}li{text-align:left;margin-bottom:1.5px}
 
 ---
 
-## 2. KERANGKA HTML TERKUNCI #2: SURAT LAMARAN (1 HALAMAN A4 + TTD)
+## 2. KERANGKA HTML TERKUNCI #2: SURAT LAMARAN (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD)
 
-Hanya dibuat jika diminta pengguna atau disyaratkan lowongan. Simpan ke `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`.
+Desain standar internasional (*Harvard FAS / Cultivated Culture / TheLadders 7.4s*): **Matching Letterhead Header** selaras dengan CV + **Value-First Opener** + **2–3 Scannable Proof Bullets** (menggantikan tembok paragraf yang membosankan). Simpan ke `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`.
 
 ```html
 <!DOCTYPE html>
@@ -93,25 +93,124 @@ Hanya dibuat jika diminta pengguna atau disyaratkan lowongan. Simpan ke `assets/
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
-body{margin:0;padding:1.8cm 2.1cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.5pt;line-height:1.42;color:#1F2937}
+body{margin:0;padding:1.5cm 2cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.2pt;line-height:1.38;color:#1F2937}
+.lh{border-bottom:1.5px solid #1E3A8A;padding-bottom:6px;margin-bottom:14px}
+.lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}
+.lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}
+.lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}
 p{margin:0 0 9px;text-align:justify}
-.sig{margin-left:55%;margin-top:12px}
+ul{margin:4px 0 10px;padding-left:18px}
+li{text-align:left;margin-bottom:4px}
+.sig{margin-left:55%;margin-top:14px}
 .sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
-.footer-contact{margin-top:14px;font-size:9.5pt;color:#334155}
-.footer-contact span{display:inline-block;white-space:nowrap}
 </style></head><body>
+<div class="lh">
+  <h1>Misbahudin, S.Tr.Kom.</h1>
+  <div class="hl">{{POSISI_EXACT_JD}} | {{TRACK_HEADLINE_SUFFIX}}</div>
+  <p class="c"><span>Kab. Malang, Jawa Timur</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: {{LINK_PORTOFOLIO_TRACK}}</span></p>
+</div>
 <p>Malang, {{TANGGAL_SURAT}}</p>
 <p>Kepada Yth.<br>Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}<br>{{KOTA_PERUSAHAAN}}<br>di Tempat</p>
 <p><b>Perihal: Lamaran Pekerjaan - {{POSISI_EXACT_JD}}</b></p>
 <p>Dengan hormat,</p>
-<p>Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang yang berdomisili di Kabupaten Malang. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.</p>
-<p>{{PARAGRAF_2_JD_MIRROR_DAN_BUKTI_50_70_KATA}}</p>
-<p>{{PARAGRAF_3_SOP_FLIGHT_RISK_SHIELD_LAMPIRAN_45_60_KATA}}</p>
-<p>Terima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang Bapak/Ibu tentukan.</p>
+<p>Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}}. Melalui surat ini, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.</p>
+<p>Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, berikut ringkasan capaian kerja yang relevan:</p>
+<ul>
+{{BUKTI_BULLET_SURAT}}
+</ul>
+<p>{{PARAGRAF_3_SOP_FLIGHT_RISK_SHIELD_LAMPIRAN_35_50_KATA}}</p>
+<p>Terima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang ditentukan.</p>
 <div class="sig"><p style="margin-bottom:4px">Hormat saya,</p>
 <img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin">
 <p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p></div>
-<p class="footer-contact"><span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: https://misbahudin98.github.io/</span></p>
+</body></html>
+```
+
+---
+
+## 2B. KERANGKA HTML TERKUNCI #3: GABUNGAN 2 HALAMAN A4 (SURAT LAMARAN + CV ATS)
+
+Gunakan kerangka ini jika pengguna meminta **1 file HTML gabungan** di `assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`. Salin CSS & struktur persis tanpa mengubah `.page-break` maupun penempatan `ttd_cropped.png` (hanya di Halaman 1).
+
+```html
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Lamaran Gabungan - {{POSISI_EXACT_JD}} ({{PERUSAHAAN}})</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2937}
+.page-break{page-break-after:always;break-after:page}
+/* Halaman 1: Surat Lamaran */
+.cover-letter-page{padding:1.5cm 2cm;font-size:10.2pt;line-height:1.38}
+.lh{border-bottom:1.5px solid #1E3A8A;padding-bottom:6px;margin-bottom:14px}
+.lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}
+.lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}
+.lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}
+.cover-letter-page p{margin:0 0 9px;text-align:justify}
+.cover-letter-page ul{margin:4px 0 10px;padding-left:18px}
+.cover-letter-page li{text-align:left;margin-bottom:4px}
+.sig{margin-left:55%;margin-top:14px}
+.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
+/* Halaman 2: CV ATS */
+.cv-page{padding:1.1cm 1.5cm;font-size:9.3pt;line-height:1.27}
+.cv-page h1{font-size:17pt;margin:0;color:#0F172A;letter-spacing:.4px}
+.cv-page .hl{font-size:10.8pt;font-weight:600;color:#1E3A8A;margin:2px 0 4px}
+.cv-page .c{margin:0;text-align:left}.cv-page .c span{display:inline-block;white-space:nowrap}
+.cv-page h2{font-size:10.2pt;text-transform:uppercase;color:#1E3A8A;border-bottom:1px solid #CBD5E1;margin:8.5px 0 4px;padding-bottom:1px;letter-spacing:.3px}
+.cv-page p{margin:0;text-align:justify}
+.cv-page .r{display:flex;justify-content:space-between;font-weight:700;margin-top:5px}
+.cv-page .r span:last-child{font-weight:400;white-space:nowrap}
+.cv-page ul{margin:2px 0 0;padding-left:15px}.cv-page li{text-align:left;margin-bottom:1.5px}
+</style></head><body>
+<div class="cover-letter-page">
+  <div class="lh">
+    <h1>Misbahudin, S.Tr.Kom.</h1>
+    <div class="hl">{{POSISI_EXACT_JD}} | {{TRACK_HEADLINE_SUFFIX}}</div>
+    <p class="c"><span>Kab. Malang, Jawa Timur</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: {{LINK_PORTOFOLIO_TRACK}}</span></p>
+  </div>
+  <p>Malang, {{TANGGAL_SURAT}}</p>
+  <p>Kepada Yth.<br>Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}<br>{{KOTA_PERUSAHAAN}}<br>di Tempat</p>
+  <p><b>Perihal: Lamaran Pekerjaan - {{POSISI_EXACT_JD}}</b></p>
+  <p>Dengan hormat,</p>
+  <p>Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}}. Melalui surat ini, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.</p>
+  <p>Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, berikut ringkasan capaian kerja yang relevan:</p>
+  <ul>
+  {{BUKTI_BULLET_SURAT}}
+  </ul>
+  <p>{{PARAGRAF_3_SOP_FLIGHT_RISK_SHIELD_LAMPIRAN_35_50_KATA}}</p>
+  <p>Terima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang ditentukan.</p>
+  <div class="sig"><p style="margin-bottom:4px">Hormat saya,</p>
+  <img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin">
+  <p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p></div>
+</div>
+<div class="page-break"></div>
+<div class="cv-page">
+  <h1>Misbahudin, S.Tr.Kom.</h1>
+  <div class="hl">{{POSISI_EXACT_JD}} | {{TRACK_HEADLINE_SUFFIX}}</div>
+  <p class="c"><span>Kab. Malang, Jawa Timur, 65162</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span></p>
+  <p class="c"><span>Portofolio: https://misbahudin98.github.io/</span> | <span>LinkedIn: https://www.linkedin.com/in/misbahudin98</span>{{OPSIONAL_GITHUB_UNTUK_TRACK_D}}</p>
+  <h2>Ringkasan Profesional</h2>
+  <p>{{RINGKASAN_45_65_KATA}}</p>
+  <h2>Keahlian Utama</h2>
+  <ul>
+    <li><b>{{SKILL_KAT_1}}:</b> {{JD_KW_1_3_DAN_SKILL_1}}</li>
+    <li><b>{{SKILL_KAT_2}}:</b> {{SKILL_ISI_2}}</li>
+    <li><b>{{SKILL_KAT_3}}:</b> {{SKILL_ISI_3}}</li>
+  </ul>
+  <h2>Pengalaman Kerja</h2>
+  <div class="r"><span>{{JABATAN_1}} | Freelance</span><span>Remote / Malang | September 2026 – Sekarang</span></div>
+  <ul>{{EXP_1_BULLETS}}</ul>
+  <div class="r"><span>{{JABATAN_2}} | SMKS Taruna Bhakti Malang</span><span>Malang | Juli 2025 – Juli 2026</span></div>
+  <ul>{{EXP_2_BULLETS}}</ul>
+  <div class="r"><span>{{JABATAN_3}} | Ar-Rohmah Putri Islamic Boarding School</span><span>Malang | Juni 2021 – Januari 2025</span></div>
+  <ul>{{EXP_3_BULLETS}}</ul>
+  <h2>{{JUDUL_PROYEK_PENDUKUNG}}</h2>
+  <p>{{PROYEK_PENDUKUNG_35_50_KATA}}</p>
+  <h2>Pendidikan</h2>
+  <div class="r"><span>Politeknik Negeri Malang – D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (S.Tr.Kom.)</span><span>2016 – 2020</span></div>
+  <p>IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)</p>
+  <div class="r"><span>SMKN 2 Singosari – Teknik Komputer dan Jaringan</span><span>2013 – 2016</span></div>
+</div>
 </body></html>
 ```
 
@@ -142,8 +241,11 @@ p{margin:0 0 9px;text-align:justify}
     2. `<li><b>Koordinasi & Rekonsiliasi:</b> Berkoordinasi dengan Keuangan dan Humas untuk menjaga alur informasi satu arah dan menyamakan format Virtual Account manual bank.</li>`
     3. `<li><b>Sosialisasi TU & Formulir:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan menertibkan formulir cuti serta kontrak agar penerapan berjalan optimal.</li>`
 - **Proyek Pendukung:** `<b>Studi Kasus Rekap & Dashboard Microsoft Excel:</b> Mengolah 60 log transaksi menjadi 55 data valid (91,7%), memisahkan 5 data duplikat dan kode salah, lalu merekonsiliasi realisasi Rp 742.600.000 dan piutang Rp 51.600.000 via SUMIFS/COUNTIFS tanpa mengubah data asli (https://misbahudin98.github.io/#studi-kasus-excel).`
-- **Slot Surat Lamaran P2 & P3 (`TRACK-A`):**
-  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang saya mengelola pembukuan kas rutin (BOS dan PIP), memeriksa kelengkapan dokumen, dan menjaga akurasi data Microsoft Excel sebesar 100%. Sebelumnya, saya juga menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih.`
+- **Slot Surat Lamaran `{{BUKTI_BULLET_SURAT}}` & P3 (`TRACK-A`):**
+  - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
+    - `<li><b>Pembukuan &amp; Dokumen:</b> Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.</li>`
+    - `<li><b>Rekonsiliasi &amp; Arsip:</b> Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.</li>`
+    - `<li><b>Kesesuaian JD ({{JD_KW_1_3}}):</b> Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.</li>`
   - **P3 (Flight-Risk Shield):** `Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
 ### B. `TRACK-B` (Data Entry / Data Analyst / Database / Admin Monitoring / Rekonsiliasi)
@@ -167,8 +269,10 @@ p{margin:0 0 9px;text-align:justify}
     2. `<li><b>Alur Data Satu Arah:</b> Berkoordinasi dengan tim pengembang, Keuangan, dan Humas untuk menyatukan alur data PPDB dan menghapus duplikat lintas unit.</li>`
     3. `<li><b>Otomasi Format Virtual Account:</b> Menyusun otomatisasi format penomoran Virtual Account yang sama dengan nomor VA manual bank untuk menekan kesalahan pencocokan.</li>`
 - **Proyek Pendukung:** `<b>Pipeline ETL & Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).`
-- **Slot Surat Lamaran P2 & P3 (`TRACK-B`):**
-  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saya memiliki pengalaman membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) tanpa kehilangan data, sekaligus menyelesaikan selisih pencatatan antarbagian. Pada peran terakhir, saya menjaga validitas data instansi 100% dan menyusun rekap analisis menggunakan rumus Excel lanjutan.`
+- **Slot Surat Lamaran `{{BUKTI_BULLET_SURAT}}` & P3 (`TRACK-B`):**
+  - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
+    - `<li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>`
+    - `<li><b>Validitas &amp; Excel Lanjutan:</b> Menjaga validitas data instansi 100% dan menyusun rekap analisis memakai rumus Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).</li>`
   - **P3:** `Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
 ### C. `TRACK-C` (IT Support / Staf IT / Operator Sekolah / Jaringan)
@@ -192,8 +296,10 @@ p{margin:0 0 9px;text-align:justify}
     2. `<li><b>Migrasi 12.117 Data:</b> Memigrasikan dan membersihkan 12.117 data dari SQL/Excel lama ke sistem baru dengan 0% data hilang.</li>`
     3. `<li><b>Sosialisasi TU & Otomasi:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan memasang notifikasi WhatsApp/Email otomatis untuk mengurangi beban kerja admin.</li>`
 - **Proyek Pendukung:** `<b>Job Application Tracker & Infrastruktur Pendukung:</b> Membangun aplikasi pencatatan kerja berbasis HTML5, Tailwind CSS, PHP 8 JSON API, dan PowerShell auditor dengan alur kerja terstruktur serta mode demo publik aman (https://misbahudin98.github.io/tracker/).`
-- **Slot Surat Lamaran P2 & P3 (`TRACK-C`):**
-  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas di SMKS Taruna Bhakti Malang saya menata bandwidth MikroTik 300-400 Mbps untuk 60+ pengguna, membangun LAN printer sharing yang menghemat 100% biaya printer baru, merawat PC spesifikasi rendah, dan menjaga akurasi data Dapodik serta ANBK 100%. Sebelumnya, saya juga mendampingi staf non-IT selama 3,5 tahun.`
+- **Slot Surat Lamaran `{{BUKTI_BULLET_SURAT}}` & P3 (`TRACK-C`):**
+  - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
+    - `<li><b>Jaringan &amp; Printer Sharing:</b> Menata bandwidth MikroTik 300-400 Mbps untuk 60+ pengguna di SMKS Taruna Bhakti Malang dan membangun LAN printer sharing yang menghemat 100% biaya printer baru.</li>`
+    - `<li><b>Perawatan PC &amp; Portal Dinas:</b> Merawat PC spesifikasi rendah, menjaga validitas data Dapodik dan ANBK 100%, dan mendampingi staf non-IT selama 3,5 tahun.</li>`
   - **P3:** `Saya terbiasa menangani kendala teknis dengan cepat, berkomunikasi jelas dengan pengguna non-IT, mematuhi SOP perawatan perangkat, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
 ### D. `TRACK-D` (Full Stack / Backend / Programmer / Web / Systems Engineer)
@@ -217,8 +323,10 @@ p{margin:0 0 9px;text-align:justify}
     2. `<li><b>ETL 12.117 Data:</b> Memigrasikan 12.117 data santri dan pegawai dari SQL/Excel lama ke MySQL baru dengan 0% data hilang.</li>`
     3. `<li><b>Kepemimpinan Proyek & VA:</b> Memimpin rilis aplikasi Santri/Pegawai (6 bulan) dan PPDB (3+2 bulan), menjaga alur satu arah antarunit, dan menyusun format VA otomatis.</li>`
 - **Proyek Pendukung:** `<b>SIM Notaris & PPAT dan Job Application Tracker:</b> Mengembangkan sistem produksi Laravel 13 dan Svelte 5 (121 PHPUnit tests / 1.148 assertions, cetak A4, ekspor CSV aman) serta web tracker open-source PHP 8 JSON API dan PowerShell auditor (https://misbahudin98.github.io/).`
-- **Slot Surat Lamaran P2 & P3 (`TRACK-D`):**
-  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saya terbiasa merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan skema MySQL (3NF) yang melayani lebih dari 10.000 pengguna, memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.`
+- **Slot Surat Lamaran `{{BUKTI_BULLET_SURAT}}` & P3 (`TRACK-D`):**
+  - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
+    - `<li><b>Arsitektur Laravel &amp; Svelte 5:</b> Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan basis data MySQL (3NF) yang melayani lebih dari 10.000 pengguna.</li>`
+    - `<li><b>Integritas Data &amp; Pengujian:</b> Memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.</li>`
   - **P3:** `Saya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung, sedangkan portofolio serta repositori tersedia di https://misbahudin98.github.io/ dan https://github.com/misbahudin98.`
 
 ---
@@ -227,7 +335,7 @@ p{margin:0 0 9px;text-align:justify}
 
 > **Routing Tautan `{{LINK_PORTOFOLIO_TRACK}}` & Kontak WA Bernama:** Isi `https://misbahudin98.github.io/#studi-kasus-excel` untuk `TRACK-A` (Admin/Excel) & `TRACK-B` (Data), dan `https://misbahudin98.github.io/` untuk `TRACK-C` (IT Support) & `TRACK-D` (Developer). Untuk WhatsApp, `{{SAPAAN_WAKTU}}` otomatis disesuaikan oleh `tracker/index.html` berdasarkan jam kirim (`Selamat pagi`/`siang`/`sore`/`Salam hormat`). Jika poster mencantumkan **nama kontak WhatsApp / HRD** (mis. `Ibu Siti Kusrini` / `Bapak Andi`), simpan ke field JSON **`target_whatsapp_name`** dan langsung sebut namanya pada baris pertama pesan WhatsApp (tanpa menduplikasi `Bapak/Ibu`).
 
-### 1. `email` (`subject` + `body`, 140–190 kata)
+### 1. `email` (`subject` + `body`, 140–190 kata, Scannable Proof Bullets)
 - **Subject:** `Lamaran Kerja - {{POSISI_EXACT_JD}} - Misbahudin, S.Tr.Kom.` *(ikuti aturan poster jika ada)*
 - **Body:**
 ```text
@@ -236,11 +344,13 @@ Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}
 
 Dengan hormat,
 
-Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang yang berdomisili di Kabupaten Malang. Dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.
+Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} ({{SATU_BUKTI_METRIK_TRACK}}). Saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.
 
-{{PARAGRAF_RELEVANSI_TRACK_55_75_KATA}}
+Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, berikut ringkasan pengalaman yang relevan:
+- {{EMAIL_BULLET_1}}
+- {{EMAIL_BULLET_2}}
 
-Saya siap bekerja penuh waktu sesuai SOP dan menjaga ketepatan tenggat kerja bersama tim. Sebagai bahan pertimbangan, saya lampirkan {{DAFTAR_BERKAS_TERLAMPIR}}. Ringkasan proyek dapat dilihat melalui tautan berikut:
+Saya siap bekerja sesuai SOP dan menjaga ketepatan tenggat kerja bersama tim. Sebagai bahan pertimbangan, saya lampirkan {{DAFTAR_BERKAS_TERLAMPIR}}. Ringkasan proyek dapat dilihat melalui tautan berikut:
 
 Portofolio: {{LINK_PORTOFOLIO_TRACK}}
 LinkedIn: https://www.linkedin.com/in/misbahudin98
@@ -252,7 +362,7 @@ Hormat saya,
 Misbahudin, S.Tr.Kom.
 ```
 
-### 2. `whatsapp` (55–90 kata, tepat 3 paragraf, 0 `"serta"` berlebih)
+### 2. `whatsapp` (55–90 kata, tepat 3 paragraf, maks 1 `"serta"`)
 
 > **Tabel Keputusan Cepat (Hydrogen-Low Safe — Pilih Tepat 1 Mode):**
 > | Ciri pada Poster / Tautan | Mode | Aksi pada Pesan WA |
@@ -265,7 +375,7 @@ Misbahudin, S.Tr.Kom.
 ```text
 {{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.
 
-Saya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}}.
+Saya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} ({{SATU_BUKTI_METRIK_TRACK}}), saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}}.
 
 Bersama pesan ini saya kirimkan 1 berkas PDF gabungan lamaran (dan telah saya kirimkan pula melalui email sebagai arsip) serta tautan {{LINK_PORTOFOLIO_TRACK}}. Saya siap mengikuti tahap seleksi sesuai jadwal Bapak/Ibu. Terima kasih atas waktu dan perhatiannya.
 ```
@@ -278,7 +388,7 @@ Saya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili 
 Melalui pesan ini saya izin mengonfirmasi pengiriman berkas tersebut agar dapat diteruskan ke bagian rekrutmen apabila diperlukan, dengan tautan pendukung di {{LINK_PORTOFOLIO_TRACK}}. Terima kasih atas waktu dan bantuannya.
 ```
 
-### 3. `glints` (60–90 kata, tepat 3 paragraf, TANPA "Halo Kak")
+### 3. `glints` (60–90 kata, tepat 3 paragraf, maks 1 `"serta"`, TANPA "Halo Kak")
 ```text
 Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},
 
@@ -298,7 +408,7 @@ Ringkasan proyek relevan tersedia di {{LINK_PORTOFOLIO_TRACK}}. Saya siap berdis
 
 ### 5. `other` (35–55 kata, tepat 1 paragraf)
 ```text
-Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}. Siap mendukung {{KEBUTUHAN_UTAMA_JD}} secara penuh waktu, teliti sesuai SOP, dan disiplin tenggat. Portofolio: {{LINK_PORTOFOLIO_TRACK}}
+Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}. Siap mendukung {{KEBUTUHAN_UTAMA_JD}} secara teliti sesuai SOP dan disiplin tenggat. Portofolio: {{LINK_PORTOFOLIO_TRACK}}
 ```
 
 ### 6. `follow_up` (H+5 / H+7 setelah lamaran dikirim, 45–65 kata)
@@ -306,4 +416,30 @@ Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Mala
 Yth. Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}},
 
 Saya Misbahudin, yang sebelumnya mengirimkan lamaran untuk posisi {{POSISI_EXACT_JD}} pada {{TANGGAL_KIRIM}}. Dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} ({{SATU_BUKTI_METRIK_TRACK}}), saya izin menanyakan perkembangan proses seleksi dan siap mengikuti tes atau wawancara sesuai jadwal Bapak/Ibu. Terima kasih.
+```
+
+---
+
+## 5. MASTER PROMPT `@lamaran` SIAP SALIN (HYDROGEN-LOW SAFE)
+
+Gunakan prompt ringkas ini saat melamar lowongan baru agar model ringan maupun besar menghasilkan output identik, bebas jejak AI, dan lolos `audit-redaksi.ps1`:
+
+```text
+@lamaran
+<ssot>
+- Profil: docs/cv_memory_ssot.md
+- Blueprint & Kerangka HTML #3: .agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md
+- Tracker: tracker/applications.json
+- Portofolio Wajib: https://misbahudin98.github.io/ (atau #studi-kasus-excel untuk TRACK-A/B)
+</ssot>
+<job_input>
+[Tempel URL / path gambar poster / teks lowongan di sini]
+</job_input>
+<rules>
+1. Baca sumber lowongan dulu; jika URL gagal dibuka, BERHENTI dan minta teks/gambar.
+2. Pilih tepat 1 Track (TRACK-A..D) dan ekstrak POSISI_EXACT_JD, JD_KW_1..3, KEBUTUHAN_UTAMA_JD.
+3. Buat 1 file HTML gabungan A4 di assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html menggunakan Kerangka #3 (Halaman 1: Surat Lamaran Letterhead + 2-3 bullet + ../../ttd_cropped.png; .page-break; Halaman 2: CV ATS 8 bullet tanpa TTD). Jangan generate PDF.
+4. Simpan entri baru (APP-XXX) ke tracker/applications.json dengan skema baku: created_at (YYYY-MM-DD), primary_channel (Email/WhatsApp/Glints/LinkedIn/Lainnya), benefits (array), keywords (array), required_docs (array), dan 5 pesan (maks 1 "serta" di WA/Glints, gunakan {{SAPAAN_WAKTU}} di WA).
+5. Jalankan audit-redaksi.ps1 pada JSON dan file HTML gabungan (-DocType combined) hingga STATUS: PASS.
+</rules>
 ```

@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [string]$HtmlPath = "",
-    [ValidateSet("cv", "surat", "auto")]
+    [ValidateSet("cv", "surat", "combined", "auto")]
     [string]$DocType = "auto",
     [string]$JsonPath = "",
     [string]$AppId = "",
@@ -28,15 +28,19 @@ $warnings = [System.Collections.Generic.List[string]]::new()
 $passes = [System.Collections.Generic.List[string]]::new()
 
 function Test-ForbiddenLanguage {
-    param([string]$Text, [string]$ContextLabel)
+    param(
+        [string]$Text,
+        [string]$ContextLabel,
+        [switch]$AllowDynamicWaPlaceholders
+    )
 
     $casualPatterns = @(
         @{ Name = "Sapaan kasual (Halo Kak / Kak / Min)"; Pattern = '(?i)\b(halo\s+kak|kak|min|bro|sis|gan)\b' },
         @{ Name = "Partikel lisan (ya, Bu/Pak / nih / sih / dong)"; Pattern = '(?i)(\bya,?\s*(bu|pak)\b|\b(nih|sih|dong|kok|deh|lho)\b)' },
         @{ Name = "Kosakata lisan (pakai/lewat/kalau/HP/beres/ketemu/cek ulang)"; Pattern = '(?i)(\b(pakai|lewat|kalau|bikin|nggak|gak|enggak|banget|beres|ketemu|cek\s+ulang|hp|pengen|coba-coba|ngurus|nyambung)\b|(?<!terima\s)\bkasih\b)' },
         @{ Name = "Singkatan chat (yg/dgn/utk/tdk/tks/makasih)"; Pattern = '(?i)\b(yg|dgn|utk|tdk|tks|makasih|sy|bpk|krn)\b' },
-        @{ Name = "Klise AI (passionate/synergy/semangat membara/visioner/fast learner)"; Pattern = '(?i)\b(passionate|synergy|semangat\s+membara|individu\s+(?:yang\s+)?dinamis|visioner|fast\s+learner|cutting-edge|leverage)\b' },
-        @{ Name = "Klise pasif HRD (bertanggung jawab atas/untuk, pekerja keras, berdedikasi tinggi)"; Pattern = '(?i)(bertanggung\s+jawab\s+(?:untuk|atas)|mampu\s+bekerja\s+di\s+bawah\s+tekanan|pekerja\s+keras|berdedikasi\s+tinggi|jujur\s+dan\s+ulet|memiliki\s+motivasi\s+tinggi)' },
+        @{ Name = "Klise AI (passionate/synergy/semangat membara/visioner/fast learner/antusias/sinergi)"; Pattern = '(?i)\b(passionate|synergy|semangat\s+membara|individu\s+(?:yang\s+)?dinamis|visioner|fast\s+learner|cutting-edge|leverage|antusias|sinergi)\b' },
+        @{ Name = "Klise pasif HRD (bertanggung jawab atas/untuk, pekerja keras, berdedikasi tinggi, berkontribusi maksimal, besar harapan saya)"; Pattern = '(?i)(bertanggung\s+jawab\s+(?:untuk|atas)|mampu\s+bekerja\s+di\s+bawah\s+tekanan|pekerja\s+keras|berdedikasi\s+tinggi|berkontribusi\s+maksimal|besar\s+harapan\s+saya|jujur\s+dan\s+ulet|memiliki\s+motivasi\s+tinggi)' },
         @{ Name = "Jejak AI / Bocoran Prompt (em-dash, tanpa placeholder, jargon AI, guna, rekam jejak)"; Pattern = "(?i)(\u2014|tanpa\s+placeholder|NO_PLACEHOLDER|Enterprise\s+Vault|Little'?s\s+Law|berproteksi\s+BOLA|CWE-1236|\bguna\b|terbukti\s+mengeksekusi|rekam\s+jejak|menyelaraskan|\bkomprehensif\b|\bholistik\b)" },
         @{ Name = "Negative framing (belum pernah / hal baru bagi saya)"; Pattern = '(?i)(belum\s+pernah|hal\s+baru\s+bagi\s+saya|meskipun\s+saya\s+belum)' }
     )
@@ -48,7 +52,11 @@ function Test-ForbiddenLanguage {
     }
 
     if (-not $AllowTemplatePlaceholders) {
-        if ($Text -match '\{\{[^}]+\}\}|\[(?:Tanggal|Nama|Kota|Sumber|Posisi|Perusahaan|Kebutuhan)[^\]]*\]') {
+        $textToCheck = $Text
+        if ($AllowDynamicWaPlaceholders) {
+            $textToCheck = $textToCheck -replace '\{\{(?:SAPAAN_WAKTU|NAMA_WA)\}\}', ''
+        }
+        if ($textToCheck -match '\{\{[^}]+\}\}|\[(?:Tanggal|Nama|Kota|Sumber|Posisi|Perusahaan|Kebutuhan)[^\]]*\]') {
             $failures.Add("[$ContextLabel] Terdeteksi placeholder belum diganti -> '$($Matches[0])'")
         }
     }
@@ -84,7 +92,13 @@ if ($HtmlPath) {
         $rawHtml = Get-Content -Path $HtmlPath -Raw -Encoding UTF8
         $resolvedType = $DocType
         if ($resolvedType -eq "auto") {
-            if ($HtmlPath -match '(?i)surat_lamaran') { $resolvedType = "surat" } else { $resolvedType = "cv" }
+            if ($HtmlPath -match '(?i)lamaran_gabungan' -or ($rawHtml -match 'page-break' -and $rawHtml -match 'cover-letter-page' -and $rawHtml -match 'cv-page')) {
+                $resolvedType = "combined"
+            } elseif ($HtmlPath -match '(?i)surat_lamaran') {
+                $resolvedType = "surat"
+            } else {
+                $resolvedType = "cv"
+            }
         }
 
         # CSS & A4 Layout
@@ -139,7 +153,88 @@ if ($HtmlPath) {
 
         Test-ForbiddenLanguage -Text $plainBody -ContextLabel "HTML-$resolvedType"
 
-        if ($resolvedType -eq "cv") {
+        if ($resolvedType -eq "combined") {
+            $splitMatch = [regex]::Match($bodyHtml, '(?s)^(.*?)<div[^>]*class="[^"]*page-break[^"]*"[^>]*>(.*)$')
+            if (-not $splitMatch.Success) {
+                $failures.Add("[Combined] Pemisah halaman .page-break tidak ditemukan antara Surat Lamaran dan CV.")
+            } else {
+                $suratPartHtml = $splitMatch.Groups[1].Value
+                $cvPartHtml = $splitMatch.Groups[2].Value
+                $suratPlain = [System.Net.WebUtility]::HtmlDecode(($suratPartHtml -replace '<[^>]+>', ' '))
+                $cvPlain = [System.Net.WebUtility]::HtmlDecode(($cvPartHtml -replace '<[^>]+>', ' '))
+                $suratWc = Get-WordCount -PlainText $suratPlain
+                $cvWc = Get-WordCount -PlainText $cvPlain
+
+                Test-ForbiddenLanguage -Text $suratPlain -ContextLabel "Combined-Surat"
+                Test-ForbiddenLanguage -Text $cvPlain -ContextLabel "Combined-CV"
+
+                if ($suratPartHtml -match 'ttd_cropped\.png') {
+                    $passes.Add("[Combined-Surat] Gambar tanda tangan ttd_cropped.png terpasang di Halaman 1.")
+                } else {
+                    $failures.Add("[Combined-Surat] Wajib menyematkan ttd_cropped.png pada Halaman 1 (Surat Lamaran).")
+                }
+                if ($cvPartHtml -match 'ttd_cropped\.png|ttd\.png') {
+                    $failures.Add("[Combined-CV] Dilarang memasang tanda tangan pada Halaman 2 (CV).")
+                } else {
+                    $passes.Add("[Combined-CV] Halaman 2 (CV) bebas gambar tanda tangan.")
+                }
+
+                if ($suratWc -lt 140 -or $suratWc -gt 320) {
+                    $failures.Add("[Combined-Surat] Jumlah kata ($suratWc) di luar batas aman 1 halaman A4 (140-320 kata).")
+                } else {
+                    $passes.Add("[Combined-Surat] Jumlah kata ideal ($suratWc kata).")
+                }
+                $sertaSurat = ([regex]::Matches($suratPlain, '(?i)\bserta\b')).Count
+                if ($sertaSurat -gt 2) {
+                    $failures.Add("[Combined-Surat] Terlalu banyak pengulangan kata 'serta' ($sertaSurat kali, maks 2).")
+                } else {
+                    $passes.Add("[Combined-Surat] Ritme kata 'serta' natural ($sertaSurat/2).")
+                }
+
+                $idx1 = $cvPartHtml.IndexOf("September 2026")
+                $idx2 = $cvPartHtml.IndexOf("Juli 2025")
+                $idx3 = $cvPartHtml.IndexOf("Juni 2021")
+                if ($idx1 -ge 0 -and $idx2 -gt $idx1 -and $idx3 -gt $idx2) {
+                    $passes.Add("[Combined-CV] Urutan kronologis mundur valid (September 2026 -> Juli 2025 -> Juni 2021).")
+                } else {
+                    $failures.Add("[Combined-CV] Urutan kronologis pengalaman kerja tidak valid.")
+                }
+
+                $metricMatches = [regex]::Matches($cvPlain, '(?i)(?:\b\d+(?:[.,]\d+)*\s*(?:%|tahun|data|pengguna|user|Mbps|tests?|assertions|kampus|log|anomali|juz|sesi|peran)\b|Rp\s*\d+|\b\d+\+)')
+                if ($metricMatches.Count -ge 4) {
+                    $passes.Add("[Combined-CV] Bukti metrik terukur memadai ($($metricMatches.Count) metrik angka ditemukan).")
+                } else {
+                    $failures.Add("[Combined-CV] Bukti metrik angka kurang ($($metricMatches.Count) ditemukan, minimal 4).")
+                }
+
+                $liMatches = [regex]::Matches($cvPartHtml, '(?s)<li[^>]*>(.*?)</li>')
+                $overLimitBullets = 0
+                foreach ($li in $liMatches) {
+                    $liText = [System.Net.WebUtility]::HtmlDecode(($li.Groups[1].Value -replace '<[^>]+>', ' '))
+                    $liWords = Get-WordCount -PlainText $liText
+                    if ($liWords -gt 34) {
+                        $overLimitBullets++
+                        $failures.Add("[Combined-CV] Bullet terlalu panjang ($liWords kata, maks 34): '$($liText.Substring(0, [Math]::Min(55, $liText.Length)))...'")
+                    }
+                }
+                if ($overLimitBullets -eq 0 -and $liMatches.Count -gt 0) {
+                    $passes.Add("[Combined-CV] Seluruh $($liMatches.Count) bullet ringkas & scannable.")
+                }
+
+                if ($cvWc -lt 320 -or $cvWc -gt 580) {
+                    $failures.Add("[Combined-CV] Jumlah kata ($cvWc) di luar batas aman 1 halaman A4 (320-580 kata).")
+                } else {
+                    $passes.Add("[Combined-CV] Jumlah kata ideal ($cvWc kata, pas 1 halaman A4).")
+                }
+
+                $sertaCv = ([regex]::Matches($cvPlain, '(?i)\bserta\b')).Count
+                if ($sertaCv -gt 4) {
+                    $failures.Add("[Combined-CV] Terlalu banyak pengulangan kata 'serta' ($sertaCv kali, maks 4).")
+                } else {
+                    $passes.Add("[Combined-CV] Ritme kata 'serta' natural ($sertaCv/4).")
+                }
+            }
+        } elseif ($resolvedType -eq "cv") {
             # Chronological order: Sep 2026 < Jul 2025 < Jun 2021
             $idx1 = $rawHtml.IndexOf("September 2026")
             $idx2 = $rawHtml.IndexOf("Juli 2025")
@@ -265,10 +360,10 @@ if ($JsonPath) {
                 $txt = $channels[$ch]
                 if (-not $txt) { continue }
                 $label = "$id/$ch"
-                Test-ForbiddenLanguage -Text $txt -ContextLabel $label
+                Test-ForbiddenLanguage -Text $txt -ContextLabel $label -AllowDynamicWaPlaceholders:($ch -eq "whatsapp")
 
-                if ($ch -in @("whatsapp", "glints", "linkedin") -and $txt -match '(?i)Perkenalkan,\s*nama\s+saya') {
-                    $warnings.Add("[$label] Pembuka pasif ('Perkenalkan, nama saya...'). Gunakan Value-Hook First.")
+                if ($txt -match '(?i)Perkenalkan,\s*nama\s+saya') {
+                    $failures.Add("[$label] Pembuka pasif ('Perkenalkan, nama saya...'). Gunakan Value-Hook First.")
                 }
 
                 $sertaChat = ([regex]::Matches($txt, '(?i)\bserta\b')).Count

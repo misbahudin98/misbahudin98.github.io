@@ -48,9 +48,10 @@ Ketika pengguna menyebut ID (`APP-001`, dll.) atau nama perusahaan:
 
 ## 4. WORKFLOW 3: GENERATE DOKUMEN HTML SIAP CETAK (HTML-ONLY, ZERO PDF)
 
-1. **Output Wajib `.html` Mandiri (Hemat Token & Standar Google XYZ):**
+1. **Output Wajib `.html` Mandiri (Hemat Token, Executive Letterhead & Standar Google XYZ):**
    - Generate **CV HTML** di `assets/cv/src/CV_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html` memakai **Kerangka HTML Terkunci #1** dan tepat **8 bullet Google XYZ** (15–26 kata/bullet, pola `2-3-3` untuk Track A/B/C atau `3-2-3` untuk Track D) pada `references/redaksi_blueprints_and_html_templates.md`.
-   - Generate **Surat Lamaran HTML** di `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html` memakai **Kerangka HTML Terkunci #2** (Value-Hook First, JD Mirror, Flight-Risk Shield, Low-Friction CTA) **hanya** jika diminta pengguna atau disyaratkan pada lowongan.
+   - Generate **Surat Lamaran HTML** di `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html` memakai **Kerangka HTML Terkunci #2** (Matching Letterhead + Value-First + 2–3 Scannable Proof Bullets + Flight-Risk Shield + Low-Friction CTA) **hanya** jika diminta pengguna atau disyaratkan pada lowongan.
+   - Generate **HTML Gabungan 2 Halaman A4** di `assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html` memakai **Kerangka HTML Terkunci #3** (Halaman 1: Surat Lamaran + `../../ttd_cropped.png`, dipisah `.page-break`, Halaman 2: CV ATS tanpa tanda tangan) bila diminta dokumen gabungan.
    - **Tanda Tangan Khusus Surat Lamaran:** Wajib menyematkan `../../ttd_cropped.png` di atas `Misbahudin, S.Tr.Kom.` pada Surat Lamaran. Dilarang memasang tanda tangan pada CV.
 2. **Larangan Generate PDF/DOCX Otomatis:**
    - **DILARANG** mengonversi atau meng-generate file `.pdf`/`.docx`, menjalankan headless browser cetak PDF, atau menggabung PDF secara otomatis (kecuali pengguna secara eksplisit meminta `"cetakkan/buatkan PDF sekarang"`). Pengguna mencetak HTML ke PDF sendiri lewat browser (`Ctrl+P`).

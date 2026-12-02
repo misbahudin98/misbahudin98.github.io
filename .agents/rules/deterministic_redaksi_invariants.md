@@ -16,6 +16,7 @@
 3. **Penamaan File Deterministik:**
    - **CV:** `assets/cv/src/CV_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`
    - **Surat Lamaran** *(HANYA dibuat jika diminta pengguna atau disyaratkan lowongan)*: `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`
+   - **Gabungan 2 Halaman A4 (Surat Lamaran + CV):** `assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html` (memakai **Kerangka #3** dengan `.page-break`).
 
 ---
 
@@ -60,17 +61,17 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 
 ---
 
-## 4. INVARIANT 4 — CONTRACT LOCK: SURAT LAMARAN HTML (1 HALAMAN A4 + TTD)
+## 4. INVARIANT 4 — CONTRACT LOCK: SURAT LAMARAN HTML (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD)
 
 1. **Kapan Dibuat:** HANYA dibuat jika diminta pengguna atau disyaratkan pada lowongan.
-2. **Kunci CSS & Slot Paragraf (Tepat 4 Paragraf Isi, Total 165–220 Kata):**
-   - Gunakan kerangka HTML terkunci (`padding:1.8cm 2.1cm`, `10.5pt`, `line-height:1.42`).
-   - **P1 — Pembuka Human-Balanced (35–50 kata, Minto Pyramid):** Awali langsung dengan identitas ringkas (`Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang yang berdomisili di Kabupaten Malang`), pengalaman 4 tahun + 1 fakta konkret Track, maksud melamar `{{POSISI_EXACT_JD}}` di `{{PERUSAHAAN}}`, dan sumber info (tanpa gaya iklan AI).
-   - **P2 — JD Mirror + Bukti Angka (50–70 kata):** Hubungkan langsung `{{KEBUTUHAN_UTAMA_JD}}` dengan 2 bukti kerja terukur dari Track Bank.
-   - **P3 — Readiness & Flight-Risk Shield (45–60 kata):** Tegaskan kepatuhan SOP, ketelitian kerja, dan komitmen penuh waktu jangka panjang di `{{KOTA_PENEMPATAN}}` (kritis untuk `TRACK-A`), diikuti kalimat lampiran netral (`CV dan berkas pendukung`, jangan klaim `"1 file PDF"` otomatis).
-   - **P4 — Low-Friction CTA (20–30 kata):** Penutup baku + kesiapan mengikuti tes/wawancara sesuai jadwal HRD.
-3. **Tanda Tangan & Footer:**
-   - Wajib memuat `<img src="file:///D:/laragon/www/misbahudin-portfolio/assets/ttd_cropped.png" alt="Tanda tangan Misbahudin">` di atas `<b>Misbahudin, S.Tr.Kom.</b>`, diikuti footer kontak 1 baris `white-space:nowrap`.
+2. **Kunci CSS & Slot Terstruktur (Total 140–240 Kata):**
+   - Gunakan **Kerangka #2** (atau **Kerangka #3** bila digabung dengan CV) dengan **Matching Letterhead Header** (`padding:1.5cm 2cm`, `10.2pt`, `line-height:1.38`).
+   - **P1 — Pembuka Value-First (30–45 kata):** Identitas ringkas + pengalaman 4+ tahun + maksud melamar `{{POSISI_EXACT_JD}}` di `{{PERUSAHAAN}}` dan sumber info (tanpa `"Perkenalkan, nama saya..."`).
+   - **Blok Bukti Relevan (2–3 bullet ringkas, 12–20 kata/bullet):** Poin terukur dari Track Bank yang langsung menjawab `{{KEBUTUHAN_UTAMA_JD}}`.
+   - **P3 — Readiness & Flight-Risk Shield (35–50 kata):** Kepatuhan SOP, ketelitian kerja, komitmen kerja di `{{KOTA_PENEMPATAN}}`, dan kalimat lampiran netral (`CV dan berkas pendukung`).
+   - **P4 — Low-Friction CTA (15–25 kata):** Penutup baku + kesiapan tes/wawancara (tanpa `"Besar harapan saya"`).
+3. **Tanda Tangan:**
+   - Wajib memuat `<img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin">` di atas `<b>Misbahudin, S.Tr.Kom.</b>` hanya pada halaman Surat Lamaran (tidak ada footer kontak duplikat karena sudah tercantum pada kop atas).
 
 ---
 
@@ -104,4 +105,4 @@ Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 12 gerban
 10. `[ ]` Lulus pemeriksaan skrip `.agents/skills/job-application-tracker/scripts/audit-redaksi.ps1`.
 11. `[ ]` Nol placeholder tertinggal (`{{...}}` / `[...]`), minimal **4 angka metrik** di CV, dan setiap bullet CV <= **32 kata** (ideal 15–26 kata).
 12. `[ ]` Nol klise pasif HRD (`bertanggung jawab atas/untuk`, `pekerja keras`, `berdedikasi tinggi`, `mampu bekerja di bawah tekanan`) serta nol pembuka *"Perkenalkan, nama saya..."* pada WA/Glints/LinkedIn.
-13. `[ ]` **Zero AI Fingerprints:** Nol em-dash (`—`), nol frasa bocoran prompt/jargon AI (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `komprehensif`, `holistik`), dan batas kata `"serta"` (`<= 4` di CV, `<= 2` di Surat, `<= 1` di Chat).
+13. `[ ]` **Zero AI Fingerprints:** Nol em-dash (`—`), nol frasa bocoran prompt/jargon AI (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `komprehensif`, `holistik`, `berkontribusi maksimal`, `antusias`, `sinergi`, `Besar harapan saya`), dan batas kata `"serta"` (`<= 4` di CV, `<= 2` di Surat, `<= 1` di Chat).
