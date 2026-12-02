@@ -1,0 +1,292 @@
+# Blueprint Redaksi Seragam & Kerangka HTML Terkunci (Human-Natural + High/Medium/Low Safe)
+
+> **Prinsip:** Model tidak perlu mengarang struktur, bullet pengalaman, atau gaya bahasa dari nol. Pilih **1 Track (`TRACK-A` s/d `TRACK-D`)**, ekstrak **4 slot kata kunci JD** (`POSISI_EXACT_JD`, `JD_KW_1..3`, `KEBUTUHAN_UTAMA_JD`), salin kerangka HTML & bullet Google XYZ dari Bank Fakta di bawah ini, lalu uji dengan `audit-redaksi.ps1`.
+
+---
+
+## 0. PRINSIP KONVERSI HRD INTERNASIONAL (YANG DIKUNCI KE DALAM SLOT)
+
+1. **TheLadders 7.4-Second Eye-Tracking:** HRD memindai nama, `.hl` headline, 2–3 kata kunci teratas, dan judul jabatan terbaru dalam 7,4 detik pertama. `{{POSISI_EXACT_JD}}` wajib berada di `.hl` dan `{{JD_KW_1..3}}` di posisi paling kiri `Keahlian Utama`.
+2. **Google XYZ Formula (Laszlo Bock):** Setiap bullet pengalaman wajib berpola **Hasil Terukur (X) + Alat/Metode (Y) + Dampak Operasional (Z)** sepanjang **15–26 kata** dengan perataan rata kiri (`text-align:left`) agar bebas celah spasi melebar.
+3. **Barbara Minto Pyramid Principle (Human-Balanced):** Paragraf pertama Surat Lamaran, Email, WhatsApp, Glints, dan LinkedIn langsung menyampaikan identitas ringkas + pengalaman 4 tahun + 1 fakta konkret secara wajar (bukan gaya iklan AI).
+4. **Jobscan / ResumeGo ATS Mirroring:** Memasukkan nama jabatan persis dari iklan (`{{POSISI_EXACT_JD}}`) + 3 kata kunci hard-skill verbatim (`{{JD_KW_1..3}}`) meningkatkan kecocokan parser ATS tanpa *keyword stuffing*.
+5. **Anti-Flight-Risk Shield (Khusus `TRACK-A` & Operasional):** Paragraf 3 Surat Lamaran & `Ringkasan Profesional` menegaskan **komitmen bekerja penuh waktu jangka panjang** dan kepatuhan SOP.
+6. **Zero AI Fingerprints & Low-Friction CTA:** Nol em-dash (`—`), nol jargon bocoran prompt/AI (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `ekosistem`, `komprehensif`), batas kata `"serta"` (`<= 4` CV / `<= 2` Surat / `<= 1` Chat), dan penutup kesiapan mengikuti jadwal tes/wawancara HRD.
+
+---
+
+## 1. KERANGKA HTML TERKUNCI #1: CV (1 HALAMAN A4)
+
+Simpan ke `assets/cv/src/CV_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`. **DILARANG** mengubah CSS, urutan 6 seksi, atau menyematkan tanda tangan.
+- **Anggaran Bullet Pengalaman:** Total selalu **8 bullet** (`2-3-3` untuk `TRACK-A/B/C`; `3-2-3` untuk `TRACK-D`).
+
+```html
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>CV Misbahudin - {{POSISI_EXACT_JD}} ({{PERUSAHAAN}})</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;padding:1.1cm 1.5cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:9.3pt;line-height:1.27;color:#1F2937}
+h1{font-size:17pt;margin:0;color:#0F172A;letter-spacing:.4px}
+.hl{font-size:10.8pt;font-weight:600;color:#1E3A8A;margin:2px 0 4px}
+.c{margin:0}.c span{display:inline-block;white-space:nowrap}
+h2{font-size:10.2pt;text-transform:uppercase;color:#1E3A8A;border-bottom:1px solid #CBD5E1;margin:8.5px 0 4px;padding-bottom:1px;letter-spacing:.3px}
+p{margin:0;text-align:justify}
+.r{display:flex;justify-content:space-between;font-weight:700;margin-top:5px}
+.r span:last-child{font-weight:400;white-space:nowrap}
+ul{margin:2px 0 0;padding-left:15px}li{text-align:left;margin-bottom:1.5px}
+</style></head><body>
+<h1>Misbahudin, S.Tr.Kom.</h1>
+<div class="hl">{{POSISI_EXACT_JD}} | {{TRACK_HEADLINE_SUFFIX}}</div>
+<p class="c"><span>Kab. Malang, Jawa Timur, 65162</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span></p>
+<p class="c"><span>Portofolio: https://misbahudin98.github.io/</span> | <span>LinkedIn: https://www.linkedin.com/in/misbahudin98</span>{{OPSIONAL_GITHUB_UNTUK_TRACK_D}}</p>
+
+<h2>Ringkasan Profesional</h2>
+<p>{{RINGKASAN_45_65_KATA}}</p>
+
+<h2>Keahlian Utama</h2>
+<ul>
+<li><b>{{SKILL_KAT_1}}:</b> {{JD_KW_1_3_DAN_SKILL_1}}</li>
+<li><b>{{SKILL_KAT_2}}:</b> {{SKILL_ISI_2}}</li>
+<li><b>{{SKILL_KAT_3}}:</b> {{SKILL_ISI_3}}</li>
+</ul>
+
+<h2>Pengalaman Kerja</h2>
+<div class="r"><span>{{JABATAN_1}} | Freelance</span><span>Remote / Malang | September 2026 – Sekarang</span></div>
+<ul>
+<!-- 2 bullet untuk TRACK-A/B/C; 3 bullet untuk TRACK-D -->
+{{EXP_1_BULLETS}}
+</ul>
+<div class="r"><span>{{JABATAN_2}} | SMKS Taruna Bhakti Malang</span><span>Malang | Juli 2025 – Juli 2026</span></div>
+<ul>
+<!-- 3 bullet untuk TRACK-A/B/C; 2 bullet untuk TRACK-D -->
+{{EXP_2_BULLETS}}
+</ul>
+<div class="r"><span>{{JABATAN_3}} | Ar-Rohmah Putri Islamic Boarding School</span><span>Malang | Juni 2021 – Januari 2025</span></div>
+<ul>
+<!-- 3 bullet untuk semua Track -->
+{{EXP_3_BULLETS}}
+</ul>
+
+<h2>{{JUDUL_PROYEK_PENDUKUNG}}</h2>
+<p>{{PROYEK_PENDUKUNG_35_50_KATA}}</p>
+
+<h2>Pendidikan</h2>
+<div class="r"><span>Politeknik Negeri Malang – D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (S.Tr.Kom.)</span><span>2016 – 2020</span></div>
+<p>IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)</p>
+<div class="r"><span>SMKN 2 Singosari – Teknik Komputer dan Jaringan</span><span>2013 – 2016</span></div>
+</body></html>
+```
+
+> **Catatan `{{OPSIONAL_GITHUB_UNTUK_TRACK_D}}`:** Untuk `TRACK-D`, isi ` | <span>GitHub: https://github.com/misbahudin98</span>`. Untuk `TRACK-A`, `TRACK-B`, `TRACK-C`, kosongkan agar tetap 2 baris bersih.
+
+---
+
+## 2. KERANGKA HTML TERKUNCI #2: SURAT LAMARAN (1 HALAMAN A4 + TTD)
+
+Hanya dibuat jika diminta pengguna atau disyaratkan lowongan. Simpan ke `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Lamaran - {{POSISI_EXACT_JD}} ({{PERUSAHAAN}})</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;padding:1.8cm 2.1cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.5pt;line-height:1.42;color:#1F2937}
+p{margin:0 0 9px;text-align:justify}
+.sig{margin-left:55%;margin-top:12px}
+.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
+.footer-contact{margin-top:14px;font-size:9.5pt;color:#334155}
+.footer-contact span{display:inline-block;white-space:nowrap}
+</style></head><body>
+<p>Malang, {{TANGGAL_SURAT}}</p>
+<p>Kepada Yth.<br>Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}<br>{{KOTA_PERUSAHAAN}}<br>di Tempat</p>
+<p><b>Perihal: Lamaran Pekerjaan - {{POSISI_EXACT_JD}}</b></p>
+<p>Dengan hormat,</p>
+<p>Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang yang berdomisili di Kabupaten Malang. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.</p>
+<p>{{PARAGRAF_2_JD_MIRROR_DAN_BUKTI_50_70_KATA}}</p>
+<p>{{PARAGRAF_3_SOP_FLIGHT_RISK_SHIELD_LAMPIRAN_45_60_KATA}}</p>
+<p>Terima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang Bapak/Ibu tentukan.</p>
+<div class="sig"><p style="margin-bottom:4px">Hormat saya,</p>
+<img src="file:///D:/laragon/www/misbahudin-portfolio/assets/ttd_cropped.png" alt="Tanda tangan Misbahudin">
+<p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p></div>
+<p class="footer-contact"><span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: https://misbahudin98.github.io/</span></p>
+</body></html>
+```
+
+---
+
+## 3. BANK FAKTA & BULLET GOOGLE XYZ PER TRACK (ZERO AI FINGERPRINTS)
+
+### A. `TRACK-A` (Admin / Operasional / Keuangan / Staff Produksi / Kasir / Gudang)
+- **Headline Suffix:** `Microsoft Excel, Pembukuan Kas & Pengarsipan`
+- **Ringkasan (57 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang administrasi kantor, pembukuan kas, dan pengolahan data. Terbiasa menjaga akurasi data 100%, membersihkan 12.117 data tanpa selisih, dan menata arsip fisik maupun digital secara tertib menggunakan Microsoft Excel dengan komitmen bekerja penuh waktu sesuai SOP.`
+- **3 Keahlian Utama:**
+  - `Microsoft Office & Excel`: `{{JD_KW_1_3}}, Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital.`
+  - `Administrasi & Pembukuan`: `Pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, penomoran register berkas, pengarsipan fisik.`
+  - `Ketelitian & Kepatuhan SOP`: `Entri dan verifikasi data massal, pembersihan data duplikat, rekonsiliasi selisih antarbagian, ketepatan tenggat kerja.`
+- **8 Bullet Pengalaman Kerja (Pola 2-3-3, Google XYZ, maks 26 kata, 0 `"serta"` berlebih):**
+  - `#1 Penyusun Sistem Pencatatan & Administrasi Berkas`:
+    1. `<li><b>Penataan Register & Arsip:</b> Menerapkan penomoran berkas otomatis dan pelacakan lokasi fisik (Map, Box, Rak) agar pencarian dokumen klien lebih cepat.</li>`
+    2. `<li><b>Pemisahan Kas & Kuitansi:</b> Memisahkan pencatatan kas kantor dari titipan pajak dan memantau status piutang (Termin-Lunas) untuk menghasilkan laporan rekap siap audit.</li>`
+  - `#2 Tata Usaha (TU) & Bendahara`:
+    1. `<li><b>Pembukuan Kas Sekolah:</b> Mencatat dan merekap kas harian serta pelaporan dana BOS, PIP, dan Prasejahtera secara tertib sesuai ketentuan dinas.</li>`
+    2. `<li><b>Validasi Portal Pendidikan:</b> Memverifikasi dan menjaga akurasi data 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK tanpa temuan selisih.</li>`
+    3. `<li><b>Ketuntasan Masa Transisi:</b> Menyelesaikan 100% administrasi operasional dan rekap nilai tepat waktu bersama tim meski tanpa dokumen serah terima awal.</li>`
+  - `#3 Staf Administrasi & Pengelola Data`:
+    1. `<li><b>Pembersihan 12.117 Data:</b> Membersihkan dan menyeragamkan 12.117 data santri dan pegawai dari Excel/SQL lama dengan 0% data hilang.</li>`
+    2. `<li><b>Rekonsiliasi Antarbagian:</b> Menyelesaikan selisih catatan Humas-Keuangan dan menyamakan format penomoran Virtual Account dengan nomor manual bank agar akurat.</li>`
+    3. `<li><b>Penertiban Formulir & Staf:</b> Menertibkan alur formulir cuti dan kontrak kerja sekaligus mendampingi staf TU hingga terbiasa menjalankan prosedur baru.</li>`
+- **Proyek Pendukung:** `<b>Studi Kasus Rekap & Dashboard Microsoft Excel:</b> Mengolah 60 log transaksi menjadi 55 data valid (91,7%), memisahkan 5 data duplikat dan kode salah, lalu merekonsiliasi realisasi Rp 742.600.000 dan piutang Rp 51.600.000 via SUMIFS/COUNTIFS tanpa mengubah data asli (https://misbahudin98.github.io/#studi-kasus-excel).`
+- **Slot Surat Lamaran P2 & P3 (`TRACK-A`):**
+  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang saya mengelola pembukuan kas rutin (BOS dan PIP), memeriksa kelengkapan dokumen, dan menjaga akurasi data Microsoft Excel sebesar 100%. Sebelumnya, saya juga menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih.`
+  - **P3 (Flight-Risk Shield):** `Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
+
+### B. `TRACK-B` (Data Entry / Data Analyst / Database / Admin Monitoring / Rekonsiliasi)
+- **Headline Suffix:** `MySQL (3NF), Microsoft Excel & Rekonsiliasi Data`
+- **Ringkasan (56 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun dalam pengelolaan basis data MySQL (3NF), pembersihan data, dan rekonsiliasi laporan. Terbiasa memigrasikan 12.117 data dengan 0% data hilang, menjaga validitas data instansi 100%, dan menyusun analisis Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).`
+- **3 Keahlian Utama:**
+  - `Database & ETL Data`: `{{JD_KW_1_3}}, MySQL (Normalisasi 3NF, Optimasi Query), Pembersihan & Migrasi Data ETL (12.117+ rekaman, 0% data hilang).`
+  - `Microsoft Excel Lanjutan`: `SUMIFS, COUNTIFS, COUNTIF, VLOOKUP, PROPER/TRIM, Pivot Table, Data Validation, Conditional Formatting, Audit Trail.`
+  - `Validasi & Rekonsiliasi`: `Entri dan verifikasi data massal, deteksi duplikat dan anomali, rekonsiliasi lintas sumber, otomatisasi format penomoran Virtual Account.`
+- **8 Bullet Pengalaman Kerja (Pola 2-3-3, Google XYZ):**
+  - `#1 Data Systems & Database Engineer`:
+    1. `<li><b>Arsitektur Register & Escrow:</b> Merancang skema database Dual-Pocket Escrow dan penomoran register otomatis untuk memisahkan kas kantor dari titipan pajak secara akurat.</li>`
+    2. `<li><b>Ekspor Laporan & Integritas:</b> Menyediakan ekspor CSV aman dan pelindung saldo agar rekap piutang klien selalu terjaga 100% konsisten.</li>`
+  - `#2 TU & Bendahara (Pengelola Data & Keuangan)`:
+    1. `<li><b>Validasi Data Instansi 100%:</b> Memverifikasi dan menyinkronkan data sekolah pada portal Dapodik, Datadik, e-Ijazah, dan ANBK dengan tingkat validitas 100%.</li>`
+    2. `<li><b>Rekap Nilai & Keuangan:</b> Menggabungkan rekapitulasi penilaian ujian siswa dan pembukuan dana BOS-PIP menjadi laporan terpusat bebas duplikasi.</li>`
+    3. `<li><b>Ketuntasan Data Transisi:</b> Merapikan 100% arsip dan data operasional saat masa transisi pengurus baru tepat waktu tanpa dokumen serah terima.</li>`
+  - `#3 Pengelola Basis Data & Migrasi Sistem`:
+    1. `<li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data (9.312 santri lama, 2.005 pegawai, 800 pendaftar) dari SQL/Excel dengan 0% data hilang.</li>`
+    2. `<li><b>Rekonsiliasi Humas-Keuangan:</b> Menelusuri dan menyelesaikan selisih catatan lintas unit dengan menghapus duplikat, memperbaiki typo, dan menyeragamkan format tanggal.</li>`
+    3. `<li><b>Otomasi Format Virtual Account:</b> Menyusun otomatisasi format penomoran Virtual Account yang sama dengan nomor VA manual bank untuk menekan kesalahan pencocokan.</li>`
+- **Proyek Pendukung:** `<b>Pipeline ETL & Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).`
+- **Slot Surat Lamaran P2 & P3 (`TRACK-B`):**
+  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saya memiliki pengalaman membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) tanpa kehilangan data, sekaligus menyelesaikan selisih pencatatan antarbagian. Pada peran terakhir, saya menjaga validitas data instansi 100% dan menyusun rekap analisis menggunakan rumus Excel lanjutan.`
+  - **P3:** `Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
+
+### C. `TRACK-C` (IT Support / Staf IT / Operator Sekolah / Jaringan)
+- **Headline Suffix:** `Jaringan MikroTik, Perawatan PC & Sistem Data Instansi`
+- **Ringkasan (55 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang IT Support, administrasi jaringan, dan sistem data instansi. Terbiasa menstabilkan koneksi MikroTik 300-400 Mbps untuk 60+ pengguna, membangun LAN printer sharing terpusat, merawat PC spesifikasi rendah, dan menjaga validitas data portal dinas 100%.`
+- **3 Keahlian Utama:**
+  - `Jaringan & Infrastruktur`: `{{JD_KW_1_3}}, MikroTik hEX RB750Gr3 (QoS Simple Queue, Firewall), bandwidth 300-400 Mbps untuk 60+ pengguna, LAN Printer Sharing.`
+  - `Hardware, OS & Support`: `Perawatan dan tuning PC spesifikasi rendah (Intel Celeron RAM 4GB), troubleshooting software/hardware, backup data berkala, pendampingan staf.`
+  - `Sistem Data & Web Dasar`: `Dapodik, Datadik, e-Ijazah, ANBK, MySQL dasar, Microsoft Excel, dan pemeliharaan aplikasi operasional harian.`
+- **8 Bullet Pengalaman Kerja (Pola 2-3-3, Google XYZ):**
+  - `#1 Systems & IT Infrastructure Engineer`:
+    1. `<li><b>Optimasi Server Hemat Biaya:</b> Mengatasi kendala batas 25 koneksi MySQL (Error 1040) pada shared hosting hingga rata-rata waktu respons stabil di ~65ms.</li>`
+    2. `<li><b>Keamanan Sesi & Backup:</b> Menerapkan pembatasan sesi aktif maksimal 3 perangkat dan manajemen penyimpanan berkala agar sistem operasional kantor berjalan stabil.</li>`
+  - `#2 TU & Bendahara (IT Support & Operasional Sekolah)`:
+    1. `<li><b>Rekayasa QoS MikroTik:</b> Mengatur uplink 300-400 Mbps via MikroTik hEX RB750Gr3 (Simple Queue) untuk menjaga kestabilan koneksi 60+ pengguna aktif.</li>`
+    2. `<li><b>Hardware & LAN Printer Sharing:</b> Merawat PC Intel Celeron RAM 4GB dan membangun LAN printer sharing terpusat yang menghemat biaya beli printer 100%.</li>`
+    3. `<li><b>Validasi Portal & Asesmen:</b> Menjaga validitas data 100% pada Dapodik, Datadik, e-Ijazah, sekaligus menyukseskan pelaksanaan ANBK, Sulinjar, dan TKA tanpa kendala.</li>`
+  - `#3 Back End & IT Project Coordinator`:
+    1. `<li><b>Koordinasi Proyek 3 Kampus:</b> Memimpin penyelesaian aplikasi PPDB (3+2 bulan) dan sistem Santri/Pegawai (6 bulan) untuk lebih dari 10.000 pengguna lintas 3 kampus.</li>`
+    2. `<li><b>Migrasi 12.117 Data:</b> Memigrasikan dan membersihkan 12.117 data dari SQL/Excel lama ke sistem baru dengan 0% data hilang.</li>`
+    3. `<li><b>Pendampingan Pengguna Non-IT:</b> Melatih dan mendampingi staf Keuangan, Humas, dan TU hingga terbiasa mengoperasikan sistem dan notifikasi WhatsApp/Email otomatis.</li>`
+- **Proyek Pendukung:** `<b>Job Application Tracker & Infrastruktur Pendukung:</b> Membangun aplikasi pencatatan kerja berbasis HTML5, Tailwind CSS, PHP 8 JSON API, dan PowerShell auditor dengan alur kerja terstruktur serta mode demo publik aman (https://misbahudin98.github.io/tracker/).`
+- **Slot Surat Lamaran P2 & P3 (`TRACK-C`):**
+  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas di SMKS Taruna Bhakti Malang saya menata bandwidth MikroTik 300-400 Mbps untuk 60+ pengguna, membangun LAN printer sharing yang menghemat 100% biaya printer baru, merawat PC spesifikasi rendah, dan menjaga akurasi data Dapodik serta ANBK 100%. Sebelumnya, saya juga mendampingi staf non-IT selama 3,5 tahun.`
+  - **P3:** `Saya terbiasa menangani kendala teknis dengan cepat, berkomunikasi jelas dengan pengguna non-IT, mematuhi SOP perawatan perangkat, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
+
+### D. `TRACK-D` (Full Stack / Backend / Programmer / Web / Systems Engineer)
+- **Headline Suffix:** `Laravel 13, Svelte 5, MySQL (3NF) & PHPUnit`
+- **Ringkasan (57 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun merancang backend Laravel 13, antarmuka Svelte 5, dan database MySQL (3NF). Terbiasa memigrasikan 12.117 data dengan 0% data hilang, melayani lebih dari 10.000 pengguna, menjaga kestabilan server kuota terbatas, dan menulis 250+ pengujian otomatis PHPUnit.`
+- **3 Keahlian Utama:**
+  - `Backend & Pengujian`: `{{JD_KW_1_3}}, PHP 8.3/8.4, Laravel 13 (Sanctum, Passport OAuth 2.0), RESTful API, 6-Role RBAC, PHPUnit (250+ tests).`
+  - `Frontend & UI`: `Svelte 5 Runes ($state, $derived, $props), JavaScript (ES6+), Tailwind CSS v4, HTML5 semantik, WCAG 2.2 AA, GSAP 3.12.`
+  - `Database & Infrastruktur`: `MySQL (Normalisasi 3NF, Optimasi Query, Mitigasi Error 1040 kuota 25 koneksi), ETL 12.117 data, SESSION_DRIVER=file NVMe, Git/Vite.`
+- **8 Bullet Pengalaman Kerja (Pola 3-2-3, Google XYZ):**
+  - `#1 Full Stack Developer & Systems Engineer`:
+    1. `<li><b>SIM Notaris & PPAT:</b> Membangun aplikasi Laravel 13 dan Svelte 5 dengan 6 peran RBAC, register berkas otomatis, arsip fisik, dan pencatatan kas-escrow ber-NTPN.</li>`
+    2. `<li><b>SIM-PQTM Modul LTQ:</b> Mengembangkan manajemen halaqah, jurnal tahfidz 4 sesi atomik, ujian tasmi' 1-30 juz, dan portal wali dengan akses per halaqah.</li>`
+    3. `<li><b>PHPUnit & Stabilitas Server:</b> Menulis 121 tests (1.148 assertions) di SIM Notaris (250+ lintas proyek) dan mengatasi Error 1040 MySQL hingga respons stabil ~65ms.</li>`
+  - `#2 IT Support & Operasional Sekolah (TU & Bendahara)`:
+    1. `<li><b>QoS MikroTik & LAN:</b> Mengatur bandwidth 300-400 Mbps untuk 60+ pengguna via MikroTik Simple Queue dan membangun LAN printer sharing terpusat.</li>`
+    2. `<li><b>Integritas Data & Sistem:</b> Menjaga validitas data 100% pada portal dinas (Dapodik, Datadik, e-Ijazah, ANBK) dan merawat perangkat keras operasional sekolah.</li>`
+  - `#3 Back End Developer & Technical Project Manager`:
+    1. `<li><b>Backend >10.000 Pengguna:</b> Membangun API Laravel Passport (OAuth 2.0) dan MySQL (3NF) lintas 3 kampus dengan notifikasi WhatsApp, Email, dan HRIS digital.</li>`
+    2. `<li><b>ETL 12.117 Data:</b> Memigrasikan 12.117 data santri dan pegawai dari SQL/Excel lama ke MySQL baru dengan 0% data hilang.</li>`
+    3. `<li><b>Otomasi Format Virtual Account:</b> Merancang format penomoran Virtual Account PPDB yang sama dengan nomor VA manual bank dan memimpin rilis tepat waktu.</li>`
+- **Proyek Pendukung:** `<b>SIM Notaris & PPAT dan Job Application Tracker:</b> Mengembangkan sistem produksi Laravel 13 dan Svelte 5 (121 PHPUnit tests / 1.148 assertions, cetak A4, ekspor CSV aman) serta web tracker open-source PHP 8 JSON API dan PowerShell auditor (https://misbahudin98.github.io/).`
+- **Slot Surat Lamaran P2 & P3 (`TRACK-D`):**
+  - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saya terbiasa merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan skema MySQL (3NF) yang melayani lebih dari 10.000 pengguna, memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.`
+  - **P3:** `Saya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung, sedangkan portofolio serta repositori tersedia di https://misbahudin98.github.io/ dan https://github.com/misbahudin98.`
+
+---
+
+## 4. TEMPLATE SLOT-FILLING PESAN HRD (5 PLATFORM + FOLLOW-UP H+5/H+7)
+
+### 1. `email` (`subject` + `body`, 140–190 kata)
+- **Subject:** `Lamaran Kerja - {{POSISI_EXACT_JD}} - Misbahudin, S.Tr.Kom.` *(ikuti aturan poster jika ada)*
+- **Body:**
+```text
+Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}
+{{KOTA_OPSIONAL}}
+
+Selamat pagi/siang Bapak/Ibu,
+
+Saya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang yang berdomisili di Kabupaten Malang. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} sesuai informasi lowongan dari {{SUMBER_INFO}}.
+
+{{PARAGRAF_RELEVANSI_TRACK_55_75_KATA}}
+
+Saya siap bekerja penuh waktu sesuai SOP dan menjaga ketepatan tenggat kerja bersama tim. Sebagai bahan pertimbangan, saya lampirkan {{DAFTAR_BERKAS_TERLAMPIR}}. Ringkasan proyek dapat dilihat melalui tautan berikut:
+
+Portofolio: https://misbahudin98.github.io/
+LinkedIn: https://www.linkedin.com/in/misbahudin98
+WhatsApp: +62 822-3282-8065
+
+Terima kasih atas waktu dan kesempatan Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.
+
+Hormat saya,
+Misbahudin, S.Tr.Kom.
+```
+
+### 2. `whatsapp` (55–90 kata, tepat 3 paragraf, 0 `"serta"` berlebih)
+- **Varian A — Kirim Lamaran Langsung via WA:**
+```text
+Selamat pagi/siang Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.
+
+Saya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}, saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}}.
+
+Bersama pesan ini saya kirimkan berkas lamaran dan tautan portofolio di https://misbahudin98.github.io/. Saya siap mengikuti tahap seleksi sesuai jadwal Bapak/Ibu. Terima kasih atas waktu dan perhatiannya.
+```
+- **Varian B — Konfirmasi Setelah Mengirim via Email/Portal:**
+```text
+Selamat pagi/siang Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.
+
+Saya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}}, saya telah mengirimkan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} melalui {{EMAIL_ATAU_PORTAL}}.
+
+Melalui pesan ini saya izin mengonfirmasi pengiriman berkas tersebut dan melampirkan tautan portofolio di https://misbahudin98.github.io/. Terima kasih atas waktu Bapak/Ibu.
+```
+
+### 3. `glints` (60–90 kata, tepat 3 paragraf, TANPA "Halo Kak")
+```text
+Selamat pagi/siang Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},
+
+Saya Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}. Saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}}.
+
+Saya terbiasa bekerja teliti sesuai SOP untuk mendukung {{KEBUTUHAN_UTAMA_JD}}. Portofolio lengkap tersedia di https://misbahudin98.github.io/. Terima kasih atas kesempatannya, saya siap mengikuti tahap wawancara sesuai jadwal Bapak/Ibu.
+```
+
+### 4. `linkedin` (50–80 kata, 2–3 paragraf)
+```text
+Selamat pagi/siang Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},
+
+Saya Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} ({{SATU_BUKTI_METRIK_TRACK}}). Saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}}.
+
+Ringkasan proyek relevan tersedia di https://misbahudin98.github.io/. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.
+```
+
+### 5. `other` (35–55 kata, tepat 1 paragraf)
+```text
+Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} dan {{SATU_BUKTI_METRIK_TRACK}}. Siap mendukung {{KEBUTUHAN_UTAMA_JD}} secara penuh waktu, teliti sesuai SOP, dan disiplin tenggat. Portofolio: https://misbahudin98.github.io/
+```
+
+### 6. `follow_up` (H+5 / H+7 setelah lamaran dikirim, 45–65 kata)
+```text
+Selamat pagi/siang Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}.
+
+Saya Misbahudin, yang sebelumnya mengirimkan lamaran untuk posisi {{POSISI_EXACT_JD}} pada {{TANGGAL_KIRIM}}. Dengan pengalaman 4 tahun di bidang {{BIDANG_TRACK}} ({{SATU_BUKTI_METRIK_TRACK}}), saya izin menanyakan perkembangan proses seleksi dan siap mengikuti tes atau wawancara sesuai jadwal Bapak/Ibu. Terima kasih.
+```

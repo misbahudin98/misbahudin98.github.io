@@ -27,7 +27,7 @@
 
 Repositori ini bukan sekadar halaman web portofolio biasa, melainkan **pusat kendali karier lengkap** untuk [https://misbahudin98.github.io/](https://misbahudin98.github.io/). Di dalamnya sudah terpasang web portofolio modern, memori riwayat karier utama (SSoT), **dasbor pencatatan & pengiriman lamaran kerja (`tracker/index.html`)**, serta **3 keahlian AI (*Agent Skills*)** yang bisa langsung dipakai saat berinteraksi dengan asisten AI.
 
-Dengan sistem ini, saat Anda mendapat info lowongan kerja baru, Anda tidak perlu lagi menulis CV, surat lamaran, pesan chat HRD, dan menggabung file PDF satu per satu dari nol — semuanya dapat dibuat, dirapikan, disimpan ke JSON, lalu dikirim langsung dari satu tempat.
+Dengan sistem ini, saat Anda mendapat info lowongan kerja baru, Anda tidak perlu lagi menulis CV, surat lamaran, dan pesan chat HRD satu per satu dari nol — semuanya dapat dibuat dalam format **HTML siap cetak A4** (hemat token, tanpa generate PDF otomatis), dirapikan dengan standar redaksi seragam, disimpan ke JSON, lalu dikirim langsung dari satu tempat.
 
 * **Arsitektur Visual (SSoT):** **Warm Swiss Architectural Blueprint** (6 Babak Editorial: Profil, Karier, Pipeline Excel Interaktif, Galeri Proyek, Kompetensi & Pendidikan, Kontak Cepat HRD) pada [`design.md`](design.md).
 * **Dasbor Tracker Lamaran:** [`tracker/index.html`](tracker/index.html) + [`tracker/api.php`](tracker/api.php) + [`tracker/applications.json`](tracker/applications.json) untuk mencatat riwayat lamaran, menyimpan pesan berbeda tiap platform (Email, WhatsApp, Glints, LinkedIn), serta tombol kirim 1-klik ke **WhatsApp**, **Outlook Web**, **Aplikasi Outlook Laptop**, dan **Gmail**.
@@ -45,9 +45,9 @@ Sebelum mulai memakai repositori ini (terutama jika Anda baru menyalin / *clone*
 | 1 | **Memori CV & Riwayat Karier Utama** | [`docs/cv_memory_ssot.md`](docs/cv_memory_ssot.md) | Isi biodata ringkas, riwayat kerja, daftar proyek, pendidikan, dan daftar keahlian Anda di sini. **Jangan masukkan NIK/Nomor KTP/data sensitif.** File ini menjadi "otak" rujukan AI setiap kali membuat CV, surat lamaran, dan pesan ke HRD. | Aman di-push (tanpa data sensitif) |
 | 2 | **Halaman Portofolio, Foto/Aset & Link Resmi** | [`index.html`](index.html), [`assets/`](assets/), & [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md) | Ganti nama, foto profil, screenshot proyek, email, serta nomor WhatsApp di `index.html`. Pastikan **tautan portofolio resmi** Anda (`https://...`) ditulis konsisten di `index.html`, `docs/cv_memory_ssot.md`, dan `.agents/rules/lamaran_trigger.md`. | Aman di-push |
 | 3 | **File Gambar Tanda Tangan (TTD)** | `assets/ttd.png` & `assets/ttd_cropped.png` *(lokal)* | Siapkan gambar tanda tangan berlatar transparan (format PNG). `ttd_cropped.png` (versi yang sudah dipotong pas garis tanda tangan) dipakai otomatis oleh AI **hanya jika lowongan meminta Surat Lamaran resmi**. | **Dilindungi `.gitignore`** (tetap di laptop) |
-| 4 | **Berkas Lampiran Pendukung, CV & Portofolio** | [`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf), [`assets/cv/CV_Misbahudin_Portofolio_Umum.pdf`](./assets/cv/CV_Misbahudin_Portofolio_Umum.pdf), [`assets/cv/Portofolio_Misbahudin_Terbaru.pdf`](./assets/cv/Portofolio_Misbahudin_Terbaru.pdf), [`cv.pdf`](cv.pdf) | Gabungkan ijazah, transkrip, atau sertifikat non-sensitif menjadi 1 PDF bernama `berkas - tanpa sensitif.pdf`. Saat AI membuat paket lamaran baru, berkas ini otomatis ditaruh di **halaman paling belakang** agar langsung siap kirim. | CV & Portofolio Umum di-push; PDF `Lamaran_*.pdf` **dilindungi `.gitignore`** |
+| 4 | **Berkas Lampiran Pendukung & Template HTML** | [`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf), [`assets/cv/src/`](./assets/cv/src/) | Simpan ijazah/transkrip statis Anda di `berkas - tanpa sensitif.pdf`. Saat AI membuat CV atau Surat Lamaran baru, AI hanya menghasilkan file **`.html` siap cetak A4** di `assets/cv/src/` (hemat token; Anda cetak ke PDF sendiri via `Ctrl+P` di browser bila perlu). | Template & PDF umum di-push; `Lamaran_*.pdf` **dilindungi `.gitignore`** |
 | 5 | **Database Catatan Lamaran (JSON)** | `tracker/applications.json` *(lokal)* | Berisi riwayat lamaran, kisaran gaji, fasilitas, email HRD, dan nomor WhatsApp tujuan. Jika baru mulai di perangkat baru, buat file kosong berisi `{"applications": []}` atau langsung isi lewat [`tracker/index.html`](tracker/index.html) / perintah `@lamaran`. | **Dilindungi `.gitignore`** (data pribadi & HRD aman) |
-| 6 | **Aplikasi Pendukung di Laptop** | **Laragon (PHP 8+)** & **Python 3 (`pypdf`)** | **Laragon/PHP** disarankan agar setiap edit di web tracker langsung tersimpan otomatis ke `applications.json` via [`tracker/api.php`](tracker/api.php) (tanpa Laragon pun web tracker tetap jalan lewat mode offline + Export/Import JSON). **Python + `pypdf`** diperlukan agar AI bisa menggabungkan PDF secara otomatis. | Berjalan lokal di komputer Anda |
+| 6 | **Aplikasi Pendukung di Laptop** | **Laragon (PHP 8+)** & **PowerShell** | **Laragon/PHP** disarankan agar setiap edit di web tracker langsung tersimpan otomatis ke `applications.json` via [`tracker/api.php`](tracker/api.php) (tanpa Laragon pun web tracker tetap jalan lewat mode offline + Export/Import JSON). **PowerShell** digunakan untuk skrip audit `audit-redaksi.ps1`. | Berjalan lokal di komputer Anda |
 
 > **Catatan Keamanan Publikasi:** File `assets/ttd.png`, `assets/ttd_cropped.png`, file PDF hasil rakitan (`assets/cv/Lamaran_*.pdf`, `assets/cv/Surat_Lamaran_*.pdf`), serta `tracker/applications.json` sengaja diblokir oleh `.gitignore` supaya tanda tangan dan data kontak rekruter tidak pernah bocor ke internet saat Anda melakukan `git push`.
 
@@ -65,7 +65,7 @@ Dengan pemisahan ini, AI bekerja seperti tim spesialis yang masing-masing fokus 
 | :--- | :--- | :--- | :--- | :--- |
 | **`portfolio-architect`** | [`.agents/skills/portfolio-architect/`](.agents/skills/portfolio-architect/SKILL.md) | `@portfolio`, `@portfolio-architect`, `@portofolio` | Merapikan web portofolio, menulis profil/studi kasus dengan bahasa lugas ramah HRD, dan mengecek skor lolos sistem ATS. | [`.agents/rules/portfolio_invariants.md`](.agents/rules/portfolio_invariants.md) |
 | **`prompt-architect`** | [`.agents/skills/prompt-architect/`](.agents/skills/prompt-architect/SKILL.md) | `@prompt`, `@pa`, `@prompt-architect` | Memperbaiki instruksi/perintah Anda ke AI agar jawabannya lebih akurat, tidak kaku seperti robot, dan menjaga aturan antar-skill tetap rapi. | [`.agents/rules/skill_governance.md`](.agents/rules/skill_governance.md) |
-| **`job-application-tracker`** | [`.agents/skills/job-application-tracker/`](.agents/skills/job-application-tracker/SKILL.md) | `@lamaran`, `@apply` | Mengolah info lowongan kerja baru: mencatat detail (termasuk fasilitas, email & WA), membuat pesan humanis per platform, menyusun & menggabung berkas PDF (plus TTD otomatis jika butuh surat lamaran), dan menyimpannya ke JSON tracker. | [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md) |
+| **`job-application-tracker`** | [`.agents/skills/job-application-tracker/`](.agents/skills/job-application-tracker/SKILL.md) | `@lamaran`, `@apply` | Mengolah info lowongan kerja baru: mencatat detail (termasuk fasilitas, email & WA), membuat pesan humanis seragam per platform, membuat berkas **HTML CV & Surat Lamaran siap cetak** (plus TTD otomatis jika butuh surat lamaran), dan menyimpannya ke JSON tracker. | [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md) & [`.agents/rules/deterministic_redaksi_invariants.md`](.agents/rules/deterministic_redaksi_invariants.md) |
 
 ---
 
@@ -105,20 +105,19 @@ Keahlian khusus rekayasa prompt tingkat *enterprise* dan tata kelola sistem kece
   ```
 
 #### C. `job-application-tracker` ([Baca Dokumentasi Lengkap](.agents/skills/job-application-tracker/SKILL.md))
-Keahlian khusus untuk mengolah lowongan kerja dari awal sampai berkas PDF siap kirim dan tercatat rapi di website tracker.
+Keahlian khusus untuk mengolah lowongan kerja dari awal sampai berkas **HTML siap cetak A4** dan pesan HRD seragam tercatat rapi di website tracker.
 * **Ekstraksi Lengkap Info Lowongan:** Mencatat posisi, perusahaan, lokasi, kisaran gaji, **fasilitas/benefit yang didapat**, **alamat email tujuan**, **nomor WhatsApp** (baik HRD resmi maupun bagian informasi), syarat berkas, dan format nama file.
-* **Pesan Humanis Berbeda per Platform:** Menyusun draf terpisah yang alami (tidak terasa seperti tulisan AI) untuk **Email** (subjek + isi), **WhatsApp** (bisa disesuaikan jika mengirim lewat kontak informasi agar tidak mengirim lampiran sembarangan bila tidak diminta), **Glints**, **LinkedIn**, dan **Sumber Lain**.
-* **Perakitan 1 File PDF Otomatis (`merge-application-pdf.py`):**
-  - Membuat **CV** yang ditonjolkan sesuai posisi lowongan.
-  - Membuat **Surat Lamaran** hanya jika diminta lowongan, dengan **tanda tangan otomatis** [`assets/ttd_cropped.png`](assets/ttd_cropped.png) terpasang rapi di bagian tanda tangan.
-  - Membuat **Portofolio PDF** jika diminta secara eksplisit.
-  - Menggabungkan semua halaman di atas menjadi **1 file PDF** dengan [`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf) selalu diletakkan di **urutan paling akhir**, lalu memberi nama file sesuai ketentuan HRD.
+* **Pesan Humanis Seragam Lintas Model (`TRACK-A`..`TRACK-D`):** Menyusun draf terpisah yang alami dan konsisten untuk **Email** (subjek + isi), **WhatsApp**, **Glints**, **LinkedIn**, dan **Sumber Lain** mengikuti template slot pada [`redaksi_blueprints_and_html_templates.md`](.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md).
+* **Pembuatan Dokumen HTML Siap Cetak (HTML-Only, Zero PDF):**
+  - Membuat **CV HTML** di `assets/cv/src/` memakai kerangka HTML terkunci.
+  - Membuat **Surat Lamaran HTML** hanya jika diminta lowongan, dengan **tanda tangan otomatis** [`assets/ttd_cropped.png`](assets/ttd_cropped.png) terpasang rapi di bagian tanda tangan.
+  - Tidak meng-generate file PDF/DOCX otomatis agar hemat token; pengguna cukup membuka `.html` di browser lalu menekan `Ctrl+P` (Save as PDF) bila perlu.
 * **Pencatatan JSON & Dasbor Web Interaktif ([`tracker/index.html`](tracker/index.html)):**
   - Semua lamaran tersimpan dengan nomor ID berurutan (`APP-001`, `APP-002`, dst.) di [`tracker/applications.json`](tracker/applications.json).
   - Dilengkapi **API PHP lokal** ([`tracker/api.php`](tracker/api.php)), fitur **Tambah / Edit / Hapus Manual**, filter pencarian, ubah status langsung, **Export / Import JSON**, serta tombol kirim 1-klik ke **WhatsApp (`Kirim WA`)**, **Outlook Web**, **Aplikasi Outlook Laptop (`App Outlook`)**, dan **Gmail**.
 * **Helper Tool:**
   ```powershell
-  python ".agents/skills/job-application-tracker/scripts/merge-application-pdf.py" --output "assets/cv/Lamaran_NamaPosisi.pdf" --cover-letter "Surat_Lamaran.pdf" --cv "CV.pdf" --attachments "assets/cv/berkas - tanpa sensitif.pdf"
+  powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/CV_Template_Admin_Misbahudin.html"
   ```
 
 ---
@@ -149,7 +148,7 @@ flowchart TD
         subgraph "Tier 2: Skills (.agents/skills/)"
             S1["SKILL.md (Prosedural Runbook)"]
             S2["references/ (Dokumentasi Dalam)"]
-            S3["scripts/ (Otomasi Verifikasi & Merge PDF)"]
+            S3["scripts/ (Otomasi Verifikasi & Audit Redaksi)"]
         end
     end
 ```
@@ -158,7 +157,7 @@ flowchart TD
 1. **Aturan (Rules) vs. Keahlian (Skills):**
    * **Rules (`.agents/rules/`):** Menyimpan batasan mutlak (*Invariants*), larangan (*Negative Constraints*), dan protokol pemicu. Bersifat *Always-On* dan dibatasi kuota 24 KB / 20.000 token.
    * **Skills (`.agents/skills/`):** Menyimpan prosedur eksekusi, rubrik, dan skrip helper. Bersifat *Lazy-Loaded* (hanya dimuat saat dibutuhkan).
-2. **Ortogonalitas Mutlak:** Setiap skill punya tugas sendiri — Skill Portofolio mengurus web & profil HRD, Skill Prompt mengurus instruksi AI, dan Skill Lamaran mengurus tracker JSON, pesan lamaran, serta gabungan PDF.
+2. **Ortogonalitas Mutlak:** Setiap skill punya tugas sendiri — Skill Portofolio mengurus web & profil HRD, Skill Prompt mengurus instruksi AI, dan Skill Lamaran mengurus tracker JSON, pesan lamaran seragam, serta file HTML CV & Surat Lamaran siap cetak.
 3. **Progressive Disclosure:** Deskripsi pada metadata frontmatter wajib ringkas (< 50 kata) agar tidak memboroskan token saat pengindeksan awal agen.
 
 ---
@@ -173,7 +172,7 @@ Anda **tidak perlu paham coding** untuk memaksimalkan seluruh fitur repositori i
 | :--- | :--- | :--- |
 | Mau merapikan tampilan web portofolio, bahasa profil HRD, atau menambah proyek baru | `@portfolio` | `@portfolio cek tampilan web saya apakah ramah HRD dan ubah bahasanya biar tidak kaku seperti AI` |
 | Mau merapikan perintah ke AI supaya jawabannya tepat & tidak bertele-tele | `@prompt` | `@prompt rapikan instruksi ini supaya hasilnya lebih terstruktur: "..."` |
-| **Baru dapat info lowongan kerja** & mau dibuatkan CV, pesan kirim, PDF gabung, lalu disimpan ke daftar lamaran | `@lamaran` | `@lamaran ini ada lowongan Staff IT di PT Maju Jaya, tolong buatkan berkas, pesan WA/Email, dan simpan ke JSON` |
+| **Baru dapat info lowongan kerja** & mau dibuatkan CV HTML, pesan kirim, lalu disimpan ke daftar lamaran | `@lamaran` | `@lamaran ini ada lowongan Staff IT di PT Maju Jaya, tolong buatkan berkas HTML, pesan WA/Email, dan simpan ke JSON` |
 | Mau menggabungkan semuanya sekaligus (bahasa natural + sesuai profil + tracker JSON) | `@prompt @portfolio @lamaran` | `@prompt @portfolio @lamaran saya dapat info loker ini [tempel info/poster loker], tolong siapkan semua kebutuhannya` |
 
 ---
@@ -201,12 +200,11 @@ Semua data tadi langsung dicatat oleh AI ke file [`tracker/applications.json`](t
 > **Tips Praktis:** Kapan saja Anda lupa isi pesan untuk lamaran tertentu, cukup tulis ke AI:  
 > `@lamaran tampilkan format pesan dan detail untuk APP-001`
 
-##### Langkah 3 — AI Membuat CV, Surat Lamaran (Bertanda Tangan), & Menggabung 1 PDF
-Sesuai data resmi Anda di [`docs/cv_memory_ssot.md`](docs/cv_memory_ssot.md):
-1. AI menyusun **CV** khusus yang menonjolkan pengalaman Anda yang paling cocok dengan syarat lowongan tersebut.
-2. **Khusus jika lowongan meminta Surat Lamaran**, AI membuatkan Surat Lamaran dan otomatis menempelkan gambar tanda tangan Anda ([`assets/ttd_cropped.png`](assets/ttd_cropped.png)) di kolom tanda tangan.
-3. Jika diminta Portofolio, dokumen Portofolio juga disiapkan dengan link resmi `https://misbahudin98.github.io/`.
-4. Terakhir, AI menggabungkan semuanya menjadi **1 file PDF utuh** dengan berkas lampiran pendukung Anda ([`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf)) berada di **halaman paling belakang**, serta memberi nama file PDF sesuai permintaan HRD.
+##### Langkah 3 — AI Membuat CV & Surat Lamaran HTML Siap Cetak (Hemat Token)
+Sesuai data resmi Anda di [`docs/cv_memory_ssot.md`](docs/cv_memory_ssot.md) dan aturan [`deterministic_redaksi_invariants.md`](.agents/rules/deterministic_redaksi_invariants.md):
+1. AI menyusun **CV HTML** (`assets/cv/src/CV_...html`) yang menonjolkan pengalaman Anda sesuai Track (`TRACK-A`..`TRACK-D`).
+2. **Khusus jika lowongan meminta Surat Lamaran**, AI membuatkan **Surat Lamaran HTML** (`assets/cv/src/Surat_Lamaran_...html`) dan otomatis menempelkan gambar tanda tangan Anda ([`assets/ttd_cropped.png`](assets/ttd_cropped.png)) di kolom tanda tangan.
+3. AI **tidak** meng-generate file PDF secara otomatis agar hemat token; jika butuh PDF, cukup buka file `.html` di browser lalu tekan `Ctrl+P` → Save as PDF.
 
 ##### Langkah 4 — Kelola Riwayat & Kirim 1-Klik via Website Tracker (`tracker/index.html`)
 Semua hasil rekapan di atas bisa langsung Anda lihat, ubah, dan kirim melalui halaman dasbor tracker:
@@ -232,7 +230,7 @@ Semua hasil rekapan di atas bisa langsung Anda lihat, ubah, dan kirim melalui ha
   ```text
   @prompt @portfolio @lamaran saya dapat info lowongan ini:
   [Tempel teks / kirim gambar lowongan kerja di sini]
-  Tolong rekap detail, gaji, fasilitas, email, dan nomor WA ke JSON, buatkan pesan humanis per platform, serta racik CV + berkas PDF gabungannya.
+  Tolong rekap detail, gaji, fasilitas, email, dan nomor WA ke JSON, buatkan pesan humanis per platform, serta racik CV HTML siap cetak.
   ```
 * **Saat ingin mengirim ulang atau melihat catatan lamaran berdasarkan ID:**
   ```text
@@ -275,16 +273,19 @@ Jika Anda ingin menambahkan keahlian baru (misalnya: `seo-architect` atau `secur
 misbahudin-portfolio/
 ├── .agents/
 │   ├── rules/                               # Invarian & Konstitusi Agen (Always-On)
+│   │   ├── deterministic_redaksi_invariants.md # Standar HTML-Only & Keseragaman Redaksi Lintas Model
 │   │   ├── lamaran_trigger.md               # Protokol reaktif @lamaran/@apply, TTD & JSON
 │   │   ├── portfolio_invariants.md          # Invarian ATS, GSAP 60fps, Bahasa Lugas & WCAG 2.2 AA
 │   │   ├── portfolio_trigger.md             # Protokol reaktif @portfolio
+│   │   ├── professional_language_invariants.md # Standar Bahasa Baku EYD V & Anti-Kasual
 │   │   ├── prompt_architect_trigger.md      # Protokol reaktif @prompt
 │   │   └── skill_governance.md              # Konstitusi MECE & Anti-Overlap Skill
 │   └── skills/                              # Runbook & Prosedur Keahlian (On-Demand)
-│       ├── job-application-tracker/         # Keahlian Olah Lowongan, Pesan Humanis & Merge PDF
+│       ├── job-application-tracker/         # Keahlian Olah Lowongan, Pesan Humanis & HTML Siap Cetak
 │       │   ├── SKILL.md
 │       │   ├── references/application_schema_and_tones.md
-│       │   └── scripts/merge-application-pdf.py
+│       │   ├── references/redaksi_blueprints_and_html_templates.md
+│       │   └── scripts/audit-redaksi.ps1
 │       ├── portfolio-architect/             # Keahlian Desain & Kualitas Portofolio
 │       │   ├── SKILL.md
 │       │   ├── examples/

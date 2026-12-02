@@ -1,0 +1,313 @@
+<#
+.SYNOPSIS
+    Deterministic Redaksi, Senior HRD Conversion & HTML-Only Linter.
+.DESCRIPTION
+    Validates HTML job application documents (CV / Surat Lamaran) and tracker JSON messages
+    against deterministic_redaksi_invariants.md and professional_language_invariants.md.
+#>
+
+[CmdletBinding()]
+param(
+    [string]$HtmlPath = "",
+    [ValidateSet("cv", "surat", "auto")]
+    [string]$DocType = "auto",
+    [string]$JsonPath = "",
+    [string]$AppId = "",
+    [switch]$AllowTemplatePlaceholders
+)
+
+$ErrorActionPreference = "Stop"
+
+if (-not $HtmlPath -and -not $JsonPath) {
+    Write-Error "Berikan minimal -HtmlPath atau -JsonPath."
+    exit 1
+}
+
+$failures = [System.Collections.Generic.List[string]]::new()
+$warnings = [System.Collections.Generic.List[string]]::new()
+$passes = [System.Collections.Generic.List[string]]::new()
+
+function Test-ForbiddenLanguage {
+    param([string]$Text, [string]$ContextLabel)
+
+    $casualPatterns = @(
+        @{ Name = "Sapaan kasual (Halo Kak / Kak / Min)"; Pattern = '(?i)\b(halo\s+kak|kak|min|bro|sis|gan)\b' },
+        @{ Name = "Partikel lisan (ya, Bu/Pak / nih / sih / dong)"; Pattern = '(?i)(\bya,?\s*(bu|pak)\b|\b(nih|sih|dong|kok|deh|lho)\b)' },
+        @{ Name = "Kosakata lisan (pakai/lewat/kalau/HP/beres/ketemu/cek ulang)"; Pattern = '(?i)(\b(pakai|lewat|kalau|bikin|nggak|gak|enggak|banget|beres|ketemu|cek\s+ulang|hp|pengen|coba-coba|ngurus|nyambung)\b|(?<!terima\s)\bkasih\b)' },
+        @{ Name = "Singkatan chat (yg/dgn/utk/tdk/tks/makasih)"; Pattern = '(?i)\b(yg|dgn|utk|tdk|tks|makasih|sy|bpk|krn)\b' },
+        @{ Name = "Klise AI (passionate/synergy/semangat membara/visioner/fast learner)"; Pattern = '(?i)\b(passionate|synergy|semangat\s+membara|individu\s+(?:yang\s+)?dinamis|visioner|fast\s+learner|cutting-edge|leverage)\b' },
+        @{ Name = "Klise pasif HRD (bertanggung jawab atas/untuk, pekerja keras, berdedikasi tinggi)"; Pattern = '(?i)(bertanggung\s+jawab\s+(?:untuk|atas)|mampu\s+bekerja\s+di\s+bawah\s+tekanan|pekerja\s+keras|berdedikasi\s+tinggi|jujur\s+dan\s+ulet|memiliki\s+motivasi\s+tinggi)' },
+        @{ Name = "Jejak AI / Bocoran Prompt (em-dash, tanpa placeholder, jargon AI, guna, rekam jejak)"; Pattern = "(?i)(\u2014|tanpa\s+placeholder|NO_PLACEHOLDER|Enterprise\s+Vault|Little'?s\s+Law|berproteksi\s+BOLA|CWE-1236|\bguna\b|terbukti\s+mengeksekusi|rekam\s+jejak|menyelaraskan|\bkomprehensif\b|\bholistik\b)" },
+        @{ Name = "Negative framing (belum pernah / hal baru bagi saya)"; Pattern = '(?i)(belum\s+pernah|hal\s+baru\s+bagi\s+saya|meskipun\s+saya\s+belum)' }
+    )
+
+    foreach ($rule in $casualPatterns) {
+        if ($Text -match $rule.Pattern) {
+            $failures.Add("[$ContextLabel] Pelanggaran bahasa: $($rule.Name) -> cocok dengan '$($Matches[0])'")
+        }
+    }
+
+    if (-not $AllowTemplatePlaceholders) {
+        if ($Text -match '\{\{[^}]+\}\}|\[(?:Tanggal|Nama|Kota|Sumber|Posisi|Perusahaan|Kebutuhan)[^\]]*\]') {
+            $failures.Add("[$ContextLabel] Terdeteksi placeholder belum diganti -> '$($Matches[0])'")
+        }
+    }
+
+    if ($Text -match '[\uD83C-\uDBFF][\uDC00-\uDFFF]') {
+        $failures.Add("[$ContextLabel] Pelanggaran bahasa: Terdeteksi emoji.")
+    }
+}
+
+function Get-WordCount {
+    param([string]$PlainText)
+    $trimmed = ($PlainText -replace '\s+', ' ').Trim()
+    if (-not $trimmed) { return 0 }
+    return ($trimmed -split '\s+').Count
+}
+
+Write-Host "`n================================================================================" -ForegroundColor Cyan
+Write-Host " [AUDIT] DETERMINISTIC REDAKSI, HRD CONVERSION & HTML-ONLY LINTER" -ForegroundColor Cyan
+Write-Host "================================================================================`n" -ForegroundColor Cyan
+
+# --- 1. AUDIT HTML DOCUMENT ---
+if ($HtmlPath) {
+    if (-not (Test-Path $HtmlPath)) {
+        $failures.Add("[HTML] Berkas tidak ditemukan: $HtmlPath")
+    } else {
+        $ext = [System.IO.Path]::GetExtension($HtmlPath).ToLowerInvariant()
+        if ($ext -ne ".html") {
+            $failures.Add("[HTML] Format wajib .html (ditemukan '$ext'). Dilarang generate PDF/DOCX otomatis.")
+        } else {
+            $passes.Add("[HTML] Ekstensi .html valid (HTML-Only).")
+        }
+
+        $rawHtml = Get-Content -Path $HtmlPath -Raw -Encoding UTF8
+        $resolvedType = $DocType
+        if ($resolvedType -eq "auto") {
+            if ($HtmlPath -match '(?i)surat_lamaran') { $resolvedType = "surat" } else { $resolvedType = "cv" }
+        }
+
+        # CSS & A4 Layout
+        if ($rawHtml -match '@page' -and $rawHtml -match 'size:\s*A4') {
+            $passes.Add("[HTML] Aturan cetak @page size:A4 ditemukan.")
+        } else {
+            $failures.Add("[HTML] CSS @page { size: A4 } tidak ditemukan.")
+        }
+
+        if ($rawHtml -match 'white-space:\s*nowrap') {
+            $passes.Add("[HTML] Anti-truncation white-space:nowrap ditemukan.")
+        } else {
+            $failures.Add("[HTML] CSS white-space:nowrap tidak ditemukan pada blok kontak/baris.")
+        }
+
+        # Official URL & Zero Truncation
+        if ($rawHtml -match 'https://misbahudin98\.github\.io/') {
+            $passes.Add("[HTML] Tautan portofolio resmi https://misbahudin98.github.io/ terpasang.")
+        } else {
+            $failures.Add("[HTML] Tautan resmi https://misbahudin98.github.io/ tidak ditemukan.")
+        }
+
+        if ($rawHtml -match '(?i)misbahudin\.com|misbahudin98/github\.io') {
+            $failures.Add("[HTML] Terdeteksi tautan lama/typo (misbahudin.com atau misbahudin98/github.io).")
+        }
+
+        if ($rawHtml -match 'https://misbahudin98\.github\.io/\.(\s*<|\s*$)') {
+            $failures.Add("[HTML] Terdeteksi titik di akhir URL portofolio pada elemen kontak.")
+        }
+
+        # Setara S1 & Privacy
+        if ($rawHtml -match 'Setara S1') {
+            $passes.Add("[HTML] Keterangan 'Setara S1' ditemukan.")
+        } else {
+            $failures.Add("[HTML] Keterangan wajib 'Setara S1' tidak ditemukan.")
+        }
+
+        if ($rawHtml -match '\bNIK\b|Nomor\s+SK|No\.\s*SK') {
+            $failures.Add("[HTML] Terdeteksi kebocoran data sensitif (NIK atau Nomor SK).")
+        }
+
+        # VA Non-API
+        if ($rawHtml -match '(?i)integrasi\s+API\s+Virtual\s+Account|Payment\s+Gateway\s+API|API\s+Virtual\s+Account') {
+            $failures.Add("[HTML] Klaim tidak akurat: menyebut API Virtual Account / Payment Gateway API.")
+        }
+
+        # Strip HTML for text checks
+        $bodyMatch = [regex]::Match($rawHtml, '(?s)<body[^>]*>(.*)</body>')
+        $bodyHtml = if ($bodyMatch.Success) { $bodyMatch.Groups[1].Value } else { $rawHtml }
+        $plainBody = [System.Net.WebUtility]::HtmlDecode(($bodyHtml -replace '<[^>]+>', ' '))
+        $wordCount = Get-WordCount -PlainText $plainBody
+
+        Test-ForbiddenLanguage -Text $plainBody -ContextLabel "HTML-$resolvedType"
+
+        if ($resolvedType -eq "cv") {
+            # Chronological order: Sep 2026 < Jul 2025 < Jun 2021
+            $idx1 = $rawHtml.IndexOf("September 2026")
+            $idx2 = $rawHtml.IndexOf("Juli 2025")
+            $idx3 = $rawHtml.IndexOf("Juni 2021")
+            if ($idx1 -ge 0 -and $idx2 -gt $idx1 -and $idx3 -gt $idx2) {
+                $passes.Add("[CV] Urutan kronologis mundur valid (September 2026 -> Juli 2025 -> Juni 2021).")
+            } else {
+                $failures.Add("[CV] Urutan kronologis pengalaman kerja tidak valid (wajib September 2026 -> Juli 2025 -> Juni 2021).")
+            }
+
+            if ($rawHtml -match 'ttd_cropped\.png|ttd\.png') {
+                $failures.Add("[CV] Dilarang memasang tanda tangan pada halaman CV.")
+            } else {
+                $passes.Add("[CV] Bebas gambar tanda tangan.")
+            }
+
+            # Quantified Proof Floor (>= 4 numeric metrics)
+            $metricMatches = [regex]::Matches($plainBody, '(?i)(?:\b\d+(?:[.,]\d+)*\s*(?:%|tahun|data|pengguna|user|Mbps|tests?|assertions|kampus|log|anomali|juz|sesi|peran)\b|Rp\s*\d+|\b\d+\+)')
+            if ($metricMatches.Count -ge 4) {
+                $passes.Add("[CV] Bukti metrik terukur memadai ($($metricMatches.Count) metrik angka ditemukan).")
+            } else {
+                $failures.Add("[CV] Bukti metrik angka kurang ($($metricMatches.Count) ditemukan, minimal 4 metrik terukur).")
+            }
+
+            # Per-bullet word count check (Google XYZ scannability)
+            $liMatches = [regex]::Matches($bodyHtml, '(?s)<li[^>]*>(.*?)</li>')
+            $longBullets = 0
+            $overLimitBullets = 0
+            foreach ($li in $liMatches) {
+                $liText = [System.Net.WebUtility]::HtmlDecode(($li.Groups[1].Value -replace '<[^>]+>', ' '))
+                $liWords = Get-WordCount -PlainText $liText
+                if ($liWords -gt 34) {
+                    $overLimitBullets++
+                    $failures.Add("[CV] Bullet terlalu panjang ($liWords kata, maks 34 kata): '$($liText.Substring(0, [Math]::Min(55, $liText.Length)))...'")
+                } elseif ($liWords -gt 28) {
+                    $longBullets++
+                    $warnings.Add("[CV] Bullet agak panjang ($liWords kata, ideal <= 26 kata): '$($liText.Substring(0, [Math]::Min(55, $liText.Length)))...'")
+                }
+            }
+            if ($overLimitBullets -eq 0 -and $longBullets -eq 0 -and $liMatches.Count -gt 0) {
+                $passes.Add("[CV] Seluruh $($liMatches.Count) bullet ringkas & scannable (<= 28 kata/bullet).")
+            }
+
+            if ($wordCount -lt 320 -or $wordCount -gt 580) {
+                $failures.Add("[CV] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (320-580 kata).")
+            } elseif ($wordCount -lt 400 -or $wordCount -gt 560) {
+                $warnings.Add("[CV] Jumlah kata ($wordCount) sedikit di luar rentang ideal 400-560 kata.")
+            } else {
+                $passes.Add("[CV] Jumlah kata ideal ($wordCount kata, pas 1 halaman A4).")
+            }
+
+            $sertaCount = ([regex]::Matches($plainBody, '(?i)\bserta\b')).Count
+            if ($sertaCount -gt 4) {
+                $failures.Add("[CV] Terlalu banyak pengulangan kata 'serta' ($sertaCount kali, maks 4).")
+            } else {
+                $passes.Add("[CV] Ritme kata 'serta' natural ($sertaCount/4).")
+            }
+        } elseif ($resolvedType -eq "surat") {
+            if ($rawHtml -match 'ttd_cropped\.png') {
+                $passes.Add("[Surat] Gambar tanda tangan ttd_cropped.png terpasang.")
+            } else {
+                $failures.Add("[Surat] Wajib menyematkan ttd_cropped.png pada blok tanda tangan.")
+            }
+
+            if ($plainBody -match '(?i)siap' -and $plainBody -match '(?i)(wawancara|seleksi|tes)') {
+                $passes.Add("[Surat] Low-Friction CTA & kesiapan seleksi ditemukan.")
+            } else {
+                $warnings.Add("[Surat] Pertimbangkan menuliskan kesiapan mengikuti tes/wawancara secara eksplisit.")
+            }
+
+            if ($wordCount -lt 150 -or $wordCount -gt 320) {
+                $failures.Add("[Surat] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (150-320 kata).")
+            } else {
+                $passes.Add("[Surat] Jumlah kata ideal ($wordCount kata).")
+            }
+
+            $sertaCount = ([regex]::Matches($plainBody, '(?i)\bserta\b')).Count
+            if ($sertaCount -gt 2) {
+                $failures.Add("[Surat] Terlalu banyak pengulangan kata 'serta' ($sertaCount kali, maks 2).")
+            } else {
+                $passes.Add("[Surat] Ritme kata 'serta' natural ($sertaCount/2).")
+            }
+        }
+    }
+}
+
+# --- 2. AUDIT TRACKER JSON MESSAGES ---
+if ($JsonPath) {
+    if (-not (Test-Path $JsonPath)) {
+        $failures.Add("[JSON] Berkas tidak ditemukan: $JsonPath")
+    } else {
+        $jsonObj = Get-Content -Path $JsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $apps = @($jsonObj.applications)
+        if ($AppId) {
+            $apps = @($apps | Where-Object { $_.id -eq $AppId })
+            if ($apps.Count -eq 0) {
+                $failures.Add("[JSON] ID '$AppId' tidak ditemukan di $JsonPath.")
+            }
+        }
+
+        $limits = @{
+            email    = 230
+            whatsapp = 110
+            glints   = 110
+            linkedin = 100
+            other    = 75
+        }
+
+        foreach ($app in $apps) {
+            $id = $app.id
+            $msgs = $app.messages
+            if (-not $msgs) { continue }
+
+            $channels = @{
+                email    = if ($msgs.email) { [string]$msgs.email.body } else { "" }
+                whatsapp = [string]$msgs.whatsapp
+                glints   = [string]$msgs.glints
+                linkedin = [string]$msgs.linkedin
+                other    = [string]$msgs.other
+            }
+
+            foreach ($ch in $channels.Keys) {
+                $txt = $channels[$ch]
+                if (-not $txt) { continue }
+                $label = "$id/$ch"
+                Test-ForbiddenLanguage -Text $txt -ContextLabel $label
+
+                if ($ch -in @("whatsapp", "glints", "linkedin") -and $txt -match '(?i)Perkenalkan,\s*nama\s+saya') {
+                    $warnings.Add("[$label] Pembuka pasif ('Perkenalkan, nama saya...'). Gunakan Value-Hook First.")
+                }
+
+                $sertaChat = ([regex]::Matches($txt, '(?i)\bserta\b')).Count
+                $maxSertaChat = if ($ch -eq "email") { 2 } else { 1 }
+                if ($sertaChat -gt $maxSertaChat) {
+                    $warnings.Add("[$label] Pengulangan 'serta' ($sertaChat kali) melebihi batas natural ($maxSertaChat).")
+                }
+
+                if ($txt -notmatch 'https://misbahudin98\.github\.io/') {
+                    $warnings.Add("[$label] Tidak mencantumkan tautan resmi https://misbahudin98.github.io/.")
+                }
+
+                $wc = Get-WordCount -PlainText $txt
+                $maxWc = $limits[$ch]
+                if ($wc -gt $maxWc) {
+                    $warnings.Add("[$label] Panjang pesan ($wc kata) melebihi batas target ($maxWc kata).")
+                } else {
+                    $passes.Add("[$label] Lolos cek bahasa & panjang ($wc kata).")
+                }
+            }
+        }
+    }
+}
+
+# --- 3. REPORT ---
+if ($passes.Count -gt 0) {
+    Write-Host "PASS ($($passes.Count)):" -ForegroundColor Green
+    foreach ($p in $passes) { Write-Host "  [OK] $p" -ForegroundColor Green }
+}
+if ($warnings.Count -gt 0) {
+    Write-Host "`nWARNINGS ($($warnings.Count)):" -ForegroundColor Yellow
+    foreach ($w in $warnings) { Write-Host "  [WARN] $w" -ForegroundColor Yellow }
+}
+if ($failures.Count -gt 0) {
+    Write-Host "`nFAILURES ($($failures.Count)):" -ForegroundColor Red
+    foreach ($f in $failures) { Write-Host "  [FAIL] $f" -ForegroundColor Red }
+    Write-Host "`nSTATUS: FAIL" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "`nSTATUS: PASS (Semua gerbang deterministik terpenuhi)" -ForegroundColor Green
+exit 0

@@ -25,6 +25,7 @@ Rujuk berkas modular berikut saat mengeksekusi tugas khusus:
 * **Contoh Studi Kasus Emas (Benchmark):** [`examples/portfolio_case_study_example.md`](./examples/portfolio_case_study_example.md)
 * **Skrip Auditor Otomatis (PowerShell):** [`scripts/audit-portfolio.ps1`](./scripts/audit-portfolio.ps1)
 * **Aturan Invariant Proyek (Wajib Patuh):** [`.agents/rules/portfolio_invariants.md`](../../rules/portfolio_invariants.md)
+* **Aturan Keseragaman Redaksi & HTML-Only:** [`.agents/rules/deterministic_redaksi_invariants.md`](../../rules/deterministic_redaksi_invariants.md)
 * **Memori Master CV & Proyek Lokal (SSoT):** [`docs/cv_memory_ssot.md`](../../../docs/cv_memory_ssot.md)
 
 ---

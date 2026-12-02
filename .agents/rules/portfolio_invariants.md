@@ -133,3 +133,5 @@ Setiap perubahan kode portofolio harus lolos uji:
    - Jika pembaca non-IT harus membaca ulang sebuah kalimat dua kali untuk menangkap inti maknanya, kalimat tersebut wajib dipecah atau disederhanakan.
 6. **Baku & Non-Kasual (Kepatuhan `professional_language_invariants.md`):**
    - Bahasa lugas dan ramah awam wajib tetap baku sesuai EYD V; dilarang memakai kata percakapan, sapaan kasual, singkatan chat, atau slang di seluruh teks portofolio dan CV (rujuk `.agents/rules/professional_language_invariants.md`).
+7. **Keseragaman Redaksi & Output HTML-Only (`deterministic_redaksi_invariants.md`):**
+   - Untuk seluruh pembuatan atau penyesuaian CV, Surat Lamaran, dan pesan HRD, wajib mematuhi kerangka slot dan Track Classifier pada `.agents/rules/deterministic_redaksi_invariants.md` agar hasil tetap seragam di semua tier model serta menghasilkan dokumen `.html` siap cetak saja (tanpa generate PDF otomatis).

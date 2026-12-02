@@ -13,6 +13,8 @@
    - **Partikel & Penanda Lisan:** *"ya, Bu/Pak"*, *"nih"*, *"sih"*, *"dong"*, *"kok"*, *"deh"*, *"lho"*, *"kan"*.
    - **Kosakata Percakapan / Tidak Baku:** *"pakai"*, *"lewat"*, *"kalau"*, *"jadi"*, *"bikin"*, *"nggak/gak/enggak"*, *"banget"*, *"beres"*, *"ketemu"*, *"cek ulang"*, *"HP"*, *"pengen"*, *"kasih"*, *"coba-coba"*, *"ngurus"*, *"nyambung"*.
    - **Singkatan Chat & Informalitas:** *"yg"*, *"dgn"*, *"utk"*, *"tdk"*, *"tks"*, *"makasih"*, *"sy"*, *"bpk"*, *"sm"*, *"krn"*.
+   - **Klise Pasif & Brosur HRD (Weak Resume Fillers):** *"bertanggung jawab untuk"*, *"bertanggung jawab atas"*, *"mampu bekerja di bawah tekanan"*, *"pekerja keras"*, *"berdedikasi tinggi"*, *"jujur dan ulet"*, *"memiliki motivasi tinggi"*, *"siap belajar hal baru"* (tanpa bukti angka/SOP nyata).
+   - **Pembuka Pasif pada Chat Singkat (WA/Glints/LinkedIn):** Dilarang membuang baris pertama dengan *"Perkenalkan, nama saya..."*; buka langsung dengan **Value Hook** (Jabatan + 4+ tahun + 1 bukti metrik).
    - **Emoji & Tanda Baca Berlebihan:** Dilarang menyematkan emoji, tanda seru berulang (`!!`), atau elipsis informal (`...`) pada pesan lamaran.
 
 ---
@@ -58,11 +60,20 @@
 
 ---
 
-## 5. PRE-FLIGHT LANGUAGE GATE (WAJIB DICEK SEBELUM OUTPUT / SIMPAN JSON)
+## 5. INVARIAN 4 — ANTI-AI FINGERPRINT POLICY (JEJAK AI HALUS)
+
+1. **Nol Em-Dash (`—`):** Dilarang menggunakan tanda pisah panjang `—` pada CV, Surat Lamaran, maupun Chat HRD; gunakan koma, titik, atau tanda hubung standar (`-`).
+2. **Nol Kosakata Terjemahan/Prompt AI:** Dilarang memakai *"tanpa placeholder"*, *"Enterprise Vault"*, *"Little's Law"*, *"berproteksi BOLA"*, *"aman CWE-1236"*, *"guna"*, *"terbukti mengeksekusi"*, *"rekam jejak"*, *"menyelaraskan"*, *"ekosistem"*, atau *"komprehensif"* pada CV/Surat/Chat. Ganti dengan bahasa kerja profesional sehari-hari (*"untuk"*, *"agar"*, *"menyelesaikan"*, *"menyamakan"*, *"mengelola"*, *"teruji dan siap dipakai"*).
+3. **Batas Pengulangan `"serta"` (Anti-Cadence Robot):** Maksimal **4 kali** dalam 1 halaman CV, **2 kali** dalam Surat Lamaran, dan **1 kali** dalam pesan chat; gunakan *"dan"* atau pecah menjadi kalimat terpisah.
+4. **Anti-Kurung Bertumpuk & Pembuka Human-Balanced:** Maksimal 1 pasang tanda kurung per kalimat pada Surat Lamaran dan Chat HRD. Buka Surat Lamaran dan Chat dengan identitas ringkas + pengalaman nyata yang natural khas profesional Indonesia, bukan gaya *sales pitch* berlebihan.
+
+---
+
+## 6. PRE-FLIGHT LANGUAGE GATE (WAJIB DICEK SEBELUM OUTPUT / SIMPAN JSON)
 
 Sebelum menyajikan draf lamaran, CV, portofolio, atau menulis ke `tracker/applications.json`, pastikan seluruh butir berikut terpenuhi:
 1. [ ] **Nol Sapaan Kasual:** Tidak ada *"Halo Kak"*, *"Kak"*, *"Min"*, atau sebutan non-formal lainnya.
 2. [ ] **Nol Kosakata Percakapan & Singkatan Chat:** Tidak ada kata *pakai, lewat, kalau, jadi, bikin, beres, ketemu, cek ulang, HP, ya Bu/Pak*, maupun singkatan *yg, dgn, utk, tdk*.
 3. [ ] **Nol Negative Framing:** Tidak ada kalimat yang mengakui kekurangan secara defensif (*"memang belum pernah"*, *"hal baru bagi saya"*).
-4. [ ] **Nol Klise AI & Emoji:** Tidak ada frasa brosur kosong (*passionate, synergy, semangat membara*) dan tidak ada emoji.
+4. [ ] **Nol Klise AI, Klise Pasif HRD & Emoji:** Tidak ada frasa brosur kosong (*passionate, synergy, semangat membara, bertanggung jawab atas/untuk, pekerja keras, berdedikasi tinggi, mampu bekerja di bawah tekanan*) dan tidak ada emoji.
 5. [ ] **EYD V & Ringkas:** Kalimat aktif, ejaan dan tanda baca rapi, serta tetap terasa hangat dan manusiawi.

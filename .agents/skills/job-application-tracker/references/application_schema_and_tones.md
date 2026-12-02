@@ -25,10 +25,10 @@
       "target_contact": "Link portal / catatan kontak tambahan",
       "status": "Draft | Siap Kirim | Terkirim | Proses / Tes | Wawancara | Diterima | Ditolak | Arsip",
       "required_docs": ["Surat Lamaran", "CV", "Ijazah & Transkrip", "Portofolio"],
-      "filename_rule": "Aturan penamaan file dari poster (atau 'Bebas / Standar')",
+      "filename_rule": "Aturan penamaan file dari poster (atau 'Standar HTML siap cetak')",
       "keywords": ["Kata kunci 1", "Kata kunci 2"],
-      "merged_pdf": "../assets/cv/Nama_File_Gabungan.pdf",
-      "notes": "Catatan kalibrasi nada / anti-overqualified",
+      "merged_pdf": "../assets/cv/src/CV_Posisi_Perusahaan.html",
+      "notes": "Catatan Track (TRACK-A..D) & kalibrasi nada anti-overqualified",
       "messages": {
         "email": { "subject": "...", "body": "..." },
         "whatsapp": "...",
@@ -43,9 +43,11 @@
 
 ---
 
-## 2. Perbedaan Gaya Bahasa Antar Platform (Humanis & Anti-AI)
+## 2. Perbedaan Gaya Bahasa Antar Platform (Seragam Lintas Model, Humanis & Anti-AI)
 
-1. **Email (Formal-Hangat):**
+> **Kunci Keseragaman:** Seluruh platform wajib mengikuti batas kata, jumlah paragraf, dan template slot pada [`.agents/rules/deterministic_redaksi_invariants.md`](../../../rules/deterministic_redaksi_invariants.md) serta [`redaksi_blueprints_and_html_templates.md`](./redaksi_blueprints_and_html_templates.md).
+
+1. **Email (Formal-Hangat, 140–190 kata):**
    - Ada `Subjek` sesuai aturan lowongan.
    - Struktur: Salam pembuka sopan → perkenalan singkat (domisili & Setara S1) → 2 paragraf pengalaman paling relevan → daftar berkas terlampir & link `https://misbahudin98.github.io/` → penutup wajar.
 2. **WhatsApp (Singkat, Baku & Santun):**

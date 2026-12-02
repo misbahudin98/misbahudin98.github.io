@@ -57,7 +57,7 @@
     }
   </style>
 </head>
-<body class="bg-paper text-ink font-sans antialiased min-h-screen">
+<body class="bg-paper text-ink font-sans antialiased min-h-screen overflow-x-hidden">
 
   <!-- Toast -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
@@ -93,28 +93,28 @@
 
     <!-- Dashboard KPI Strip -->
     <section aria-label="Ringkasan Lamaran" class="bg-surface border border-hairline rounded-md shadow-sm overflow-hidden">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-        <div class="p-4 sm:p-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-hairline">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Total Lamaran</p>
           <p id="kpi-total" class="tabular-nums font-mono text-2xl font-bold text-ink mt-1">0</p>
         </div>
-        <div class="p-4 sm:p-5">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Siap Kirim / Draft</p>
           <p id="kpi-ready" class="tabular-nums font-mono text-2xl font-bold text-copper mt-1">0</p>
         </div>
-        <div class="p-4 sm:p-5">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Terkirim</p>
           <p id="kpi-sent" class="tabular-nums font-mono text-2xl font-bold text-navy mt-1">0</p>
         </div>
-        <div class="p-4 sm:p-5">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Proses / Wawancara</p>
           <p id="kpi-process" class="tabular-nums font-mono text-2xl font-bold text-blue-700 mt-1">0</p>
         </div>
-        <div class="p-4 sm:p-5">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Diterima</p>
           <p id="kpi-accepted" class="tabular-nums font-mono text-2xl font-bold text-emerald-700 mt-1">0</p>
         </div>
-        <div class="p-4 sm:p-5">
+        <div class="bg-surface p-3.5 sm:p-5">
           <p class="font-mono text-[10.5px] uppercase tracking-wider text-slateMuted">Ditolak / Arsip</p>
           <p id="kpi-closed" class="tabular-nums font-mono text-2xl font-bold text-slateMuted mt-1">0</p>
         </div>
@@ -130,27 +130,29 @@
 
     <!-- Toolbar -->
     <section aria-label="Filter dan Aksi" class="bg-surface border border-hairline rounded-md p-4 shadow-sm flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
-      <div class="flex flex-1 flex-wrap gap-2.5">
-        <input id="search-input" type="search" placeholder="Cari ID (APP-001), perusahaan, posisi, atau kata kunci..." class="flex-1 min-w-[220px] px-3 py-2 rounded-md border border-hairline bg-paper/50 text-sm text-ink placeholder:text-slateMuted" />
-        <select id="filter-status" aria-label="Filter status" class="px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
-          <option value="">Semua Status</option>
-          <option value="Draft">Draft</option>
-          <option value="Siap Kirim">Siap Kirim</option>
-          <option value="Terkirim">Terkirim</option>
-          <option value="Proses / Tes">Proses / Tes</option>
-          <option value="Wawancara">Wawancara</option>
-          <option value="Diterima">Diterima</option>
-          <option value="Ditolak">Ditolak</option>
-          <option value="Arsip">Arsip</option>
-        </select>
-        <select id="filter-channel" aria-label="Filter platform" class="px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
-          <option value="">Semua Platform</option>
-          <option value="Email">Email</option>
-          <option value="WhatsApp">WhatsApp</option>
-          <option value="Glints">Glints</option>
-          <option value="LinkedIn">LinkedIn</option>
-          <option value="Lainnya">Lainnya</option>
-        </select>
+      <div class="flex flex-1 flex-col sm:flex-row sm:flex-wrap gap-2.5">
+        <input id="search-input" type="search" placeholder="Cari ID (APP-001), perusahaan, posisi, atau kata kunci..." class="w-full sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-md border border-hairline bg-paper/50 text-sm text-ink placeholder:text-slateMuted" />
+        <div class="grid grid-cols-2 sm:flex gap-2.5 w-full sm:w-auto">
+          <select id="filter-status" aria-label="Filter status" class="w-full sm:w-auto px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
+            <option value="">Semua Status</option>
+            <option value="Draft">Draft</option>
+            <option value="Siap Kirim">Siap Kirim</option>
+            <option value="Terkirim">Terkirim</option>
+            <option value="Proses / Tes">Proses / Tes</option>
+            <option value="Wawancara">Wawancara</option>
+            <option value="Diterima">Diterima</option>
+            <option value="Ditolak">Ditolak</option>
+            <option value="Arsip">Arsip</option>
+          </select>
+          <select id="filter-channel" aria-label="Filter platform" class="w-full sm:w-auto px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
+            <option value="">Semua Platform</option>
+            <option value="Email">Email</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Glints">Glints</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button id="btn-templates" type="button" class="px-3.5 py-2 rounded-md border border-navy/40 bg-surface text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
@@ -169,26 +171,61 @@
       </div>
     </section>
 
-    <!-- Interactive Applications Table -->
-    <section aria-label="Daftar Lamaran Kerja" class="bg-surface border border-hairline rounded-md shadow-sm overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="bg-paper border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-slateMuted">
-              <th class="py-3 px-4">ID</th>
-              <th class="py-3 px-4">Perusahaan &amp; Posisi</th>
-              <th class="py-3 px-4">Saluran &amp; Target</th>
-              <th class="py-3 px-4">Status</th>
-              <th class="py-3 px-4">Berkas PDF</th>
-              <th class="py-3 px-4 text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="table-body" class="divide-y divide-hairline"></tbody>
-        </table>
+    <!-- Interactive Applications List (Desktop Table + Mobile Cards + Pagination) -->
+    <section id="applications-section" aria-label="Daftar Lamaran Kerja" class="bg-surface border border-hairline rounded-md shadow-sm overflow-hidden">
+      <!-- List Header Bar -->
+      <div class="px-4 py-3 bg-paper/70 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-xs sm:text-sm font-bold text-ink">Daftar Lamaran Kerja</h2>
+          <span id="list-count-badge" class="px-2 py-0.5 rounded-full border border-hairline bg-surface font-mono text-[11px] font-semibold text-slateMuted tabular-nums">0 lamaran</span>
+        </div>
+        <button id="btn-reset-filters" type="button" class="hidden px-2.5 py-1 rounded border border-hairline bg-surface font-mono text-[11px] font-semibold text-copper hover:border-copper transition-colors">
+          Reset Filter
+        </button>
       </div>
+
+      <div id="applications-list-wrap">
+        <!-- Desktop Table View (lg+) -->
+        <div class="hidden lg:block overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-paper border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-slateMuted">
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Perusahaan &amp; Posisi</th>
+                <th class="py-3 px-4">Saluran &amp; Target</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Berkas PDF</th>
+                <th class="py-3 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile / Tablet Card View (< lg, zero horizontal scroll) -->
+        <div id="mobile-cards" class="lg:hidden divide-y divide-hairline"></div>
+      </div>
+
       <div id="empty-state" class="hidden py-12 px-4 text-center">
         <p class="font-mono text-sm font-semibold text-ink">Belum ada data lamaran yang cocok.</p>
         <p class="text-xs text-slateMuted mt-1">Klik "+ Tambah Lamaran" atau ubah kata kunci pencarian Anda.</p>
+      </div>
+
+      <!-- Pagination Bar (All Devices) -->
+      <div id="pagination-bar" class="hidden border-t border-hairline bg-paper/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-3">
+          <span id="pagination-info" class="font-mono text-xs text-slateMuted tabular-nums">Menampilkan 0–0 dari 0 lamaran</span>
+          <label class="inline-flex items-center gap-1.5 font-mono text-xs text-slateMuted">
+            <span>Per hal:</span>
+            <select id="page-size-select" aria-label="Jumlah data per halaman" class="px-2 py-1 rounded border border-hairline bg-surface font-mono text-xs font-semibold text-ink">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+        </div>
+        <nav id="pagination-controls" aria-label="Navigasi halaman" class="flex items-center justify-between sm:justify-end gap-1.5"></nav>
       </div>
     </section>
 
@@ -554,6 +591,8 @@
       var activeMsgApp = null;
       var activeMsgTab = 'email';
       var lastFocus = null;
+      var currentPage = 1;
+      var pageSize = 10;
 
       var statusStyles = {
         'Draft': 'bg-slate-100 text-slate-700 border-slate-300',
@@ -851,8 +890,10 @@
         var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
         var stFilter = document.getElementById('filter-status').value;
         var chFilter = document.getElementById('filter-channel').value;
+        var allApps = store.applications || [];
+        var hasFilter = !!(q || stFilter || chFilter);
 
-        var filtered = (store.applications || []).filter(function (a) {
+        var filtered = allApps.filter(function (a) {
           if (stFilter && a.status !== stFilter) return false;
           if (chFilter && a.primary_channel !== chFilter) return false;
           if (!q) return true;
@@ -864,22 +905,42 @@
           return hay.indexOf(q) !== -1;
         });
 
+        var resetBtn = document.getElementById('btn-reset-filters');
+        if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilter);
+
+        var countBadge = document.getElementById('list-count-badge');
+        if (countBadge) {
+          countBadge.textContent = hasFilter
+            ? (filtered.length + ' dari ' + allApps.length + ' lamaran')
+            : (filtered.length + ' lamaran');
+        }
+
         var tbody = document.getElementById('table-body');
+        var mobileCards = document.getElementById('mobile-cards');
         var empty = document.getElementById('empty-state');
+        var paginationBar = document.getElementById('pagination-bar');
         tbody.innerHTML = '';
+        mobileCards.innerHTML = '';
 
         if (!filtered.length) {
           empty.classList.remove('hidden');
+          paginationBar.classList.add('hidden');
           return;
         }
         empty.classList.add('hidden');
+        paginationBar.classList.remove('hidden');
+
+        var totalItems = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        var startIdx = (currentPage - 1) * pageSize;
+        var endIdx = Math.min(startIdx + pageSize, totalItems);
+        var pageItems = filtered.slice(startIdx, endIdx);
 
         var statuses = ['Draft', 'Siap Kirim', 'Terkirim', 'Proses / Tes', 'Wawancara', 'Diterima', 'Ditolak', 'Arsip'];
 
-        filtered.forEach(function (a) {
-          var tr = document.createElement('tr');
-          tr.className = 'hover:bg-paper/60 transition-colors align-top';
-
+        pageItems.forEach(function (a) {
           var statusOpts = statuses.map(function (st) {
             return '<option value="' + escapeHtml(st) + '"' + (a.status === st ? ' selected' : '') + '>' + escapeHtml(st) + '</option>';
           }).join('');
@@ -905,10 +966,18 @@
           var pdfCell = a.merged_pdf
             ? '<a href="' + escapeHtml(a.merged_pdf) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-navy hover:border-navy">Buka PDF &nearr;</a>'
             : '<span class="font-mono text-[11px] text-slateMuted">Belum ada</span>';
+          var waUrl = escapeHtml(buildWaUrl(a));
+          var outlookWebUrl = escapeHtml(buildOutlookWebUrl(a));
+          var mailtoUrl = escapeHtml(buildMailtoUrl(a));
+          var gmailUrl = escapeHtml(buildGmailUrl(a));
+          var safeId = escapeHtml(a.id);
 
+          // Desktop table row
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-paper/60 transition-colors align-top';
           tr.innerHTML =
             '<td class="py-3.5 px-4 whitespace-nowrap">' +
-              '<button type="button" data-action="view" data-id="' + escapeHtml(a.id) + '" class="font-mono text-xs font-bold text-navy hover:text-copper underline decoration-hairline underline-offset-4">' + escapeHtml(a.id) + '</button>' +
+              '<button type="button" data-action="view" data-id="' + safeId + '" class="font-mono text-xs font-bold text-navy hover:text-copper underline decoration-hairline underline-offset-4">' + safeId + '</button>' +
               '<div class="font-mono text-[10.5px] text-slateMuted mt-1">' + escapeHtml(a.created_at || '-') + '</div>' +
             '</td>' +
             '<td class="py-3.5 px-4 min-w-[230px]">' +
@@ -926,24 +995,129 @@
               (a.target_contact ? '<div class="text-xs text-slateMuted mt-0.5 break-words max-w-[230px]">' + escapeHtml(a.target_contact) + '</div>' : '') +
             '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap">' +
-              '<select data-action="status" data-id="' + escapeHtml(a.id) + '" aria-label="Ubah status ' + escapeHtml(a.id) + '" class="px-2 py-1 rounded border font-mono text-[11px] font-semibold ' + stClass + '">' + statusOpts + '</select>' +
+              '<select data-action="status" data-id="' + safeId + '" aria-label="Ubah status ' + safeId + '" class="px-2 py-1 rounded border font-mono text-[11px] font-semibold ' + stClass + '">' + statusOpts + '</select>' +
               followUpBadge +
             '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap">' + pdfCell + '</td>' +
             '<td class="py-3.5 px-4 whitespace-nowrap text-right">' +
               '<div class="inline-flex flex-wrap justify-end items-center gap-1.5 font-mono text-[11px]">' +
-                '<a href="' + escapeHtml(buildWaUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
-                '<a href="' + escapeHtml(buildOutlookWebUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
-                '<a href="' + escapeHtml(buildMailtoUrl(a)) + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
-                '<a href="' + escapeHtml(buildGmailUrl(a)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
-                '<button type="button" data-action="view" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded bg-navy text-white font-semibold hover:bg-ink">Pesan</button>' +
-                '<button type="button" data-action="edit" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded border border-hairline bg-paper text-ink hover:border-navy">Edit</button>' +
-                '<button type="button" data-action="delete" data-id="' + escapeHtml(a.id) + '" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-100">Hapus</button>' +
+                '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
+                '<a href="' + outlookWebUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
+                '<a href="' + mailtoUrl + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
+                '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
+                '<button type="button" data-action="view" data-id="' + safeId + '" class="px-2.5 py-1 rounded bg-navy text-white font-semibold hover:bg-ink">Pesan</button>' +
+                '<button type="button" data-action="edit" data-id="' + safeId + '" class="px-2.5 py-1 rounded border border-hairline bg-paper text-ink hover:border-navy">Edit</button>' +
+                '<button type="button" data-action="delete" data-id="' + safeId + '" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-100">Hapus</button>' +
               '</div>' +
             '</td>';
-
           tbody.appendChild(tr);
+
+          // Mobile / Tablet stacked card (zero horizontal scroll)
+          var card = document.createElement('article');
+          card.className = 'p-4 space-y-3 bg-surface';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div>' +
+                '<button type="button" data-action="view" data-id="' + safeId + '" class="font-mono text-xs font-bold text-navy hover:text-copper underline decoration-hairline underline-offset-4">' + safeId + '</button>' +
+                '<div class="font-mono text-[11px] text-slateMuted mt-0.5">' + escapeHtml(a.created_at || '-') + '</div>' +
+              '</div>' +
+              '<div class="flex flex-col items-end">' +
+                '<select data-action="status" data-id="' + safeId + '" aria-label="Ubah status ' + safeId + '" class="px-2 py-1 rounded border font-mono text-[11px] font-semibold ' + stClass + '">' + statusOpts + '</select>' +
+                followUpBadge +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<h3 class="text-sm font-bold text-ink break-words">' + escapeHtml(a.company) + '</h3>' +
+              '<p class="text-xs font-semibold text-navy mt-0.5 break-words">' + escapeHtml(a.position) + (a.location ? ' &middot; ' + escapeHtml(a.location) : '') + '</p>' +
+              (a.placement ? '<p class="text-[11px] text-slateMuted mt-1">Penempatan: ' + escapeHtml(a.placement) + '</p>' : '') +
+              (scheduleParts.length ? '<p class="font-mono text-[11px] text-slateMuted mt-0.5">' + scheduleParts.join(' &middot; ') + '</p>' : '') +
+              (a.salary_range ? '<p class="font-mono text-[11px] text-slateMuted mt-1">Gaji: ' + escapeHtml(a.salary_range) + '</p>' : '') +
+              ((a.benefits && a.benefits.length) ? '<p class="text-[11px] text-emerald-800 mt-0.5">Fasilitas: ' + escapeHtml(a.benefits.join(', ')) + '</p>' : '') +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-paper/70 border border-hairline rounded-md p-3">' +
+              '<div class="min-w-0">' +
+                '<div class="font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-1">Saluran &amp; Kontak</div>' +
+                '<span class="inline-block px-2 py-0.5 rounded bg-surface border border-hairline font-mono text-[11px] font-semibold text-ink">' + escapeHtml(a.primary_channel || '-') + '</span>' +
+                (a.target_email ? '<div class="text-xs text-navy mt-1 break-all">Email: ' + escapeHtml(a.target_email) + '</div>' : '') +
+                (a.target_whatsapp ? '<div class="text-xs text-emerald-800 mt-0.5 break-all">WA: ' + escapeHtml(a.target_whatsapp) + '</div>' : '') +
+                (a.target_contact ? '<div class="text-xs text-slateMuted mt-0.5 break-words">' + escapeHtml(a.target_contact) + '</div>' : '') +
+              '</div>' +
+              '<div>' +
+                '<div class="font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-1">Berkas PDF</div>' +
+                '<div>' + pdfCell + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-[11px]">' +
+              '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="' + waBtnCls + '" title="' + waBtnTitle + '">Kirim WA</a>' +
+              '<a href="' + outlookWebUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-sky-700 text-white font-semibold hover:bg-sky-800' + emailClsSuffix + '" title="Buka Microsoft Outlook Web dengan subjek dan isi email siap kirim' + emailTitleNote + '">Outlook Web</a>' +
+              '<a href="' + mailtoUrl + '" class="px-2.5 py-1 rounded border border-sky-700/40 bg-sky-50 text-sky-900 font-semibold hover:bg-sky-100' + emailClsSuffix + '" title="Buka aplikasi Outlook / Mail bawaan laptop' + emailTitleNote + '">App Outlook</a>' +
+              '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800' + emailClsSuffix + '" title="Buka Gmail Web' + emailTitleNote + '">Gmail</a>' +
+              '<button type="button" data-action="view" data-id="' + safeId + '" class="px-2.5 py-1 rounded bg-navy text-white font-semibold hover:bg-ink">Pesan</button>' +
+              '<button type="button" data-action="edit" data-id="' + safeId + '" class="px-2.5 py-1 rounded border border-hairline bg-paper text-ink hover:border-navy">Edit</button>' +
+              '<button type="button" data-action="delete" data-id="' + safeId + '" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-100">Hapus</button>' +
+            '</div>';
+          mobileCards.appendChild(card);
         });
+
+        renderPagination(totalItems, totalPages, startIdx, endIdx);
+      }
+
+      function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+        var infoEl = document.getElementById('pagination-info');
+        var navEl = document.getElementById('pagination-controls');
+        if (infoEl) {
+          infoEl.textContent = 'Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + totalItems + ' lamaran';
+        }
+        if (!navEl) return;
+
+        var parts = [];
+        var prevDisabled = currentPage <= 1;
+        parts.push(
+          '<button type="button" data-page="' + (currentPage - 1) + '"' + (prevDisabled ? ' disabled' : '') +
+          ' class="px-2.5 py-1 rounded border border-hairline bg-surface font-mono text-xs font-semibold text-ink ' +
+          (prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:border-navy') + '">&lsaquo; Prev</button>'
+        );
+
+        // Compact page indicator for small phones
+        parts.push(
+          '<span class="sm:hidden font-mono text-xs font-semibold text-ink px-2 tabular-nums">Hal ' + currentPage + ' / ' + totalPages + '</span>'
+        );
+
+        // Numbered page buttons with smart ellipsis for sm+
+        var pages = [];
+        if (totalPages <= 5) {
+          for (var i = 1; i <= totalPages; i++) pages.push(i);
+        } else {
+          pages.push(1);
+          if (currentPage > 3) pages.push('...');
+          var rangeStart = Math.max(2, currentPage - 1);
+          var rangeEnd = Math.min(totalPages - 1, currentPage + 1);
+          for (var j = rangeStart; j <= rangeEnd; j++) pages.push(j);
+          if (currentPage < totalPages - 2) pages.push('...');
+          pages.push(totalPages);
+        }
+
+        pages.forEach(function (p) {
+          if (p === '...') {
+            parts.push('<span class="hidden sm:inline-flex px-1.5 font-mono text-xs text-slateMuted">&hellip;</span>');
+          } else {
+            var isAct = p === currentPage;
+            parts.push(
+              '<button type="button" data-page="' + p + '"' + (isAct ? ' aria-current="page"' : '') +
+              ' class="hidden sm:inline-flex items-center justify-center min-w-[30px] px-2 py-1 rounded border font-mono text-xs tabular-nums ' +
+              (isAct ? 'bg-navy text-white border-navy font-bold' : 'border-hairline bg-surface text-ink hover:border-navy') + '">' + p + '</button>'
+            );
+          }
+        });
+
+        var nextDisabled = currentPage >= totalPages;
+        parts.push(
+          '<button type="button" data-page="' + (currentPage + 1) + '"' + (nextDisabled ? ' disabled' : '') +
+          ' class="px-2.5 py-1 rounded border border-hairline bg-surface font-mono text-xs font-semibold text-ink ' +
+          (nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:border-navy') + '">Next &rsaquo;</button>'
+        );
+
+        navEl.innerHTML = parts.join('');
       }
 
       function renderAll() {
@@ -1280,6 +1454,7 @@
             return;
           }
           store.applications.unshift(item);
+          currentPage = 1;
         }
 
         closeModal(formModal);
@@ -1291,8 +1466,8 @@
       document.getElementById('btn-form-cancel').addEventListener('click', function () { closeModal(formModal); });
       formModal.addEventListener('click', function (e) { if (e.target === formModal) closeModal(formModal); });
 
-      /* TABLE EVENTS & FILTERS */
-      document.getElementById('table-body').addEventListener('click', function (e) {
+      /* TABLE / CARD EVENTS, FILTERS & PAGINATION */
+      document.getElementById('applications-list-wrap').addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-action]');
         if (!btn) return;
         var action = btn.getAttribute('data-action');
@@ -1310,7 +1485,7 @@
         }
       });
 
-      document.getElementById('table-body').addEventListener('change', function (e) {
+      document.getElementById('applications-list-wrap').addEventListener('change', function (e) {
         var sel = e.target.closest('select[data-action="status"]');
         if (!sel) return;
         var id = sel.getAttribute('data-id');
@@ -1324,9 +1499,43 @@
         persistData('Status ' + id + ' diubah ke ' + sel.value + '.');
       });
 
-      document.getElementById('search-input').addEventListener('input', renderTable);
-      document.getElementById('filter-status').addEventListener('change', renderTable);
-      document.getElementById('filter-channel').addEventListener('change', renderTable);
+      document.getElementById('search-input').addEventListener('input', function () {
+        currentPage = 1;
+        renderTable();
+      });
+      document.getElementById('filter-status').addEventListener('change', function () {
+        currentPage = 1;
+        renderTable();
+      });
+      document.getElementById('filter-channel').addEventListener('change', function () {
+        currentPage = 1;
+        renderTable();
+      });
+      document.getElementById('btn-reset-filters').addEventListener('click', function () {
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-status').value = '';
+        document.getElementById('filter-channel').value = '';
+        currentPage = 1;
+        renderTable();
+      });
+      document.getElementById('page-size-select').addEventListener('change', function () {
+        pageSize = parseInt(this.value, 10) || 10;
+        currentPage = 1;
+        renderTable();
+      });
+      document.getElementById('pagination-controls').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-page]');
+        if (!btn || btn.disabled) return;
+        var targetPage = parseInt(btn.getAttribute('data-page'), 10);
+        if (!targetPage || targetPage === currentPage) return;
+        currentPage = targetPage;
+        renderTable();
+        var sec = document.getElementById('applications-section');
+        if (sec) {
+          var rect = sec.getBoundingClientRect();
+          if (rect.top < 0) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
       document.getElementById('btn-add').addEventListener('click', function () { openFormModal(null); });
 
       document.getElementById('btn-export').addEventListener('click', function () {
@@ -1351,6 +1560,7 @@
             var parsed = JSON.parse(String(reader.result || '{}'));
             if (!parsed || !Array.isArray(parsed.applications)) throw new Error('Invalid');
             store = parsed;
+            currentPage = 1;
             renderAll();
             persistData('Import JSON berhasil (' + store.applications.length + ' entri).');
           } catch (err) {

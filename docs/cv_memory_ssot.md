@@ -13,13 +13,14 @@
    - **Urutan 3 (Terakhir):** Back End Developer & Technical Project Manager — Ar-Rohmah Putri Islamic Boarding School (**Juni 2021 – Januari 2025**)
    - *Larangan:* Jangan pernah membalik urutan ini meskipun lowongan lebih cocok dengan pengalaman #2 atau #3; cukup sesuaikan penekanan kata kunci pada ringkasan dan poin pencapaian.
 2. **Zero Truncation (Anti-Pemotongan Kontak & URL):**
-   - Setiap tautan wajib tampil utuh (`Label: Nilai`) dengan `white-space: nowrap` pada HTML/PDF, tanpa ellipsis (`...`) atau titik di akhir URL.
+   - Setiap tautan wajib tampil utuh (`Label: Nilai`) dengan `white-space: nowrap` pada HTML siap cetak A4, tanpa ellipsis (`...`) atau titik di akhir URL.
 3. **Akurasi Fakta Virtual Account (Non-API):**
    - Pada Ar-Rohmah Putri IBS, tekankan **sistem otomatisasi format penomoran Virtual Account (VA)** yang selaras dengan nomor VA riil manual pada sistem bank/keuangan (bukan integrasi API bank atau Payment Gateway API).
-4. **Tautan Resmi, Setara S1 & Gaya Bahasa Lugas Baku:**
+4. **Tautan Resmi, Setara S1, HTML-Only & Gaya Bahasa Seragam:**
    - Selalu gunakan `https://misbahudin98.github.io/` dan cantumkan `D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (S.Tr.Kom.)`.
    - Patuhi standar penulisan lugas, ramah pembaca awam/HRD, dan humanis pada [`.agents/skills/portfolio-architect/references/plain_language_writing_guide.md`](../.agents/skills/portfolio-architect/references/plain_language_writing_guide.md) (ISO 24495-1).
    - Patuhi aturan bahasa profesional baku-hangat, bebas bahasa kasual/slang, dan bebas *negative framing* pada [`.agents/rules/professional_language_invariants.md`](../.agents/rules/professional_language_invariants.md).
+   - Patuhi aturan **HTML-only** (dilarang generate PDF otomatis untuk hemat token) dan keseragaman redaksi lintas model pada [`.agents/rules/deterministic_redaksi_invariants.md`](../.agents/rules/deterministic_redaksi_invariants.md).
 
 ---
 
@@ -34,7 +35,7 @@
 - **Portofolio:** https://misbahudin98.github.io/
 - **LinkedIn:** https://www.linkedin.com/in/misbahudin98
 - **GitHub:** https://github.com/misbahudin98
-- **Dokumen Portofolio PDF Terbaru:** `assets/cv/Portofolio_Misbahudin_Terbaru.pdf`
+- **Sumber HTML Portofolio Terbaru:** `assets/cv/src/Portofolio_Misbahudin_Terbaru.html` *(versi PDF statis `assets/cv/Portofolio_Misbahudin_Terbaru.pdf` hanya sebagai lampiran manual opsional, tidak di-generate otomatis)*
 
 ---
 
@@ -98,7 +99,7 @@
    - *Ringkasan:* Platform web statis berkecepatan tinggi untuk layanan kesehatan keluarga integratif di Malang Raya (Baby Spa, Akupunktur/TCM, Psikologi Keluarga, & Kemitraan Syariah). Menggunakan HTML5 semantik, Tailwind CSS, Vanilla JS, JSON-LD Schema, memenuhi standar **WCAG 2.1 AA**, mencapai **FCP < 1,0 detik** di jaringan 4G tanpa biaya runtime server, serta dilengkapi alur reservasi **WhatsApp Booking Deep-Link**.
 6. **06 — Job Application Tracker & Multi-Platform Messaging Hub (Open Source):**
    - *Status:* Open Source Repo Tool · Live Demo (`https://misbahudin98.github.io/tracker/`) | Source Code (`https://github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker`).
-   - *Ringkasan:* Aplikasi manajemen lamaran kerja berbasis HTML5, Tailwind CSS, Vanilla JS, **PHP 8 JSON API (`tracker/api.php`)** + fallback `LocalStorage`, dan **Python PDF Merger (`merge-application-pdf.py`)**. Merekam gaji, fasilitas/benefit, email & WhatsApp HRD ke JSON, menyusun redaksi pesan humanis berbeda per 5 platform (Email, WhatsApp, Glints, LinkedIn, Lainnya), menyediakan tombol kirim 1-klik ke **WhatsApp, Outlook Web, App Outlook, & Gmail**, Export/Import JSON, serta Mode Demo Publik Aman di GitHub Pages.
+   - *Ringkasan:* Aplikasi manajemen lamaran kerja berbasis HTML5, Tailwind CSS, Vanilla JS, **PHP 8 JSON API (`tracker/api.php`)** + fallback `LocalStorage`, **HTML-Only Document Generator** (`assets/cv/src/*.html`), dan **PowerShell Redaksi Auditor (`audit-redaksi.ps1`)**. Merekam gaji, fasilitas/benefit, email & WhatsApp HRD ke JSON, menyusun redaksi pesan humanis seragam per 5 platform (Email, WhatsApp, Glints, LinkedIn, Lainnya), menyediakan tombol kirim 1-klik ke **WhatsApp, Outlook Web, App Outlook, & Gmail**, Export/Import JSON, serta Mode Demo Publik Aman di GitHub Pages.
 
 ---
 
