@@ -466,7 +466,8 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, Value-First, bebas
    - Pisahkan dengan .page-break.
    - Halaman 2: CV ATS 1 halaman (8 bullet Google XYZ pola 2-3-3 atau 3-2-3, TANPA tanda tangan).
    - Jangan generate PDF/DOCX otomatis.
-4. SUSUN 5 PESAN BERBEDA SALURAN (ANTI COPY-PASTE) & SIMPAN KE tracker/applications.json (ID APP-XXX):
+4. SUSUN 5 PESAN BERBEDA SALURAN (ANTI COPY-PASTE) & SIMPAN KE tracker/applications.json (ANTI-DUPLIKAT):
+   - Cek tracker/applications.json dulu: jika perusahaan + posisi sudah ada, perbarui entri tersebut (jangan buat ID ganda); jika belum ada, tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) tanpa menghapus entri lama.
    - Isi created_at (YYYY-MM-DD), primary_channel, benefits (array), keywords (array), required_docs (array), target_whatsapp_name (jika ada nama kontak), scheduled_at (opsional).
    - email: 110-160 kata, executive cover note (JANGAN salin isi Surat Lamaran), sapaan "Yth." + "Dengan hormat,".
    - whatsapp: 50-80 kata, 3 paragraf mobile-first, awali {{SAPAAN_WAKTU}}, pilih WA-MODE-1 (WA=HRD/Cara Melamar -> kirim 1 PDF) vs WA-MODE-2 (WA=Info/CS -> konfirmasi TANPA file) vs WA-MODE-3 (tanpa WA -> target_whatsapp: "").
