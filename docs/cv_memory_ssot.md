@@ -10,7 +10,7 @@
 1. **Urutan Pengalaman Kerja Wajib Kronologis Mundur (1 → 2 → 3):**
    - **Urutan 1 (Terbaru):** Full Stack Developer & Systems Engineer (Freelance) — Remote / Malang (**September 2026 – Sekarang**)
    - **Urutan 2 (Kedua):** TU & Bendahara (IT Support & Operasional Sekolah) — SMKS Taruna Bhakti Malang (**Juli 2025 – Juli 2026**)
-   - **Urutan 3 (Terakhir):** Back End Developer & Technical Project Manager — Ar-Rohmah Putri Islamic Boarding School (**Juni 2021 – Januari 2025**)
+   - **Urutan 3 (Terakhir):** Back End Developer & Technical Project Manager — Ar-Rohmah Putri Islamic Boarding School (**Juni 2021 – Januari 2025**; fase inti pengembangan SIM & migrasi data: **Juni 2023 – Januari 2025**)
    - *Larangan:* Jangan pernah membalik urutan ini meskipun lowongan lebih cocok dengan pengalaman #2 atau #3; cukup sesuaikan penekanan kata kunci pada ringkasan dan poin pencapaian.
 2. **Zero Truncation (Anti-Pemotongan Kontak & URL):**
    - Setiap tautan wajib tampil utuh (`Label: Nilai`) dengan `white-space: nowrap` pada HTML siap cetak A4, tanpa ellipsis (`...`) atau titik di akhir URL.
@@ -72,10 +72,10 @@
 - **Perawatan PC & LAN Printer Sharing:** Merawat PC spesifikasi rendah (Intel Celeron, RAM 4GB), backup berkala, serta membangun **LAN printer sharing terpusat** yang memangkas biaya pengadaan printer **100%**.
 - **Keuangan, Portal Dinas & Transisi:** Mengelola pembukuan dana **BOS, PIP, dan Prasejahtera**, menjaga **100% validitas data** di portal dinas (**Dapodik, Datadik, e-Ijazah**, ANBK, Sulinjar, TKA, KSP, Siredi, IJOP), dan menuntaskan 100% administrasi masa transisi tanpa dokumen serah terima.
 
-### 3. Back End Developer & Technical Project Manager | Ar-Rohmah Putri IBS *(Juni 2021 – Januari 2025)*
-- **Migrasi 12.117 Data (0% Data Loss):** Membersihkan dan memigrasikan **12.117 data** (800 calon santri, 9.312 santri lama, 2.005 pegawai) dari SQL dan Excel lama ke MySQL baru, menuntaskan selisih pencatatan Humas dan Keuangan.
-- **Ekosistem SIM, PPDB & HRIS 3 Kampus:** Membangun backend **Laravel Passport (OAuth 2.0)** dan **MySQL (3NF)** untuk **>10.000 pengguna**, menyatukan 3 kampus (Baby School – SMA), serta memasang notifikasi WhatsApp & Email Gateway.
-- **Otomasi Format Penomoran Virtual Account & Digitalisasi HRIS:** Merancang otomatisasi format penomoran Virtual Account pada PPDB yang selaras dengan nomor VA riil manual di bank/keuangan, memimpin penyelesaian proyek (PPDB 3+2 bulan, Santri/Pegawai 6 bulan), dan mendigitalkan formulir cuti, izin belajar, kontrak, hingga PHK.
+### 3. Back End Developer & Technical Project Manager | Ar-Rohmah Putri IBS *(Juni 2021 – Januari 2025; fase inti: Juni 2023 – Januari 2025 / 1 thn 8 bln)*
+- **Migrasi 12.117 Data (0% Data Loss):** Memigrasikan dan membersihkan **12.117 data** (800 calon santri, 9.312 santri terdahulu, 2.005 pegawai) dari SQL dan Excel lama ke MySQL baru, menuntaskan selisih catatan Humas dan Keuangan.
+- **Backend SIM, PPDB & Otomasi Notifikasi:** Membangun sistem informasi PPDB, Santri, dan Pegawai berbasis **Laravel Passport (OAuth 2.0)** dan **MySQL (3NF)** untuk mengelola **>10.000 data pengguna** terpusat lintas 3 kampus (Baby School – SMA), serta mengintegrasikan **WhatsApp & Email Gateway** untuk otomatisasi pendaftaran dan verifikasi pembayaran yang mengurangi beban kerja admin.
+- **Koordinasi Alur Satu Arah, Format VA & Sosialisasi TU:** Memimpin tim pengembang menyelesaikan aplikasi Santri/Pegawai (6 bulan) dan PPDB (3 bulan + 2 bulan penyesuaian), berkoordinasi dengan tim pengembang, keuangan, dan humas demi alur informasi satu arah, merancang otomatisasi format penomoran Virtual Account yang selaras dengan nomor VA manual bank, mensosialisasikan aplikasi Santri kepada TU di tiap unit agar penerapan optimal, dan mendigitalkan formulir HRIS (cuti, izin belajar, kontrak, hingga PHK).
 
 ---
 
@@ -89,7 +89,7 @@
    - *Ringkasan:* Modul manajemen hafalan Al-Qur'an untuk Yayasan Pendidikan Qur'an Thaifah Manshurah (PQTM) berbasis **Laravel 13 Sanctum** dan **Svelte 5**. Mencakup pengelolaan halaqah & Rumah Tahfidz (anti-konflik anggota per tahun ajaran + fitur **ustadzah badal**), jurnal setoran harian tahfidz 4 sesi (*Ziyadah, Muraja'ah, Talaqqi*) & tahsin dengan input massal atomik, ujian tasmi' 1–30 juz berbobot dinamis & approval penerbitan nomor syahadah, portal pantau wali santri real-time, pembatasan akses per halaqah (*BOLA defense*), dan **6 test suite LTQ**.
 3. **03 — Ekosistem SIM, PPDB & HRIS 3 Kampus (Ar-Rohmah Putri IBS):**
    - *Status:* Sistem Produksi 3 Kampus · Repositori Privat (`sim-ppdb-hris / 3-kampus`).
-   - *Ringkasan:* Backend **Laravel Passport (OAuth 2.0)** dan **MySQL (3NF)** yang melayani **>10.000 pengguna aktif** lintas 3 kampus (Baby School, TK, SD, SMP, SMA). Didukung migrasi & pembersihan **12.117 data** (9.312 santri lama, 2.005 pegawai, 800 calon santri) dengan **0% data loss**, otomatisasi **format penomoran Virtual Account (VA)** yang selaras dengan nomor VA riil manual di bank/keuangan, notifikasi WhatsApp & Email Gateway, serta digitalisasi formulir HRIS (cuti, izin belajar, kontrak, perubahan status, PHK).
+   - *Ringkasan:* Backend **Laravel Passport (OAuth 2.0)** dan **MySQL (3NF)** yang melayani **>10.000 pengguna aktif** lintas 3 kampus (Baby School, TK, SD, SMP, SMA) dengan alur informasi satu arah lintas pengembang, keuangan, dan humas. Didukung migrasi & pembersihan **12.117 data** (9.312 santri terdahulu, 2.005 pegawai, 800 calon santri) dengan **0% data loss**, otomatisasi **format penomoran Virtual Account (VA)** yang selaras dengan nomor VA riil manual di bank/keuangan, notifikasi WhatsApp & Email Gateway yang mengurangi beban kerja admin, sosialisasi aplikasi ke TU tiap unit, serta digitalisasi formulir HRIS (cuti, izin belajar, kontrak, perubahan status, PHK).
 4. **04 — Pipeline ETL & Dashboard KPI Microsoft Excel:**
    - *Status:* Studi Kasus Interaktif & Unduh `.xlsx` (`https://misbahudin98.github.io/#studi-kasus-excel`, file `assets/files/Portofolio_Data_Pipeline_Dashboard_Misbahudin.xlsx`).
    - *Workbook 5 Tab (100% Formula Standar tanpa Mengubah Data Mentah):* `1_Raw_Data_Mentah` → `2_Master_Referensi` (3NF / Star Schema) → `3_Data_Bersih_ETL` (`PROPER`, `TRIM`, `VLOOKUP`, `COUNTIF`, format VA `="8801"&TEXT(MONTH(B3),"00")&RIGHT(A3,3)`, Data Validation, Conditional Formatting) → `4_Dashboard_Visual` (`SUMIFS`, `COUNTIFS`, Pivot Table, grafik tren bulanan & kinerja per unit).

@@ -46,8 +46,9 @@
 - **Repository:** Private Client System (Internal Production Architecture)
 
 ### 3. Ekosistem SIM, PPDB & HRIS 3 Kampus (Ar-Rohmah Putri IBS)
+- **Role & Period:** Back End Developer & Technical Project Manager (core system phase: Jun 2023 – Jan 2025 within Jun 2021 – Jan 2025 tenure).
 - **Context:** Centralized student admission, academic master database, and HRIS workflow unifying 3 campuses (Baby School, TK, SD, SMP, SMA) at Ar-Rohmah Putri Islamic Boarding School, eliminating fragmented SQL and Excel records.
-- **Action:** Built secure RESTful API backend powered by Laravel Passport (OAuth 2.0) and normalized 3NF MySQL schema; executed automated ETL cleansing & migration of 12,117 legacy records; designed automated Virtual Account (VA) numbering format generation aligned with real manual bank VA numbers; built WhatsApp & Email notification gateways and digital HRIS approval forms (leave, study permits, contracts, status changes, termination).
+- **Action:** Built secure RESTful API backend powered by Laravel Passport (OAuth 2.0) and normalized 3NF MySQL schema; executed automated ETL cleansing & migration of 12,117 legacy records; coordinated developers, finance, and PR teams for a single-direction information flow; designed automated Virtual Account (VA) numbering format generation aligned with real manual bank VA numbers; integrated WhatsApp & Email gateways to reduce admin workload; socialized the Santri application to TU staff across units; and digitized HRIS approval forms (leave, study permits, contracts, status changes, termination).
 - **Impact:** 12,117 records migrated (9,312 students, 2,005 staff, 800 applicants) with 0% data loss; >10,000 active user accounts served; resolved all historical accounting vs public relations discrepancies.
 - **Stack:** Laravel Passport (OAuth 2.0), MySQL 3NF, 12,117 Data ETL, Automated VA Numbering Format, WA & Email Gateway, HRIS Digital.
 - **Repository:** Private Production System (3 Campuses)

@@ -265,7 +265,9 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, ringkas, profesion
 - Profil Kandidat: docs/cv_memory_ssot.md
 - Blueprint & Kerangka HTML: .agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md
 - Database Tracker: tracker/applications.json
-- Tautan Portofolio Wajib: https://misbahudin98.github.io/
+- Routing Tautan Portofolio Wajib:
+  * TRACK-A (Admin/Excel) & TRACK-B (Data): https://misbahudin98.github.io/#studi-kasus-excel
+  * TRACK-C (IT Support) & TRACK-D (Developer): https://misbahudin98.github.io/
 </ssot_files>
 
 <job_input>
@@ -275,31 +277,46 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, ringkas, profesion
 
 <execution_steps>
 1. CEK SUMBER DULU: Baca detail lowongan (perusahaan, posisi persis JD, lokasi, penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD). Jika URL gagal dibuka/terblokir login, BERHENTI dan minta saya menempelkan teks/gambar lowongannya (DILARANG mengarang).
-2. KALIBRASI PERAN: Pilih tepat 1 Track (TRACK-A..D) dari blueprint. Terapkan Anti-Overqualified / Flight-Risk Shield: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih.
+2. KALIBRASI PERAN & DURASI: Pilih tepat 1 Track (TRACK-A..D) dari blueprint. Terapkan Anti-Overqualified / Flight-Risk Shield + Kalibrasi Durasi 4+ Tahun (gunakan payung 4+ tahun pengalaman relevan + durasi spesifik peran, mis. "termasuk 1 tahun sebagai Tata Usaha dan Bendahara", serta label Proyek Lepas / By-Request untuk Freelance pada TRACK-A).
 3. BUAT 1 FILE HTML GABUNGAN SIAP CETAK A4 di assets/cv/src/Lamaran_Gabungan_<Posisi>_<Perusahaan>.html:
    - Halaman 1: Surat Lamaran (Kerangka #2, sertakan tanda tangan ../../ttd_cropped.png).
    - Pisahkan halaman dengan CSS: .page-break { page-break-after: always; break-after: page; }
    - Halaman 2: CV ATS 1 halaman (Kerangka #1, 8 bullet Google XYZ, TANPA tanda tangan).
    - Jangan generate PDF otomatis.
 4. SUSUN REDAKSI SIAP SALIN (isi slot dari blueprint):
-   - Email: 140–190 kata, subjek sesuai ketentuan poster/JD, Value-Hook di paragraf 1.
-   - WhatsApp: 55–90 kata, 3 paragraf pendek, santun. Wajib cek peran nomor WA: WA-MODE-1 (WA = HRD/Cara Melamar → kirim 1 PDF gabungan) vs WA-MODE-2 (WA = Info/CS → konfirmasi sopan TANPA file) vs WA-MODE-3 (tanpa WA → target_whatsapp kosong). Jika ada nama kontak WA, simpan ke target_whatsapp_name.
-   - Chat Glints: 60–90 kata, sapaan formal "Bapak/Ibu Tim Rekrutmen".
-5. SIMPAN KE JSON: Tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) ke tracker/applications.json beserta seluruh pesan (email, whatsapp, glints, linkedin, other).
+   - Email: 140–190 kata, subjek sesuai ketentuan poster/JD, sapaan formal lintas waktu ("Dengan hormat,", TANPA "Selamat pagi/siang"), Value-Hook di paragraf 1.
+   - WhatsApp: 55–90 kata, 3 paragraf pendek, awali dengan {{SAPAAN_WAKTU}} (otomatis disesuaikan jam kirim oleh tracker). Wajib cek peran nomor WA: WA-MODE-1 (WA = HRD/Cara Melamar → kirim 1 PDF gabungan) vs WA-MODE-2 (WA = Info/CS → konfirmasi sopan TANPA file) vs WA-MODE-3 (tanpa WA → target_whatsapp kosong). Jika ada nama kontak WA, simpan ke target_whatsapp_name.
+   - Chat Glints: 60–90 kata, sapaan formal lintas waktu "Yth. Bapak/Ibu Tim Rekrutmen <Perusahaan>," (TANPA "Selamat pagi/siang" / "Halo Kak").
+5. SIMPAN KE JSON: Tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) ke tracker/applications.json beserta seluruh pesan (email, whatsapp, glints, linkedin, other) dan field scheduled_at (opsional jika ingin dijadwalkan).
 </execution_steps>
 
 <strict_rules>
 - DILARANG memakai nada minder/apologetik ("meskipun saya lulusan...", "saya tidak keberatan...").
-- DILARANG memakai klise AI ("berkontribusi maksimal", "berdedikasi tinggi", "dinamis", "antusias", "sinergi"), em-dash ("—"), atau sapaan kasual ("Halo Kak", "Min").
-- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai link portofolio selain https://misbahudin98.github.io/.
+- DILARANG memakai klise AI ("berkontribusi maksimal", "berdedikasi tinggi", "dinamis", "antusias", "sinergi"), em-dash ("—"), sapaan waktu literal ("Selamat pagi/siang"), atau sapaan kasual ("Halo Kak", "Min").
+- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai domain portofolio selain https://misbahudin98.github.io/ (gunakan anchor #studi-kasus-excel untuk TRACK-A/B).
 </strict_rules>
 
 <verification>
 1. Validasi tracker/applications.json bebas syntax error.
-2. Pastikan tanda tangan hanya di Halaman 1 (Surat Lamaran) dan ada page-break A4 sebelum Halaman 2 (CV).
+2. Pastikan tanda tangan hanya di Halaman 1 (Surat Lamaran), ada page-break A4 sebelum Halaman 2 (CV), link portofolio sesuai Track, dan pesan WA memakai {{SAPAAN_WAKTU}}.
 3. Tampilkan ringkasan ID (APP-XXX), 3 kata kunci JD, serta redaksi Email, WA, dan Chat Glints siap salin.
 </verification>
 ```
+
+#### E. Scheduler Pengiriman Lamaran (Email Otomatis & WA Semi-Otomatis Aman)
+
+- **Di Dasbor Web ([`tracker/index.html`](tracker/index.html)):** Anda dapat mengisi kolom **`Jadwal Kirim`** (tersedia tombol cepat **`Besok 08.30`**). Dasbor akan menampilkan *badge* jadwal, *banner* pengingat saat jatuh tempo, serta tombol **`.ics` (Kalender)** untuk pengingat di Google Calendar / Outlook. Khusus **WhatsApp**, pengiriman tetap 1-klik semi-otomatis agar nomor WA pribadi 100% aman dari risiko blokir/ToS WhatsApp.
+- **Auto-Send Email SMTP Lokal ([`tracker/send_scheduled_email.py`](tracker/send_scheduled_email.py)):**
+  1. Salin `tracker/smtp.env.example` menjadi `tracker/.env` (sudah dilindungi `.gitignore`), lalu isi *App Password* Gmail/SMTP Anda.
+  2. Uji tanpa mengirim (*dry-run* aman):
+     ```powershell
+     python tracker/send_scheduled_email.py --dry-run
+     ```
+  3. Kirim email yang sudah jatuh tempo (`status: "Siap Kirim"` dan `scheduled_at <= sekarang`), sekaligus update status otomatis ke `Terkirim`:
+     ```powershell
+     python tracker/send_scheduled_email.py --send
+     ```
+  *(Dapat dijalankan otomatis tiap 15 menit via Windows Task Scheduler.)*
 
 ---
 

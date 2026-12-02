@@ -139,8 +139,8 @@ p{margin:0 0 9px;text-align:justify}
     3. `<li><b>Ketuntasan Masa Transisi:</b> Menyelesaikan 100% administrasi operasional dan rekap nilai tepat waktu bersama tim meski tanpa dokumen serah terima awal.</li>`
   - `#3 Staf Administrasi & Pengelola Data`:
     1. `<li><b>Pembersihan 12.117 Data:</b> Membersihkan dan menyeragamkan 12.117 data santri dan pegawai dari Excel/SQL lama dengan 0% data hilang.</li>`
-    2. `<li><b>Rekonsiliasi Antarbagian:</b> Menyelesaikan selisih catatan Humas-Keuangan dan menyamakan format penomoran Virtual Account dengan nomor manual bank agar akurat.</li>`
-    3. `<li><b>Penertiban Formulir & Staf:</b> Menertibkan alur formulir cuti dan kontrak kerja sekaligus mendampingi staf TU hingga terbiasa menjalankan prosedur baru.</li>`
+    2. `<li><b>Koordinasi & Rekonsiliasi:</b> Berkoordinasi dengan Keuangan dan Humas untuk menjaga alur informasi satu arah dan menyamakan format Virtual Account manual bank.</li>`
+    3. `<li><b>Sosialisasi TU & Formulir:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan menertibkan formulir cuti serta kontrak agar penerapan berjalan optimal.</li>`
 - **Proyek Pendukung:** `<b>Studi Kasus Rekap & Dashboard Microsoft Excel:</b> Mengolah 60 log transaksi menjadi 55 data valid (91,7%), memisahkan 5 data duplikat dan kode salah, lalu merekonsiliasi realisasi Rp 742.600.000 dan piutang Rp 51.600.000 via SUMIFS/COUNTIFS tanpa mengubah data asli (https://misbahudin98.github.io/#studi-kasus-excel).`
 - **Slot Surat Lamaran P2 & P3 (`TRACK-A`):**
   - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas sebagai Tata Usaha dan Bendahara di SMKS Taruna Bhakti Malang saya mengelola pembukuan kas rutin (BOS dan PIP), memeriksa kelengkapan dokumen, dan menjaga akurasi data Microsoft Excel sebesar 100%. Sebelumnya, saya juga menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih.`
@@ -164,7 +164,7 @@ p{margin:0 0 9px;text-align:justify}
     3. `<li><b>Ketuntasan Data Transisi:</b> Merapikan 100% arsip dan data operasional saat masa transisi pengurus baru tepat waktu tanpa dokumen serah terima.</li>`
   - `#3 Pengelola Basis Data & Migrasi Sistem`:
     1. `<li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data (9.312 santri lama, 2.005 pegawai, 800 pendaftar) dari SQL/Excel dengan 0% data hilang.</li>`
-    2. `<li><b>Rekonsiliasi Humas-Keuangan:</b> Menelusuri dan menyelesaikan selisih catatan lintas unit dengan menghapus duplikat, memperbaiki typo, dan menyeragamkan format tanggal.</li>`
+    2. `<li><b>Alur Data Satu Arah:</b> Berkoordinasi dengan tim pengembang, Keuangan, dan Humas untuk menyatukan alur data PPDB dan menghapus duplikat lintas unit.</li>`
     3. `<li><b>Otomasi Format Virtual Account:</b> Menyusun otomatisasi format penomoran Virtual Account yang sama dengan nomor VA manual bank untuk menekan kesalahan pencocokan.</li>`
 - **Proyek Pendukung:** `<b>Pipeline ETL & Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).`
 - **Slot Surat Lamaran P2 & P3 (`TRACK-B`):**
@@ -190,7 +190,7 @@ p{margin:0 0 9px;text-align:justify}
   - `#3 Back End & IT Project Coordinator`:
     1. `<li><b>Koordinasi Proyek 3 Kampus:</b> Memimpin penyelesaian aplikasi PPDB (3+2 bulan) dan sistem Santri/Pegawai (6 bulan) untuk lebih dari 10.000 pengguna lintas 3 kampus.</li>`
     2. `<li><b>Migrasi 12.117 Data:</b> Memigrasikan dan membersihkan 12.117 data dari SQL/Excel lama ke sistem baru dengan 0% data hilang.</li>`
-    3. `<li><b>Pendampingan Pengguna Non-IT:</b> Melatih dan mendampingi staf Keuangan, Humas, dan TU hingga terbiasa mengoperasikan sistem dan notifikasi WhatsApp/Email otomatis.</li>`
+    3. `<li><b>Sosialisasi TU & Otomasi:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan memasang notifikasi WhatsApp/Email otomatis untuk mengurangi beban kerja admin.</li>`
 - **Proyek Pendukung:** `<b>Job Application Tracker & Infrastruktur Pendukung:</b> Membangun aplikasi pencatatan kerja berbasis HTML5, Tailwind CSS, PHP 8 JSON API, dan PowerShell auditor dengan alur kerja terstruktur serta mode demo publik aman (https://misbahudin98.github.io/tracker/).`
 - **Slot Surat Lamaran P2 & P3 (`TRACK-C`):**
   - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saat bertugas di SMKS Taruna Bhakti Malang saya menata bandwidth MikroTik 300-400 Mbps untuk 60+ pengguna, membangun LAN printer sharing yang menghemat 100% biaya printer baru, merawat PC spesifikasi rendah, dan menjaga akurasi data Dapodik serta ANBK 100%. Sebelumnya, saya juga mendampingi staf non-IT selama 3,5 tahun.`
@@ -213,9 +213,9 @@ p{margin:0 0 9px;text-align:justify}
     1. `<li><b>QoS MikroTik & LAN:</b> Mengatur bandwidth 300-400 Mbps untuk 60+ pengguna via MikroTik Simple Queue dan membangun LAN printer sharing terpusat.</li>`
     2. `<li><b>Integritas Data & Sistem:</b> Menjaga validitas data 100% pada portal dinas (Dapodik, Datadik, e-Ijazah, ANBK) dan merawat perangkat keras operasional sekolah.</li>`
   - `#3 Back End Developer & Technical Project Manager`:
-    1. `<li><b>Backend >10.000 Pengguna:</b> Membangun API Laravel Passport (OAuth 2.0) dan MySQL (3NF) lintas 3 kampus dengan notifikasi WhatsApp, Email, dan HRIS digital.</li>`
+    1. `<li><b>Backend >10.000 Pengguna:</b> Membangun SIM PPDB, Santri, dan Pegawai memakai Laravel Passport (OAuth 2.0), MySQL (3NF), serta WA/Email Gateway untuk meringankan beban admin.</li>`
     2. `<li><b>ETL 12.117 Data:</b> Memigrasikan 12.117 data santri dan pegawai dari SQL/Excel lama ke MySQL baru dengan 0% data hilang.</li>`
-    3. `<li><b>Otomasi Format Virtual Account:</b> Merancang format penomoran Virtual Account PPDB yang sama dengan nomor VA manual bank dan memimpin rilis tepat waktu.</li>`
+    3. `<li><b>Kepemimpinan Proyek & VA:</b> Memimpin rilis aplikasi Santri/Pegawai (6 bulan) dan PPDB (3+2 bulan), menjaga alur satu arah antarunit, dan menyusun format VA otomatis.</li>`
 - **Proyek Pendukung:** `<b>SIM Notaris & PPAT dan Job Application Tracker:</b> Mengembangkan sistem produksi Laravel 13 dan Svelte 5 (121 PHPUnit tests / 1.148 assertions, cetak A4, ekspor CSV aman) serta web tracker open-source PHP 8 JSON API dan PowerShell auditor (https://misbahudin98.github.io/).`
 - **Slot Surat Lamaran P2 & P3 (`TRACK-D`):**
   - **P2:** `Untuk mendukung kebutuhan {{KEBUTUHAN_UTAMA_JD}}, saya terbiasa merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan skema MySQL (3NF) yang melayani lebih dari 10.000 pengguna, memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.`
