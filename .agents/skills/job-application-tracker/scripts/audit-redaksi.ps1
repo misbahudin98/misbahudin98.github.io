@@ -42,6 +42,7 @@ function Test-ForbiddenLanguage {
         @{ Name = "Klise AI (passionate/synergy/semangat membara/visioner/fast learner/antusias/sinergi)"; Pattern = '(?i)\b(passionate|synergy|semangat\s+membara|individu\s+(?:yang\s+)?dinamis|visioner|fast\s+learner|cutting-edge|leverage|antusias|sinergi)\b' },
         @{ Name = "Klise pasif HRD (bertanggung jawab atas/untuk, pekerja keras, berdedikasi tinggi, berkontribusi maksimal, besar harapan saya)"; Pattern = '(?i)(bertanggung\s+jawab\s+(?:untuk|atas)|mampu\s+bekerja\s+di\s+bawah\s+tekanan|pekerja\s+keras|berdedikasi\s+tinggi|berkontribusi\s+maksimal|besar\s+harapan\s+saya|jujur\s+dan\s+ulet|memiliki\s+motivasi\s+tinggi)' },
         @{ Name = "Jejak AI / Bocoran Prompt (em-dash, tanpa placeholder, jargon AI, guna, rekam jejak)"; Pattern = "(?i)(\u2014|tanpa\s+placeholder|NO_PLACEHOLDER|Enterprise\s+Vault|Little'?s\s+Law|berproteksi\s+BOLA|CWE-1236|\bguna\b|terbukti\s+mengeksekusi|rekam\s+jejak|menyelaraskan|\bkomprehensif\b|\bholistik\b)" },
+        @{ Name = "Frasa birokratis/AI template (secara efektif dan efisien/dalam rangka/di era/berkomitmen penuh/Melalui surat ini, saya mengajukan)"; Pattern = '(?i)(secara\s+efektif\s+dan\s+efisien|\bdalam\s+rangka\b|\bdi\s+era\b|berkomitmen\s+penuh\s+untuk\s+memberikan|melalui\s+surat\s+ini,?\s+saya\s+(?:mengajukan|bermaksud))' },
         @{ Name = "Negative framing (belum pernah / hal baru bagi saya)"; Pattern = '(?i)(belum\s+pernah|hal\s+baru\s+bagi\s+saya|meskipun\s+saya\s+belum)' }
     )
 
@@ -63,6 +64,21 @@ function Test-ForbiddenLanguage {
 
     if ($Text -match '[\uD83C-\uDBFF][\uDC00-\uDFFF]') {
         $failures.Add("[$ContextLabel] Pelanggaran bahasa: Terdeteksi emoji.")
+    }
+}
+
+function Test-ParentheticalOverload {
+    param(
+        [string]$Text,
+        [string]$ContextLabel
+    )
+    $sentences = $Text -split '[.!?\r\n]+'
+    foreach ($s in $sentences) {
+        $parens = ([regex]::Matches($s, '\([^)]+\)')).Count
+        if ($parens -ge 2) {
+            $warnings.Add("[$ContextLabel] Terdeteksi >= 2 tanda kurung dalam 1 kalimat (kurangi ritme robotik).")
+            break
+        }
     }
 }
 
@@ -129,11 +145,13 @@ if ($HtmlPath) {
             $failures.Add("[HTML] Terdeteksi titik di akhir URL portofolio pada elemen kontak.")
         }
 
-        # Setara S1 & Privacy
-        if ($rawHtml -match 'Setara S1') {
-            $passes.Add("[HTML] Keterangan 'Setara S1' ditemukan.")
-        } else {
-            $failures.Add("[HTML] Keterangan wajib 'Setara S1' tidak ditemukan.")
+        # Setara S1 & Privacy (wajib pada CV dan Combined; opsional pada Surat Lamaran Value-First)
+        if ($resolvedType -ne "surat") {
+            if ($rawHtml -match 'Setara S1') {
+                $passes.Add("[HTML] Keterangan 'Setara S1' ditemukan.")
+            } else {
+                $failures.Add("[HTML] Keterangan wajib 'Setara S1' tidak ditemukan.")
+            }
         }
 
         if ($rawHtml -match '\bNIK\b|Nomor\s+SK|No\.\s*SK') {
@@ -179,8 +197,13 @@ if ($HtmlPath) {
                     $passes.Add("[Combined-CV] Halaman 2 (CV) bebas gambar tanda tangan.")
                 }
 
-                if ($suratWc -lt 140 -or $suratWc -gt 320) {
-                    $failures.Add("[Combined-Surat] Jumlah kata ($suratWc) di luar batas aman 1 halaman A4 (140-320 kata).")
+                if ($suratPlain -match '(?i)\bKepada\s+Yth\.') {
+                    $failures.Add("[Combined-Surat] Pleonasme EYD V: gunakan 'Yth.' tanpa 'Kepada'.")
+                }
+                Test-ParentheticalOverload -Text $suratPlain -ContextLabel "Combined-Surat"
+
+                if ($suratWc -lt 130 -or $suratWc -gt 320) {
+                    $failures.Add("[Combined-Surat] Jumlah kata ($suratWc) di luar batas aman 1 halaman A4 (130-320 kata).")
                 } else {
                     $passes.Add("[Combined-Surat] Jumlah kata ideal ($suratWc kata).")
                 }
@@ -305,8 +328,13 @@ if ($HtmlPath) {
                 $warnings.Add("[Surat] Pertimbangkan menuliskan kesiapan mengikuti tes/wawancara secara eksplisit.")
             }
 
-            if ($wordCount -lt 150 -or $wordCount -gt 320) {
-                $failures.Add("[Surat] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (150-320 kata).")
+            if ($plainBody -match '(?i)\bKepada\s+Yth\.') {
+                $failures.Add("[Surat] Pleonasme EYD V: gunakan 'Yth.' tanpa 'Kepada'.")
+            }
+            Test-ParentheticalOverload -Text $plainBody -ContextLabel "Surat"
+
+            if ($wordCount -lt 130 -or $wordCount -gt 320) {
+                $failures.Add("[Surat] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (130-320 kata).")
             } else {
                 $passes.Add("[Surat] Jumlah kata ideal ($wordCount kata).")
             }
@@ -365,6 +393,16 @@ if ($JsonPath) {
                 if ($txt -match '(?i)Perkenalkan,\s*nama\s+saya') {
                     $failures.Add("[$label] Pembuka pasif ('Perkenalkan, nama saya...'). Gunakan Value-Hook First.")
                 }
+
+                if ($txt -match '(?i)\bKepada\s+Yth\.') {
+                    $warnings.Add("[$label] Pleonasme EYD V: gunakan 'Yth.' tanpa 'Kepada'.")
+                }
+
+                if ($ch -in @("email", "glints", "linkedin") -and $txt -match '(?i)\bSelamat\s+(?:pagi|siang|sore)\b') {
+                    $warnings.Add("[$label] Gunakan sapaan formal lintas waktu ('Yth.' / 'Dengan hormat,') tanpa 'Selamat pagi/siang/sore'.")
+                }
+
+                Test-ParentheticalOverload -Text $txt -ContextLabel $label
 
                 $sertaChat = ([regex]::Matches($txt, '(?i)\bserta\b')).Count
                 $maxSertaChat = if ($ch -eq "email") { 2 } else { 1 }

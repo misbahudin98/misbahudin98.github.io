@@ -22,7 +22,9 @@
       "primary_channel": "Email | WhatsApp | Glints | LinkedIn | Lainnya",
       "target_email": "hrd_rekrutmen[at]perusahaan.co.id",
       "target_whatsapp": "+62 812-3456-7890",
+      "target_whatsapp_name": "Ibu/Bapak Nama Kontak (kosongkan jika tidak ada)",
       "target_contact": "Link portal / catatan kontak tambahan",
+      "scheduled_at": "YYYY-MM-DDTHH:MM (opsional untuk jadwal kirim)",
       "status": "Draft | Siap Kirim | Terkirim | Proses / Tes | Wawancara | Diterima | Ditolak | Arsip",
       "required_docs": ["Surat Lamaran", "CV", "Ijazah & Transkrip", "Portofolio"],
       "filename_rule": "Aturan penamaan file dari poster (atau 'Standar HTML siap cetak')",
@@ -47,20 +49,20 @@
 
 > **Kunci Keseragaman:** Seluruh platform wajib mengikuti batas kata, jumlah paragraf, dan template slot pada [`.agents/rules/deterministic_redaksi_invariants.md`](../../../rules/deterministic_redaksi_invariants.md) serta [`redaksi_blueprints_and_html_templates.md`](./redaksi_blueprints_and_html_templates.md).
 
-1. **Email (Formal-Hangat, 140–190 kata):**
+1. **Email (Executive Cover Note, 110–160 kata):**
    - Ada `Subjek` sesuai aturan lowongan.
-   - Struktur: Salam pembuka sopan → perkenalan singkat (domisili & Setara S1) → 2 paragraf pengalaman paling relevan → daftar berkas terlampir & link `https://misbahudin98.github.io/` → penutup wajar.
-2. **WhatsApp (Singkat, Baku & Santun):**
-   - Awali permohonan maaf mengganggu waktu secara baku, maks. 3 paragraf pendek agar terbaca nyaman di layar perangkat seluler tanpa menggulir panjang.
-   - Hindari partikel lisan dan kata percakapan (*ya, Bu/Pak*, *kalau*, *lewat*, *pakai*, *HP*).
-   - Cantumkan tautan `https://misbahudin98.github.io/` secara utuh.
-3. **Glints (Profesional-Ringkas & Baku — Non-Kasual):**
-   - Gunakan sapaan formal-hangat (`Selamat pagi/siang Bapak/Ibu Tim Rekrutmen`), dilarang keras memakai *"Halo Kak"* atau sapaan kasual lainnya.
-   - Langsung ke kecocokan posisi dan pekerjaan harian yang dicari; ringkas, baku sesuai EYD V, santun, dan ajak lanjut ke tahap wawancara.
-4. **LinkedIn (Padat & Berbasis Dampak):**
-   - Menonjolkan pencapaian terukur yang relevan dengan peran + tautan `https://misbahudin98.github.io/`.
-5. **Other (JobStreet / Portal Web):**
-   - Paragraf ringkas siap tempel di kolom *Additional Info / Cover Note*.
+   - Struktur: Salam pembuka lintas waktu (`Yth. Bapak/Ibu...` + `Dengan hormat,`) → Value-First opener (posisi, 4+ tahun, 1 metrik) → 2 bullet pengalaman relevan (berbeda redaksi dari Surat Lamaran) → kesiapan + berkas terlampir + 3 tautan vertikal (`{{LINK_PORTOFOLIO_TRACK}}`, LinkedIn, WA) → penutup `Hormat saya,`.
+2. **WhatsApp (Mobile-First, Singkat & Santun, 50–80 kata):**
+   - Awali `{{SAPAAN_WAKTU}}` dan permohonan maaf mengganggu waktu secara baku, tepat 3 paragraf pendek agar nyaman di notifikasi ponsel tanpa boilerplate gelar kampus.
+   - Terapkan klasifikasi `WA-MODE-1` (kirim berkas), `WA-MODE-2` (konfirmasi sopan tanpa file), atau `WA-MODE-3` (cadangan).
+   - Cantumkan `{{LINK_PORTOFOLIO_TRACK}}` secara utuh.
+3. **Glints (Recruiter Pitch Ringkas & Lintas Waktu, 55–85 kata):**
+   - Gunakan sapaan formal lintas waktu (`Yth. Bapak/Ibu Tim Rekrutmen {{Perusahaan}},`), dilarang keras memakai *"Halo Kak"* atau `"Selamat pagi/siang"`.
+   - Langsung ke kecocokan posisi, metrik relevan, dan ajak lanjut ke tahap wawancara.
+4. **LinkedIn (Peer-to-Peer Executive & Berbasis Dampak, 45–75 kata):**
+   - Menonjolkan pencapaian terukur yang relevan dengan peran + `{{LINK_PORTOFOLIO_TRACK}}`.
+5. **Other (JobStreet / Portal Web, 35–55 kata):**
+   - Satu paragraf *elevator pitch* siap tempel di kolom *Additional Info / Cover Note*.
 
 ### Larangan Gaya AI, Bahasa Kasual & Negative Framing (Wajib Dihindari)
 * Patuhi sepenuhnya [`.agents/rules/professional_language_invariants.md`](../../../rules/professional_language_invariants.md) sebagai aturan mutlak di seluruh saluran tanpa pengecualian.
@@ -77,8 +79,10 @@ Khusus apabila lowongan atau pengguna meminta pembuatan **Surat Lamaran**:
 * Letakkan tepat di atas nama `Misbahudin, S.Tr.Kom.` pada blok penutup sebelah kanan, tanpa membesar-besarkan ukuran atau menabrak teks di sekitarnya:
 
 ```html
-<div class="signature-space">
-  <img src="file:///D:/laragon/www/misbahudin-portfolio/assets/ttd_cropped.png" alt="Tanda tangan Misbahudin" style="height: 50px; width: auto; object-fit: contain; display: block; mix-blend-mode: multiply;" />
+<div class="sig">
+  <p style="margin-bottom:4px">Hormat saya,</p>
+  <img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin" style="height: 50px; width: auto; object-fit: contain; display: block; mix-blend-mode: multiply;" />
+  <p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p>
 </div>
 ```
 

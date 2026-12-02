@@ -43,7 +43,7 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 ## 3. INVARIANT 3 — CONTRACT LOCK: CV HTML (1 HALAMAN A4)
 
 1. **Kunci CSS & Struktur HTML:**
-   - Salin persis kerangka HTML/CSS dari `.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md` tanpa mengubah `padding:1.1cm 1.5cm`, `font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif`, `font-size:9.3pt`, `line-height:1.27`, palet warna (`#0F172A`, `#1E3A8A`, `#1F2937`, `#CBD5E1`), `li{text-align:left;margin-bottom:1.5px}` (mencegah celah spasi melebar pada cetakan bullet), maupun `.c span{display:inline-block;white-space:nowrap}`.
+   - Salin persis kerangka HTML/CSS dari `.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md` tanpa mengubah `padding:1.1cm 1.5cm`, `font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,sans-serif`, `font-size:9.3pt`, `line-height:1.27`, `font-variant-numeric:tabular-nums`, `print-color-adjust:exact`, palet warna (`#0F172A`, `#1E3A8A`, `#1F2937`, `#CBD5E1`), `li{text-align:left;margin-bottom:1.5px}` (mencegah celah spasi melebar pada cetakan bullet), maupun `.c span{display:inline-block;white-space:nowrap}`.
 2. **Urutan Tepat 6 Seksi (Wajib & Tetap):**
    1. **Header:** `Misbahudin, S.Tr.Kom.`, `.hl` (`{{POSISI_EXACT_JD}} | {{2–3 Kata Kunci Track}}`), 2 baris kontak utuh (`https://misbahudin98.github.io/` dan LinkedIn; tambah baris/item GitHub khusus `TRACK-D`).
    2. **`Ringkasan Profesional`:** **tepat 1 paragraf (2–3 kalimat, 45–65 kata)**; wajib menyebut `D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang`, `pengalaman 4+ tahun`, `{{JD_KW_1..2}}`, dan minimal 2 bukti angka SSoT; **tanpa kata ganti `"saya"`**.
@@ -64,12 +64,13 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 ## 4. INVARIANT 4 — CONTRACT LOCK: SURAT LAMARAN HTML (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD)
 
 1. **Kapan Dibuat:** HANYA dibuat jika diminta pengguna atau disyaratkan pada lowongan.
-2. **Kunci CSS & Slot Terstruktur (Total 140–240 Kata):**
-   - Gunakan **Kerangka #2** (atau **Kerangka #3** bila digabung dengan CV) dengan **Matching Letterhead Header** (`padding:1.5cm 2cm`, `10.2pt`, `line-height:1.38`).
-   - **P1 — Pembuka Value-First (30–45 kata):** Identitas ringkas + pengalaman 4+ tahun + maksud melamar `{{POSISI_EXACT_JD}}` di `{{PERUSAHAAN}}` dan sumber info (tanpa `"Perkenalkan, nama saya..."`).
-   - **Blok Bukti Relevan (2–3 bullet ringkas, 12–20 kata/bullet):** Poin terukur dari Track Bank yang langsung menjawab `{{KEBUTUHAN_UTAMA_JD}}`.
-   - **P3 — Readiness & Flight-Risk Shield (35–50 kata):** Kepatuhan SOP, ketelitian kerja, komitmen kerja di `{{KOTA_PENEMPATAN}}`, dan kalimat lampiran netral (`CV dan berkas pendukung`).
-   - **P4 — Low-Friction CTA (15–25 kata):** Penutup baku + kesiapan tes/wawancara (tanpa `"Besar harapan saya"`).
+2. **Kunci CSS & Slot Terstruktur (Value-First / Problem-Proof-Fit, 130–230 Kata):**
+   - Gunakan **Kerangka #2** (atau **Kerangka #3** bila digabung dengan CV) dengan **Modern Executive Letterhead** (`border-left: 3px solid #1E3A8A`, `padding:1.5cm 2cm`, `10.2pt`, `line-height:1.38`, `font-variant-numeric:tabular-nums`).
+   - **Alamat Tujuan:** Gunakan `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` (dilarang `Kepada Yth.`) dan kota penempatan (tanpa `di Tempat` bila kota sudah jelas).
+   - **P1 — Value-First Hook (25–40 kata):** Langsung sebut posisi target (`{{POSISI_EXACT_JD}}`), perusahaan (`{{PERUSAHAAN}}`), pengalaman 4+ tahun, dan 1 bukti metrik paling relevan (`{{SATU_BUKTI_METRIK_TRACK}}`), tanpa boilerplate pembuka *"Melalui surat ini..."* atau daftar gelar kampus panjang.
+   - **Blok Bukti Relevan (2–3 JD-Mapped Proof Bullets, 12–22 kata/bullet):** Poin terukur dari Track Bank dengan bold lead-in yang selaras dengan `{{JD_KW_1..3}}` dan langsung menjawab `{{KEBUTUHAN_UTAMA_JD}}`.
+   - **P3 — Operational Fit & Flight-Risk Shield (30–45 kata):** Kepatuhan SOP, ketelitian kerja, kesiapan jadwal/penempatan di `{{KOTA_PENEMPATAN}}`, dan kalimat lampiran ringkas (`CV dan berkas pendukung`).
+   - **P4 — Low-Friction Close (15–22 kata):** Penutup baku + kesiapan tes/wawancara (tanpa `"Besar harapan saya"`).
 3. **Tanda Tangan:**
    - Wajib memuat `<img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin">` di atas `<b>Misbahudin, S.Tr.Kom.</b>` hanya pada halaman Surat Lamaran (tidak ada footer kontak duplikat karena sudah tercantum pada kop atas).
 
@@ -77,20 +78,20 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 
 ## 5. INVARIANT 5 — CONTRACT LOCK: CHAT / PESAN KE HRD (5 PLATFORM + FOLLOW-UP)
 
-Seluruh pesan singkat **WAJIB dibuka dengan Value-Hook** (Jabatan + pengalaman 4+ tahun + 1 bukti metrik) agar langsung terlihat di pratinjau notifikasi ponsel:
+Seluruh pesan singkat **WAJIB dibuka dengan Value-Hook** (Jabatan + pengalaman 4+ tahun + 1 bukti metrik) agar langsung terlihat di pratinjau notifikasi ponsel, serta berbeda gaya dari Surat Lamaran (anti copy-paste):
 
 | Saluran | Batas Kata | Struktur Wajib | Salam & Penutup Baku |
 | :--- | :--- | :--- | :--- |
-| **`email`** | **140–190 kata** | Subjek presisi + 3 paragraf isi (Value-Hook, JD Mirror, Readiness + 3 tautan vertikal) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` · Tutup: `Hormat saya,\nMisbahudin, S.Tr.Kom.` |
-| **`whatsapp`** | **55–90 kata** | **Tepat 3 paragraf pendek** (Value-Hook di P2) + URL `https://misbahudin98.github.io/` | Buka: `Selamat pagi/siang Bapak/Ibu {{Nama/Tim Rekrutmen}}, mohon maaf mengganggu waktunya.` · Tutup: `Terima kasih atas waktu dan perhatian Bapak/Ibu.` |
-| **`glints`** | **60–90 kata** | **Tepat 3 paragraf pendek** (Value-Hook di P2) + URL `https://misbahudin98.github.io/` | Buka: `Selamat pagi/siang Bapak/Ibu Tim Rekrutmen {{Perusahaan}},` *(HARAM "Halo Kak")* · Tutup kesiapan wawancara |
-| **`linkedin`** | **50–80 kata** | **2–3 paragraf padat** (Value-Hook + bukti metrik) + URL `https://misbahudin98.github.io/` | Buka formal-hangat + penutup ringkas sopan |
-| **`other`** | **35–55 kata** | **Tepat 1 paragraf padat** siap tempel + URL `https://misbahudin98.github.io/` | Ringkas langsung inti relevansi & tautan portofolio |
-| **`follow_up`** | **45–65 kata** | **2 paragraf sopan (H+5/H+7)** tanpa nada memaksa + 1 pengingat nilai relevan | Buka: `Selamat pagi/siang Bapak/Ibu {{Nama/Tim Rekrutmen}}.` · Tutup: kesiapan diskusi sesuai jadwal HRD |
+| **`email`** | **110–160 kata** | Subjek presisi + *Executive Cover Note* (Value-First, 2 bullet bukti ringkas, kesiapan + 3 tautan vertikal) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` · `Dengan hormat,` · Tutup: `Hormat saya,\nMisbahudin, S.Tr.Kom.` |
+| **`whatsapp`** | **50–80 kata** | **Tepat 3 paragraf pendek** (*mobile-first*, Value-Hook di P2 tanpa boilerplate gelar, `WA-MODE-1/2/3`) + `{{LINK_PORTOFOLIO_TRACK}}` | Buka: `{{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.` · Tutup: `Terima kasih atas waktu dan perhatian Bapak/Ibu.` |
+| **`glints`** | **55–85 kata** | **Tepat 3 paragraf pendek** (sapaan lintas waktu, *recruiter pitch*, `{{LINK_PORTOFOLIO_TRACK}}`) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},` *(HARAM "Halo Kak" & "Selamat pagi/siang")* · Tutup kesiapan wawancara |
+| **`linkedin`** | **45–75 kata** | **2–3 paragraf padat** (nada *peer-to-peer executive*, dampak + `{{LINK_PORTOFOLIO_TRACK}}`) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},` · Tutup ringkas sopan |
+| **`other`** | **35–55 kata** | **Tepat 1 paragraf padat** (*elevator pitch* siap tempel) + `{{LINK_PORTOFOLIO_TRACK}}` | Ringkas langsung inti relevansi & tautan portofolio |
+| **`follow_up`** | **40–60 kata** | **2 paragraf sopan (H+5/H+7)** tanpa nada memaksa + 1 pengingat nilai relevan | Buka: `Yth. Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}},` · Tutup: kesiapan diskusi sesuai jadwal HRD |
 
 ---
 
-## 6. INVARIANT 6 — 12 BINARY PRE-FLIGHT GATES (WAJIB PASS)
+## 6. INVARIANT 6 — 13 BINARY PRE-FLIGHT GATES (WAJIB PASS)
 
 Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 12 gerbang ini wajib **PASS**:
 1. `[ ]` Output dokumen hanya `.html` di `assets/cv/src/` (0 perintah/file `.pdf` atau `.docx`).
@@ -105,4 +106,4 @@ Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 12 gerban
 10. `[ ]` Lulus pemeriksaan skrip `.agents/skills/job-application-tracker/scripts/audit-redaksi.ps1`.
 11. `[ ]` Nol placeholder tertinggal (`{{...}}` / `[...]`), minimal **4 angka metrik** di CV, dan setiap bullet CV <= **32 kata** (ideal 15–26 kata).
 12. `[ ]` Nol klise pasif HRD (`bertanggung jawab atas/untuk`, `pekerja keras`, `berdedikasi tinggi`, `mampu bekerja di bawah tekanan`) serta nol pembuka *"Perkenalkan, nama saya..."* pada WA/Glints/LinkedIn.
-13. `[ ]` **Zero AI Fingerprints:** Nol em-dash (`—`), nol frasa bocoran prompt/jargon AI (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `komprehensif`, `holistik`, `berkontribusi maksimal`, `antusias`, `sinergi`, `Besar harapan saya`), dan batas kata `"serta"` (`<= 4` di CV, `<= 2` di Surat, `<= 1` di Chat).
+13. `[ ]` **Zero AI Fingerprints:** Nol em-dash (`—`), nol frasa bocoran prompt/jargon AI/birokratis usang (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `komprehensif`, `holistik`, `berkontribusi maksimal`, `antusias`, `sinergi`, `Besar harapan saya`, `Kepada Yth.`, `Melalui surat ini, saya mengajukan/bermaksud`, `secara efektif dan efisien`, `dalam rangka`), maksimal 1 pasang kurung per kalimat, Email bukan salinan Surat Lamaran, dan batas kata `"serta"` (`<= 4` di CV, `<= 2` di Surat, `<= 1` di Chat).
