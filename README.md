@@ -275,7 +275,7 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, Value-First, bebas
 
 <execution_steps>
 1. BACA SUMBER DULU: Ekstrak perusahaan, POSISI_EXACT_JD, kota penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD (JD_KW_1..3), dan KEBUTUHAN_UTAMA_JD. Jika URL gagal dibuka/terblokir login, BERHENTI dan minta teks/gambar (DILARANG mengarang).
-2. PILIH 1 TRACK & ROUTING: Pilih tepat 1 Track (TRACK-A..D) dan pasang {{LINK_PORTOFOLIO_TRACK}} sesuai tabel routing di <ssot_files>. Terapkan kalibrasi 4+ tahun pengalaman relevan + durasi spesifik peran + Flight-Risk Shield (khusus TRACK-A).
+2. PILIH 1 TRACK & ROUTING: Pilih tepat 1 Track (TRACK-A..D) dan pasang {{LINK_PORTOFOLIO_TRACK}} sesuai tabel routing di <ssot_files>. Terapkan kalibrasi 4+ tahun pengalaman relevan + durasi spesifik peran + Anti-Overqualified / Flight-Risk Shield (khusus TRACK-A: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih; pakai label Proyek Lepas / By-Request untuk Freelance).
 3. BUAT 1 FILE HTML GABUNGAN A4 di assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html dengan MENYALIN PERSIS Kerangka #3 dari blueprint:
    - Halaman 1: Surat Lamaran (Executive Letterhead + Value-First P1 + 2-3 bullet bukti + SOP/Flight-Risk P3 + ../../ttd_cropped.png).
    - Pisahkan dengan .page-break.
@@ -290,14 +290,16 @@ Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, Value-First, bebas
 </execution_steps>
 
 <anti_ai_rules>
+- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai sapaan kasual ("Halo Kak", "Min") di saluran mana pun.
 - DILARANG: em-dash ("—"), "Kepada Yth.", "Melalui surat ini, saya mengajukan/bermaksud", "secara efektif dan efisien", "dalam rangka", "di era", "berkomitmen penuh untuk memberikan", "Besar harapan saya", "passionate", "synergy", "antusias", "sinergi", "guna", "rekam jejak", "menyelaraskan", "komprehensif", atau nada minder.
 - Maksimal 1 pasang tanda kurung per kalimat pada Surat Lamaran, Email, dan Chat.
 - Batas kata "serta": <= 4 di CV, <= 2 di Surat Lamaran, <= 2 di Email, <= 1 di WA/Glints/LinkedIn/Other.
 </anti_ai_rules>
 
 <verification>
-Jalankan wajib hingga STATUS: PASS:
-powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html" -DocType combined -JsonPath "tracker/applications.json" -AppId "APP-XXX"
+1. Jalankan wajib hingga STATUS: PASS:
+   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html" -DocType combined -JsonPath "tracker/applications.json" -AppId "APP-XXX"
+2. Tampilkan ringkasan ID (APP-XXX), 3 kata kunci JD, serta redaksi Email, WA, dan Chat Glints siap salin.
 </verification>
 ```
 
