@@ -135,18 +135,37 @@
           <input id="search-input" type="search" aria-label="Cari lamaran kerja" placeholder="Cari ID (APP-001), perusahaan, posisi, atau kata kunci..." class="w-full pl-3 pr-8 py-2 rounded-md border border-hairline bg-paper/50 text-sm text-ink placeholder:text-slateMuted" />
           <button id="btn-clear-search" type="button" aria-label="Kosongkan pencarian" title="Kosongkan pencarian" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-hairline/70 hover:bg-navy hover:text-white text-xs font-bold text-ink flex items-center justify-center transition-colors">&times;</button>
         </div>
-        <div class="grid grid-cols-2 sm:flex gap-2.5 w-full sm:w-auto">
-          <select id="filter-status" aria-label="Filter status" class="w-full sm:w-auto px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
-            <option value="">Semua Status</option>
-            <option value="Draft">Draft</option>
-            <option value="Siap Kirim">Siap Kirim</option>
-            <option value="Terkirim">Terkirim</option>
-            <option value="Proses / Tes">Proses / Tes</option>
-            <option value="Wawancara">Wawancara</option>
-            <option value="Diterima">Diterima</option>
-            <option value="Ditolak">Ditolak</option>
-            <option value="Arsip">Arsip</option>
-          </select>
+        <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
+          <div id="filter-status-wrap" class="relative">
+            <button id="btn-filter-status" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink hover:border-navy transition-colors">
+              <span id="label-filter-status" class="max-w-[160px] truncate">Semua Status</span>
+              <svg class="w-3.5 h-3.5 text-slateMuted flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="menu-filter-status" role="listbox" aria-label="Pilih status lamaran" class="hidden absolute left-0 mt-1.5 w-60 max-w-[calc(100vw-2rem)] bg-surface border border-hairline rounded-md shadow-lg z-30 p-2 space-y-2">
+              <input id="search-filter-status" type="search" placeholder="Cari status..." aria-label="Cari opsi status" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/50 text-xs text-ink placeholder:text-slateMuted" />
+              <div class="flex items-center justify-between px-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Filter Status</span>
+                <button id="btn-clear-status-filter" type="button" class="hidden font-mono text-[10.5px] font-semibold text-copper hover:underline">Reset</button>
+              </div>
+              <div id="list-filter-status" class="max-h-56 overflow-y-auto space-y-0.5"></div>
+            </div>
+          </div>
+
+          <div id="filter-company-wrap" class="relative">
+            <button id="btn-filter-company" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink hover:border-navy transition-colors">
+              <span id="label-filter-company" class="max-w-[160px] truncate">Semua Perusahaan</span>
+              <svg class="w-3.5 h-3.5 text-slateMuted flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="menu-filter-company" role="listbox" aria-label="Pilih nama perusahaan" class="hidden absolute left-0 mt-1.5 w-72 max-w-[calc(100vw-2rem)] bg-surface border border-hairline rounded-md shadow-lg z-30 p-2 space-y-2">
+              <input id="search-filter-company" type="search" placeholder="Cari nama perusahaan..." aria-label="Cari opsi perusahaan" class="w-full px-2.5 py-1.5 rounded border border-hairline bg-paper/50 text-xs text-ink placeholder:text-slateMuted" />
+              <div class="flex items-center justify-between px-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Filter Perusahaan</span>
+                <button id="btn-clear-company-filter" type="button" class="hidden font-mono text-[10.5px] font-semibold text-copper hover:underline">Reset</button>
+              </div>
+              <div id="list-filter-company" class="max-h-60 overflow-y-auto space-y-0.5"></div>
+            </div>
+          </div>
+
           <select id="filter-channel" aria-label="Filter platform" class="w-full sm:w-auto px-3 py-2 rounded-md border border-hairline bg-paper/50 text-xs font-mono text-ink">
             <option value="">Semua Platform</option>
             <option value="Email">Email</option>
@@ -370,14 +389,14 @@
           <div>
             <label for="f-status" class="block font-mono text-[11px] font-semibold text-slateMuted mb-1">Status</label>
             <select id="f-status" class="w-full px-3 py-2 rounded-md border border-hairline bg-surface font-mono text-xs text-ink">
-              <option value="Draft">Draft</option>
               <option value="Siap Kirim">Siap Kirim</option>
+              <option value="Draft">Draft</option>
               <option value="Terkirim">Terkirim</option>
               <option value="Proses / Tes">Proses / Tes</option>
               <option value="Wawancara">Wawancara</option>
               <option value="Diterima">Diterima</option>
-              <option value="Ditolak">Ditolak</option>
               <option value="Arsip">Arsip</option>
+              <option value="Ditolak">Ditolak</option>
             </select>
           </div>
         </div>
@@ -468,6 +487,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <select id="f-tpl-role" aria-label="Pilih template posisi" class="px-2.5 py-1.5 rounded border border-hairline bg-surface font-mono text-[11px] font-semibold text-ink">
                 <option value="programmer">Template: Programmer</option>
+                <option value="data_bi">Template: Data / Business Intelligence</option>
                 <option value="admin">Template: Admin (Anti-Overqualified)</option>
               </select>
               <button id="btn-form-fill-tpl" type="button" class="px-2.5 py-1.5 rounded bg-navy text-white font-mono text-[11px] font-semibold hover:bg-ink">
@@ -535,6 +555,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="inline-flex rounded-md border border-hairline bg-paper p-1 gap-1" role="group" aria-label="Pilih posisi template">
             <button type="button" data-tpl-role="programmer" class="tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-semibold bg-navy text-white">Programmer</button>
+            <button type="button" data-tpl-role="data_bi" class="tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-medium text-slateMuted hover:text-ink">Data / BI</button>
             <button type="button" data-tpl-role="admin" class="tpl-role-btn px-3.5 py-1.5 rounded font-mono text-xs font-medium text-slateMuted hover:text-ink">Admin (Anti-Overqualified)</button>
           </div>
           <button id="btn-tpl-reset" type="button" class="px-2.5 py-1.5 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-slateMuted hover:text-ink hover:border-navy">Reset Isian</button>
@@ -569,6 +590,9 @@
         <button type="button" data-tpl-channel="email" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-semibold border border-b-0 border-hairline bg-paper text-navy">Email</button>
         <button type="button" data-tpl-channel="whatsapp" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">WhatsApp</button>
         <button type="button" data-tpl-channel="glints" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Chat Glints</button>
+        <button type="button" data-tpl-channel="linkedin" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">LinkedIn</button>
+        <button type="button" data-tpl-channel="other" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Portal / Lainnya</button>
+        <button type="button" data-tpl-channel="follow_up" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Follow-Up H+5</button>
         <button type="button" data-tpl-channel="surat" class="tpl-ch-tab px-3 py-1.5 rounded-t font-mono text-xs font-medium text-slateMuted hover:text-ink">Surat Lamaran</button>
       </div>
 
@@ -595,6 +619,9 @@
       <div class="px-5 py-3.5 bg-surface border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
         <span class="font-mono text-[10.5px] text-slateMuted">Tips: Tambahkan 1-2 kata kunci persis dari poster lowongan sebelum mengirim.</span>
         <div class="flex flex-wrap items-center gap-2">
+          <a id="btn-tpl-open-cv" href="../assets/cv/src/CV_Template_Programmer_Misbahudin.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-md border border-navy/40 bg-paper font-mono text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
+            Buka CV HTML
+          </a>
           <button id="btn-tpl-print-surat" type="button" class="hidden px-3.5 py-2 rounded-md border border-copper/50 bg-amber-50 font-mono text-xs font-semibold text-copper hover:bg-amber-100">
             Cetak / Simpan PDF (TTD)
           </button>
@@ -616,6 +643,47 @@
       var lastFocus = null;
       var currentPage = 1;
       var pageSize = 10;
+      var selectedStatuses = [];
+      var selectedCompanies = [];
+
+      var STATUS_ORDER = ['Siap Kirim', 'Draft', 'Terkirim', 'Proses / Tes', 'Wawancara', 'Diterima', 'Arsip', 'Ditolak'];
+      var STATUS_PRIORITY = {
+        'Siap Kirim': 0,
+        'Draft': 1,
+        'Terkirim': 2,
+        'Proses / Tes': 3,
+        'Wawancara': 4,
+        'Diterima': 5,
+        'Arsip': 6,
+        'Ditolak': 8
+      };
+
+      function getStatusPriority(status) {
+        return Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, status) ? STATUS_PRIORITY[status] : 7;
+      }
+
+      function getEffectiveDate(app) {
+        return String((app && (app.created_at || app.applied_at)) || '').trim();
+      }
+
+      function getAppIdNumber(id) {
+        var m = /(\d+)$/.exec(String(id || '').trim());
+        return m ? parseInt(m[1], 10) : -1;
+      }
+
+      function compareApplications(a, b) {
+        var prioDiff = getStatusPriority(a.status) - getStatusPriority(b.status);
+        if (prioDiff !== 0) return prioDiff;
+
+        var dateA = getEffectiveDate(a);
+        var dateB = getEffectiveDate(b);
+        if (dateA !== dateB) return dateB.localeCompare(dateA);
+
+        var numDiff = getAppIdNumber(b.id) - getAppIdNumber(a.id);
+        if (numDiff !== 0) return numDiff;
+
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      }
 
       var statusStyles = {
         'Draft': 'bg-slate-100 text-slate-700 border-slate-300',
@@ -930,14 +998,14 @@
         var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
         var clearBtn = document.getElementById('btn-clear-search');
         if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-        var stFilter = document.getElementById('filter-status').value;
         var chFilter = document.getElementById('filter-channel').value;
         var allApps = store.applications || [];
-        var hasFilter = !!(q || stFilter || chFilter);
+        var hasFilter = !!(q || selectedStatuses.length || selectedCompanies.length || chFilter);
         var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
         var filtered = allApps.filter(function (a) {
-          if (stFilter && a.status !== stFilter) return false;
+          if (selectedStatuses.length && selectedStatuses.indexOf(a.status) === -1) return false;
+          if (selectedCompanies.length && selectedCompanies.indexOf(String(a.company || '').trim()) === -1) return false;
           if (chFilter && a.primary_channel !== chFilter) return false;
           if (!tokens.length) return true;
           var emailSub = (a.messages && a.messages.email && a.messages.email.subject) ? a.messages.email.subject : '';
@@ -949,6 +1017,8 @@
           ].join(' ').toLowerCase();
           return tokens.every(function (tok) { return hay.indexOf(tok) !== -1; });
         });
+
+        filtered.sort(compareApplications);
 
         var resetBtn = document.getElementById('btn-reset-filters');
         if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilter);
@@ -983,7 +1053,7 @@
         var endIdx = Math.min(startIdx + pageSize, totalItems);
         var pageItems = filtered.slice(startIdx, endIdx);
 
-        var statuses = ['Draft', 'Siap Kirim', 'Terkirim', 'Proses / Tes', 'Wawancara', 'Diterima', 'Ditolak', 'Arsip'];
+        var statuses = STATUS_ORDER;
 
         pageItems.forEach(function (a) {
           var statusOpts = statuses.map(function (st) {
@@ -1259,7 +1329,7 @@
           if (a.status !== 'Draft' && a.status !== 'Siap Kirim') return false;
           var dt = parseScheduledDate(a.scheduled_at);
           return dt && dt.getTime() <= nowMs;
-        });
+        }).sort(compareApplications);
         if (!dueApps.length) {
           banner.classList.add('hidden');
           actEl.innerHTML = '';
@@ -1276,6 +1346,7 @@
       function renderAll() {
         renderDashboard();
         renderDueBanner();
+        renderFilterMenus();
         renderTable();
       }
 
@@ -1740,18 +1811,232 @@
         renderTable();
         searchInputEl.focus();
       });
-      document.getElementById('filter-status').addEventListener('change', function () {
+      function updateFilterButtonLabels() {
+        var btnSt = document.getElementById('btn-filter-status');
+        var lblSt = document.getElementById('label-filter-status');
+        var clrSt = document.getElementById('btn-clear-status-filter');
+        if (lblSt && btnSt) {
+          if (selectedStatuses.length === 0) {
+            lblSt.textContent = 'Semua Status';
+            btnSt.classList.remove('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnSt.classList.add('border-hairline', 'bg-paper/50', 'text-ink');
+          } else if (selectedStatuses.length === 1) {
+            lblSt.textContent = 'Status: ' + selectedStatuses[0];
+            btnSt.classList.add('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnSt.classList.remove('border-hairline', 'bg-paper/50', 'text-ink');
+          } else {
+            lblSt.textContent = 'Status (' + selectedStatuses.length + ')';
+            btnSt.classList.add('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnSt.classList.remove('border-hairline', 'bg-paper/50', 'text-ink');
+          }
+        }
+        if (clrSt) clrSt.classList.toggle('hidden', selectedStatuses.length === 0);
+
+        var btnCo = document.getElementById('btn-filter-company');
+        var lblCo = document.getElementById('label-filter-company');
+        var clrCo = document.getElementById('btn-clear-company-filter');
+        if (lblCo && btnCo) {
+          if (selectedCompanies.length === 0) {
+            lblCo.textContent = 'Semua Perusahaan';
+            btnCo.classList.remove('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnCo.classList.add('border-hairline', 'bg-paper/50', 'text-ink');
+          } else if (selectedCompanies.length === 1) {
+            lblCo.textContent = 'Perusahaan: ' + selectedCompanies[0];
+            btnCo.classList.add('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnCo.classList.remove('border-hairline', 'bg-paper/50', 'text-ink');
+          } else {
+            lblCo.textContent = 'Perusahaan (' + selectedCompanies.length + ')';
+            btnCo.classList.add('border-navy', 'bg-navy/5', 'text-navy', 'font-semibold');
+            btnCo.classList.remove('border-hairline', 'bg-paper/50', 'text-ink');
+          }
+        }
+        if (clrCo) clrCo.classList.toggle('hidden', selectedCompanies.length === 0);
+      }
+
+      function renderStatusFilterList() {
+        var listEl = document.getElementById('list-filter-status');
+        var searchEl = document.getElementById('search-filter-status');
+        if (!listEl) return;
+        var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var counts = {};
+        (store.applications || []).forEach(function (a) {
+          var st = a.status || 'Draft';
+          counts[st] = (counts[st] || 0) + 1;
+        });
+
+        var options = STATUS_ORDER.slice();
+        Object.keys(counts).forEach(function (st) {
+          if (options.indexOf(st) === -1) options.push(st);
+        });
+
+        var matched = options.filter(function (st) {
+          return !q || st.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!matched.length) {
+          listEl.innerHTML = '<div class="px-2 py-2 text-xs font-mono text-slateMuted text-center">Status tidak ditemukan.</div>';
+          return;
+        }
+
+        listEl.innerHTML = matched.map(function (st) {
+          var checked = selectedStatuses.indexOf(st) !== -1 ? ' checked' : '';
+          var count = counts[st] || 0;
+          return '<label class="flex items-center justify-between gap-2 px-2 py-1.5 rounded hover:bg-paper cursor-pointer text-xs">' +
+            '<span class="flex items-center gap-2 min-w-0">' +
+              '<input type="checkbox" value="' + escapeHtml(st) + '"' + checked + ' class="rounded border-hairline text-navy focus:ring-navy" />' +
+              '<span class="truncate text-ink font-medium">' + escapeHtml(st) + '</span>' +
+            '</span>' +
+            '<span class="font-mono text-[10.5px] text-slateMuted tabular-nums flex-shrink-0">' + count + '</span>' +
+          '</label>';
+        }).join('');
+      }
+
+      function renderCompanyFilterList() {
+        var listEl = document.getElementById('list-filter-company');
+        var searchEl = document.getElementById('search-filter-company');
+        if (!listEl) return;
+        var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var counts = {};
+        (store.applications || []).forEach(function (a) {
+          var comp = String(a.company || '').trim();
+          if (!comp) return;
+          counts[comp] = (counts[comp] || 0) + 1;
+        });
+
+        selectedCompanies = selectedCompanies.filter(function (c) {
+          return Object.prototype.hasOwnProperty.call(counts, c);
+        });
+
+        var companies = Object.keys(counts).sort(function (a, b) {
+          return a.localeCompare(b, 'id', { sensitivity: 'base' });
+        });
+
+        var matched = companies.filter(function (comp) {
+          return !q || comp.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!matched.length) {
+          listEl.innerHTML = '<div class="px-2 py-2 text-xs font-mono text-slateMuted text-center">Perusahaan tidak ditemukan.</div>';
+          return;
+        }
+
+        listEl.innerHTML = matched.map(function (comp) {
+          var checked = selectedCompanies.indexOf(comp) !== -1 ? ' checked' : '';
+          var count = counts[comp] || 0;
+          return '<label class="flex items-center justify-between gap-2 px-2 py-1.5 rounded hover:bg-paper cursor-pointer text-xs">' +
+            '<span class="flex items-center gap-2 min-w-0">' +
+              '<input type="checkbox" value="' + escapeHtml(comp) + '"' + checked + ' class="rounded border-hairline text-navy focus:ring-navy flex-shrink-0" />' +
+              '<span class="truncate text-ink font-medium" title="' + escapeHtml(comp) + '">' + escapeHtml(comp) + '</span>' +
+            '</span>' +
+            '<span class="font-mono text-[10.5px] text-slateMuted tabular-nums flex-shrink-0">' + count + '</span>' +
+          '</label>';
+        }).join('');
+      }
+
+      function renderFilterMenus() {
+        renderStatusFilterList();
+        renderCompanyFilterList();
+        updateFilterButtonLabels();
+      }
+
+      function closeAllFilterMenus() {
+        var menuSt = document.getElementById('menu-filter-status');
+        var btnSt = document.getElementById('btn-filter-status');
+        var menuCo = document.getElementById('menu-filter-company');
+        var btnCo = document.getElementById('btn-filter-company');
+        if (menuSt) menuSt.classList.add('hidden');
+        if (btnSt) btnSt.setAttribute('aria-expanded', 'false');
+        if (menuCo) menuCo.classList.add('hidden');
+        if (btnCo) btnCo.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggleFilterMenu(which) {
+        var isStatus = (which === 'status');
+        var targetMenu = document.getElementById(isStatus ? 'menu-filter-status' : 'menu-filter-company');
+        var targetBtn = document.getElementById(isStatus ? 'btn-filter-status' : 'btn-filter-company');
+        var targetSearch = document.getElementById(isStatus ? 'search-filter-status' : 'search-filter-company');
+        if (!targetMenu || !targetBtn) return;
+        var willOpen = targetMenu.classList.contains('hidden');
+        closeAllFilterMenus();
+        if (willOpen) {
+          targetMenu.classList.remove('hidden');
+          targetBtn.setAttribute('aria-expanded', 'true');
+          if (targetSearch) targetSearch.focus();
+        }
+      }
+
+      document.getElementById('btn-filter-status').addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleFilterMenu('status');
+      });
+      document.getElementById('btn-filter-company').addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleFilterMenu('company');
+      });
+      document.getElementById('search-filter-status').addEventListener('input', renderStatusFilterList);
+      document.getElementById('search-filter-status').addEventListener('search', renderStatusFilterList);
+      document.getElementById('search-filter-company').addEventListener('input', renderCompanyFilterList);
+      document.getElementById('search-filter-company').addEventListener('search', renderCompanyFilterList);
+
+      document.getElementById('list-filter-status').addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.type !== 'checkbox') return;
+        var val = cb.value;
+        var idx = selectedStatuses.indexOf(val);
+        if (cb.checked && idx === -1) selectedStatuses.push(val);
+        else if (!cb.checked && idx !== -1) selectedStatuses.splice(idx, 1);
+        updateFilterButtonLabels();
         currentPage = 1;
         renderTable();
       });
+
+      document.getElementById('list-filter-company').addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.type !== 'checkbox') return;
+        var val = cb.value;
+        var idx = selectedCompanies.indexOf(val);
+        if (cb.checked && idx === -1) selectedCompanies.push(val);
+        else if (!cb.checked && idx !== -1) selectedCompanies.splice(idx, 1);
+        updateFilterButtonLabels();
+        currentPage = 1;
+        renderTable();
+      });
+
+      document.getElementById('btn-clear-status-filter').addEventListener('click', function () {
+        selectedStatuses = [];
+        document.getElementById('search-filter-status').value = '';
+        renderFilterMenus();
+        currentPage = 1;
+        renderTable();
+      });
+
+      document.getElementById('btn-clear-company-filter').addEventListener('click', function () {
+        selectedCompanies = [];
+        document.getElementById('search-filter-company').value = '';
+        renderFilterMenus();
+        currentPage = 1;
+        renderTable();
+      });
+
+      document.addEventListener('click', function (e) {
+        var stWrap = document.getElementById('filter-status-wrap');
+        var coWrap = document.getElementById('filter-company-wrap');
+        if ((stWrap && stWrap.contains(e.target)) || (coWrap && coWrap.contains(e.target))) return;
+        closeAllFilterMenus();
+      });
+
       document.getElementById('filter-channel').addEventListener('change', function () {
         currentPage = 1;
         renderTable();
       });
       document.getElementById('btn-reset-filters').addEventListener('click', function () {
         document.getElementById('search-input').value = '';
-        document.getElementById('filter-status').value = '';
+        selectedStatuses = [];
+        selectedCompanies = [];
+        document.getElementById('search-filter-status').value = '';
+        document.getElementById('search-filter-company').value = '';
         document.getElementById('filter-channel').value = '';
+        renderFilterMenus();
         currentPage = 1;
         renderTable();
       });
@@ -1817,29 +2102,43 @@
         e.target.value = '';
       });
 
-      /* REUSABLE OFFLINE TEMPLATES (EYD V BAKU-HANGAT, ZERO CASUAL, ZERO AI WATERMARK) */
+      /* REUSABLE OFFLINE TEMPLATES (VALUE-FIRST, EYD V BAKU-HANGAT, ZERO CASUAL, ZERO AI WATERMARK) */
       var REUSABLE_TEMPLATES = {
         programmer: {
           email: {
             subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin, S.Tr.Kom.',
-            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun membangun sistem web dan basis data (PHP/Laravel, JavaScript/Svelte, MySQL 3NF). Melalui email ini, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nRingkasan capaian kerja yang relevan:\n- Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan skema MySQL (3NF) untuk lebih dari 10.000 pengguna aktif.\n- Memigrasikan 12.117 data dengan 0% data hilang, menjaga kestabilan server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.\n\nSaya juga terbiasa berkoordinasi dengan pengguna non-teknis agar sistem sesuai alur kerja nyata. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung:\n\nPortofolio: https://misbahudin98.github.io/\nGitHub: https://github.com/misbahudin98\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+            body: 'Yth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan pengalaman 4+ tahun membangun sistem web Laravel, basis data MySQL (3NF), dan antarmuka JavaScript, termasuk rilis sistem untuk lebih dari 10.000 pengguna.\n\nDua pengalaman yang paling relevan:\n- Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan basis data MySQL (3NF) dengan 250+ pengujian otomatis PHPUnit.\n- Memigrasikan 12.117 data dengan 0% data hilang dan mengatasi batas koneksi server hingga rata-rata respons stabil ~65ms.\n\nSaya terbiasa berkoordinasi dengan pengguna non-teknis dan menjaga kualitas kode siap produksi. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nPortofolio: https://misbahudin98.github.io/\nGitHub: https://github.com/misbahudin98\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
           },
-          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nSaya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4+ tahun membangun sistem web PHP (Laravel), JavaScript (Svelte), MySQL (3NF), migrasi 12.117 data (0% data hilang), dan 250+ pengujian PHPUnit, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan].\n\nPortofolio kerja tersedia di https://misbahudin98.github.io/. Saya siap mengikuti tahap seleksi sesuai jadwal Bapak/Ibu. Terima kasih atas waktu dan perhatiannya.',
-          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun membangun sistem web PHP (Laravel), JavaScript, MySQL (3NF), migrasi 12.117 data, dan 250+ pengujian PHPUnit. Saya mengajukan lamaran untuk posisi [Nama Posisi].\n\nSaya terbiasa berkoordinasi dengan tim agar fitur sesuai alur kerja pengguna. Portofolio tersedia di https://misbahudin98.github.io/. Terima kasih atas kesempatannya, saya siap mengikuti tahap wawancara sesuai jadwal Bapak/Ibu.',
-          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun membangun sistem web PHP (Laravel), Svelte, MySQL (3NF), migrasi 12.117 data, dan 250+ pengujian PHPUnit. Saya mengajukan lamaran untuk posisi [Nama Posisi].\n\nRingkasan proyek tersedia di https://misbahudin98.github.io/. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
-          other: 'Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun membangun sistem web PHP (Laravel), JavaScript (Svelte), MySQL (3NF), migrasi 12.117 data, dan 250+ pengujian otomatis PHPUnit. Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98',
-          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengembangan sistem web dan basis data (PHP/Laravel, MySQL 3NF, JavaScript). Melalui surat ini, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan pada [Sumber Info].\n\nBerikut ringkasan capaian kerja yang relevan:\n- Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan basis data MySQL (3NF) yang melayani lebih dari 10.000 pengguna.\n- Memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.\n\nSaya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nTerima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nSaya Misbahudin dari Kabupaten Malang, melamar posisi [Nama Posisi] di [Nama Perusahaan] dengan bekal 4+ tahun pengalaman pengembangan sistem web Laravel, MySQL (3NF), migrasi 12.117 data (0% hilang), dan 250+ pengujian PHPUnit.\n\nPortofolio tersedia di https://misbahudin98.github.io/. Saya siap mengikuti seleksi sesuai jadwal Bapak/Ibu. Terima kasih.',
+          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Kabupaten Malang, melamar posisi [Nama Posisi] dengan pengalaman 4+ tahun membangun sistem web Laravel, Svelte 5, dan MySQL (3NF) untuk lebih dari 10.000 pengguna.\n\nSaya terbiasa menulis 250+ pengujian PHPUnit dan menjaga keandalan aplikasi produksi. Portofolio relevan tersedia di https://misbahudin98.github.io/. Terima kasih atas kesempatannya, saya siap mengikuti tahap wawancara sesuai jadwal Bapak/Ibu.',
+          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Malang, tertarik pada posisi [Nama Posisi] dengan bekal 4+ tahun pengalaman Laravel, MySQL (3NF), migrasi 12.117 data, dan 250+ pengujian PHPUnit.\n\nRingkasan proyek relevan tersedia di https://misbahudin98.github.io/. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          other: 'Misbahudin, S.Tr.Kom., domisili Kabupaten Malang, berpengalaman 4+ tahun membangun sistem web Laravel, Svelte 5, dan MySQL (3NF) untuk >10.000 pengguna dengan 250+ pengujian PHPUnit. Portofolio: https://misbahudin98.github.io/ | GitHub: https://github.com/misbahudin98',
+          follow_up: 'Yth. [Sapaan Narahubung] [Nama Perusahaan],\n\nSaya Misbahudin, pelamar posisi [Nama Posisi] dengan pengalaman 4+ tahun di bidang pengembangan sistem web Laravel dan MySQL (3NF). Saya izin menanyakan perkembangan proses seleksi dan siap mengikuti tes atau wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          surat: 'Malang, [Tanggal Surat]\n\nYth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nPerihal: Lamaran [Nama Posisi] - Misbahudin, S.Tr.Kom.\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan bekal 4+ tahun pengalaman pengembangan sistem web Laravel, basis data MySQL, dan antarmuka JavaScript dengan bukti rilis sistem untuk >10.000 pengguna dan 250+ pengujian otomatis PHPUnit.\n\nBerikut pengalaman kerja saya yang langsung relevan dengan kebutuhan posisi tersebut:\n- Arsitektur Laravel & Svelte 5: Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan basis data MySQL (3NF) yang melayani lebih dari 10.000 pengguna.\n- Integritas Data & Pengujian: Memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server hingga respons ~65ms, dan menulis 250+ pengujian otomatis PHPUnit.\n\nSaya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung, sedangkan repositori tersedia di https://github.com/misbahudin98.\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahapan tes teknis maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+        },
+        data_bi: {
+          email: {
+            subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin, S.Tr.Kom.',
+            body: 'Yth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan pengalaman 4+ tahun di bidang pengolahan data, basis data MySQL (3NF), dan pelaporan dashboard KPI Microsoft Excel.\n\nDua pengalaman yang paling relevan:\n- Membersihkan dan memigrasikan 12.117 data dari SQL dan Excel ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.\n- Membangun pipeline ETL dan dashboard KPI Excel 5 tab (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table) yang memvalidasi 91,7% transaksi dan merekonsiliasi realisasi Rp 742.600.000.\n\nSaya terbiasa bekerja teliti sesuai SOP audit data dan menjaga tenggat pelaporan rutin. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nStudi Kasus Data & BI: https://misbahudin98.github.io/#studi-kasus-excel\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+          },
+          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nSaya Misbahudin dari Kabupaten Malang, melamar posisi [Nama Posisi] di [Nama Perusahaan] dengan bekal 4+ tahun pengalaman pengolahan data MySQL (3NF), migrasi ETL 12.117 data (0% hilang), dan penyusunan dashboard KPI Excel (rekonsiliasi Rp 742.600.000).\n\nStudi kasus Data & BI tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap mengikuti seleksi sesuai jadwal Bapak/Ibu. Terima kasih.',
+          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Kabupaten Malang, melamar posisi [Nama Posisi] dengan pengalaman 4+ tahun mengelola basis data MySQL (3NF), migrasi ETL 12.117 data (0% hilang), dan validitas laporan 100%.\n\nSaya terbiasa menyusun dashboard KPI Microsoft Excel (SUMIFS, VLOOKUP, Pivot Table) untuk pelaporan akurat sesuai tenggat. Studi kasus tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Terima kasih, saya siap mengikuti wawancara sesuai jadwal Bapak/Ibu.',
+          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Malang, tertarik pada posisi [Nama Posisi] dengan bekal 4+ tahun pengalaman MySQL (3NF), migrasi ETL 12.117 data (0% hilang), dan dashboard KPI Excel (rekonsiliasi Rp 742.600.000).\n\nStudi kasus Data & BI tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          other: 'Misbahudin, S.Tr.Kom., domisili Kabupaten Malang, berpengalaman 4+ tahun mengelola MySQL (3NF), migrasi ETL 12.117 data (0% hilang), dan dashboard KPI Excel (validitas laporan 100%, rekonsiliasi Rp 742.600.000). Studi kasus: https://misbahudin98.github.io/#studi-kasus-excel',
+          follow_up: 'Yth. [Sapaan Narahubung] [Nama Perusahaan],\n\nSaya Misbahudin, pelamar posisi [Nama Posisi] dengan pengalaman 4+ tahun di bidang pengolahan data MySQL (3NF) dan pelaporan KPI Microsoft Excel. Saya izin menanyakan perkembangan proses seleksi dan siap mengikuti tes atau wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          surat: 'Malang, [Tanggal Surat]\n\nYth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nPerihal: Lamaran [Nama Posisi] - Misbahudin, S.Tr.Kom.\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan bekal 4+ tahun pengalaman pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel dengan bukti migrasi ETL 12.117 data (0% hilang) dan validitas laporan 100%.\n\nBerikut pengalaman kerja saya yang langsung relevan dengan kebutuhan posisi tersebut:\n- Migrasi ETL 12.117 Data & MySQL 3NF: Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.\n- Dashboard KPI & Rekonsiliasi Excel: Mengolah 60 log transaksi lintas sumber menjadi 55 data valid (91,7%) dan merekonsiliasi realisasi Rp 742.600.000 memakai SUMIFS, COUNTIFS, VLOOKUP, dan Pivot Table.\n- Validitas Portal & Pelaporan Terpusat: Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.\n\nSaya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahapan tes teknis maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
         },
         admin: {
           email: {
             subject: 'Lamaran Kerja - [Nama Posisi] - Misbahudin, S.Tr.Kom.',
-            body: 'Yth. [Sapaan Narahubung]\n[Nama Perusahaan]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara). Melalui email ini, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan dari [Sumber Info].\n\nRingkasan capaian kerja yang relevan:\n- Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.\n- Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata arsip fisik maupun digital sesuai SOP.\n\nSaya siap bekerja penuh waktu jangka panjang di [Kota/Penempatan] dan menjaga ketepatan tenggat kerja. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung:\n\nStudi Kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu dan kesempatan Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+            body: 'Yth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara.\n\nDua pengalaman yang paling relevan:\n- Mengelola pembukuan kas rutin BOS dan PIP di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.\n- Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital.\n\nSaya siap bekerja penuh waktu jangka panjang sesuai SOP di [Kota/Penempatan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nStudi Kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel\nLinkedIn: https://www.linkedin.com/in/misbahudin98\nWhatsApp: +62 822-3282-8065\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
           },
-          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nSaya Misbahudin, lulusan Setara S1 Teknik Informatika Polinema yang berdomisili di Kabupaten Malang. Dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara) dengan akurasi Microsoft Excel 100%, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan].\n\nStudi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap mengikuti tahap seleksi sesuai jadwal Bapak/Ibu. Terima kasih atas waktu dan perhatiannya.',
-          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (akurasi Microsoft Excel 100%). Saya mengajukan lamaran untuk posisi [Nama Posisi].\n\nSaya terbiasa bekerja teliti sesuai SOP, menata arsip fisik maupun digital, dan siap bekerja penuh waktu di [Kota/Penempatan]. Studi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Terima kasih atas kesempatannya, saya siap mengikuti wawancara sesuai jadwal Bapak/Ibu.',
-          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. (domisili Kab. Malang) dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara (akurasi Microsoft Excel 100%). Saya mengajukan lamaran untuk posisi [Nama Posisi].\n\nStudi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
-          other: 'Misbahudin, S.Tr.Kom. (Setara S1 Teknik Informatika Polinema, domisili Kab. Malang) dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (akurasi Microsoft Excel 100%). Siap bekerja penuh waktu di [Kota/Penempatan] secara teliti sesuai SOP. Studi kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel',
-          surat: 'Malang, [Tanggal Surat]\n\nKepada Yth.\n[Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\ndi Tempat\n\nPerihal: Lamaran Pekerjaan - [Nama Posisi]\n\nDengan hormat,\n\nSaya Misbahudin, lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara). Melalui surat ini, saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] sesuai informasi lowongan dari [Sumber Info].\n\nBerikut ringkasan capaian kerja yang relevan:\n- Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan dokumen, dan menjaga akurasi data Microsoft Excel 100%.\n- Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.\n\nSaya siap bekerja penuh waktu jangka panjang di [Kota/Penempatan], terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nTerima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
+          whatsapp: '{{SAPAAN_WAKTU}} [Sapaan Narahubung], mohon maaf mengganggu waktunya.\n\nSaya Misbahudin dari Kabupaten Malang, melamar posisi [Nama Posisi] di [Nama Perusahaan] dengan bekal 4+ tahun pengalaman administrasi operasional (termasuk 1 tahun sebagai TU dan Bendahara) dan akurasi data Microsoft Excel 100%.\n\nStudi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap mengikuti seleksi sesuai jadwal Bapak/Ibu. Terima kasih.',
+          glints: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Kabupaten Malang, melamar posisi [Nama Posisi] dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional (akurasi Microsoft Excel 100%).\n\nSaya terbiasa bekerja teliti sesuai SOP, menata arsip fisik maupun digital, dan siap bekerja penuh waktu di [Kota/Penempatan]. Studi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Terima kasih, saya siap mengikuti wawancara sesuai jadwal Bapak/Ibu.',
+          linkedin: 'Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan],\n\nSaya Misbahudin, S.Tr.Kom. dari Malang, tertarik pada posisi [Nama Posisi] dengan bekal 4+ tahun pengalaman administrasi operasional dan Tata Usaha/Bendahara (akurasi Microsoft Excel 100%, rekonsiliasi 12.117 data).\n\nStudi kasus Excel tersedia di https://misbahudin98.github.io/#studi-kasus-excel. Saya siap berdiskusi pada tahap wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          other: 'Misbahudin, S.Tr.Kom., domisili Kabupaten Malang, berpengalaman 4+ tahun di bidang administrasi operasional dan TU/Bendahara (akurasi Microsoft Excel 100%, rekonsiliasi 12.117 data). Siap bekerja penuh waktu di [Kota/Penempatan] sesuai SOP. Studi kasus Excel: https://misbahudin98.github.io/#studi-kasus-excel',
+          follow_up: 'Yth. [Sapaan Narahubung] [Nama Perusahaan],\n\nSaya Misbahudin, pelamar posisi [Nama Posisi] dengan pengalaman 4+ tahun di bidang administrasi operasional dan Microsoft Excel. Saya izin menanyakan perkembangan proses seleksi dan siap mengikuti tes atau wawancara sesuai jadwal Bapak/Ibu. Terima kasih.',
+          surat: 'Malang, [Tanggal Surat]\n\nYth. [Sapaan Narahubung] [Nama Perusahaan]\n[Kota/Penempatan]\n\nPerihal: Lamaran [Nama Posisi] - Misbahudin, S.Tr.Kom.\n\nDengan hormat,\n\nMelihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan bekal 4+ tahun pengalaman pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara, dengan bukti akurasi data Microsoft Excel 100% dan rekonsiliasi 12.117 data tanpa selisih.\n\nBerikut pengalaman kerja saya yang langsung relevan dengan kebutuhan posisi tersebut:\n- Pembukuan & Dokumen: Mengelola pembukuan kas rutin BOS dan PIP di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.\n- Rekonsiliasi & Arsip: Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.\n- Ketelitian Operasional: Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.\n\nSaya siap bekerja penuh waktu jangka panjang di [Kota/Penempatan], terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.\n\nTerima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahapan tes maupun wawancara sesuai jadwal yang ditentukan.\n\nHormat saya,\nMisbahudin, S.Tr.Kom.'
         }
       };
 
@@ -1902,6 +2201,13 @@
         var bodyBox = document.getElementById('tpl-body-box');
         var bodyLbl = document.getElementById('tpl-body-label');
         var printBtn = document.getElementById('btn-tpl-print-surat');
+        var cvLink = document.getElementById('btn-tpl-open-cv');
+        var cvFiles = {
+          programmer: '../assets/cv/src/CV_Template_Programmer_Misbahudin.html',
+          data_bi: '../assets/cv/src/CV_Template_Data_BI_Misbahudin.html',
+          admin: '../assets/cv/src/CV_Template_Admin_Misbahudin.html'
+        };
+        if (cvLink) cvLink.setAttribute('href', cvFiles[activeTplRole] || cvFiles.programmer);
 
         if (activeTplChannel === 'email') {
           subWrap.classList.remove('hidden');
@@ -1912,7 +2218,9 @@
         } else {
           subWrap.classList.add('hidden');
           bodyBox.textContent = fillTemplatePlaceholders(tplSet[activeTplChannel], vars);
-          bodyLbl.textContent = activeTplChannel === 'surat' ? 'Redaksi Surat Lamaran Formal' : 'Isi Pesan Siap Salin';
+          if (activeTplChannel === 'surat') bodyLbl.textContent = 'Redaksi Surat Lamaran Formal';
+          else if (activeTplChannel === 'follow_up') bodyLbl.textContent = 'Pesan Follow-Up H+5/H+7 Siap Salin';
+          else bodyLbl.textContent = 'Isi Pesan Siap Salin';
           if (activeTplChannel === 'surat') printBtn.classList.remove('hidden');
           else printBtn.classList.add('hidden');
         }
@@ -1926,13 +2234,22 @@
         document.getElementById('tpl-company').focus();
       }
 
+      function getRoleLabel(role) {
+        if (role === 'data_bi') return 'Data / BI';
+        if (role === 'admin') return 'Admin';
+        return 'Programmer';
+      }
+
       function detectTemplateRole(positionText) {
         var s = String(positionText || '').toLowerCase();
         if (!s) return null;
+        if (/(data|business\s*intelligence|\bbi\b|analyst|analytics|database|etl|sql|reporting|rekonsiliasi|monitoring|excel|tableau|power\s*bi|looker)/.test(s)) {
+          return 'data_bi';
+        }
         if (/(program|developer|dev\b|coder|engineer|backend|back end|frontend|front end|full stack|fullstack|laravel|react|next|svelte|software|web\b)/.test(s)) {
           return 'programmer';
         }
-        if (/(admin|tata usaha|\btu\b|bendahara|kasir|cashier|produksi|gudang|entry|monitoring|staf|staff|operasional|sekretaris|keuangan)/.test(s)) {
+        if (/(admin|tata usaha|\btu\b|bendahara|kasir|cashier|produksi|gudang|entry|staf|staff|operasional|sekretaris|keuangan)/.test(s)) {
           return 'admin';
         }
         return null;
@@ -1955,6 +2272,15 @@
         };
       }
 
+      function renderBulletItemHtml(rawLine) {
+        var txt = rawLine.slice(2);
+        var colonIdx = txt.indexOf(':');
+        if (colonIdx > 0 && colonIdx <= 40) {
+          return '<li><b>' + escapeHtml(txt.slice(0, colonIdx + 1)) + '</b>' + escapeHtml(txt.slice(colonIdx + 1)) + '</li>';
+        }
+        return '<li>' + escapeHtml(txt) + '</li>';
+      }
+
       function printSuratLamaranByRoleAndVars(role, vars) {
         var tplSet = REUSABLE_TEMPLATES[role] || REUSABLE_TEMPLATES.programmer;
         var filled = fillTemplatePlaceholders(tplSet.surat, vars);
@@ -1965,24 +2291,33 @@
           var lines = blk.split('\n');
           var bulletLines = lines.filter(function (l) { return l.indexOf('- ') === 0; });
           if (bulletLines.length > 0 && bulletLines.length === lines.length) {
-            bodyParas.push('<ul>' + bulletLines.map(function (l) {
-              return '<li>' + escapeHtml(l.slice(2)) + '</li>';
-            }).join('') + '</ul>');
+            bodyParas.push('<ul>' + bulletLines.map(renderBulletItemHtml).join('') + '</ul>');
           } else if (bulletLines.length > 0) {
             var lead = [];
             var items = [];
             lines.forEach(function (l) {
-              if (l.indexOf('- ') === 0) items.push('<li>' + escapeHtml(l.slice(2)) + '</li>');
+              if (l.indexOf('- ') === 0) items.push(renderBulletItemHtml(l));
               else lead.push(escapeHtml(l));
             });
             if (lead.length) bodyParas.push('<p>' + lead.join('<br>') + '</p>');
             bodyParas.push('<ul>' + items.join('') + '</ul>');
+          } else if (blk.indexOf('Malang, ') === 0) {
+            bodyParas.push('<p class="meta">' + escapeHtml(blk) + '</p>');
+          } else if (blk.indexOf('Perihal: ') === 0) {
+            bodyParas.push('<p class="subj">' + escapeHtml(blk) + '</p>');
           } else {
             bodyParas.push('<p>' + escapeHtml(blk).replace(/\n/g, '<br>') + '</p>');
           }
         });
-        var trackSuffix = role === 'admin' ? 'Microsoft Excel, Pengarsipan &amp; Entri Data' : 'Laravel 13, Svelte 5, MySQL (3NF) &amp; PHPUnit';
-        var portfolioUrl = role === 'admin' ? 'https://misbahudin98.github.io/#studi-kasus-excel' : 'https://misbahudin98.github.io/';
+        var trackSuffix = 'Laravel 13, Svelte 5, MySQL (3NF) &amp; PHPUnit';
+        var portfolioUrl = 'https://misbahudin98.github.io/';
+        if (role === 'data_bi') {
+          trackSuffix = 'Data &amp; Business Intelligence, MySQL (3NF) &amp; Dashboard KPI Excel';
+          portfolioUrl = 'https://misbahudin98.github.io/#studi-kasus-excel';
+        } else if (role === 'admin') {
+          trackSuffix = 'Microsoft Excel, Pengarsipan &amp; Entri Data';
+          portfolioUrl = 'https://misbahudin98.github.io/#studi-kasus-excel';
+        }
         var letterheadHtml = '<div class="lh"><h1>Misbahudin, S.Tr.Kom.</h1>' +
           '<div class="hl">' + escapeHtml(vars.position) + ' | ' + trackSuffix + '</div>' +
           '<p class="c"><span>Kab. Malang, Jawa Timur</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: ' + portfolioUrl + '</span></p></div>';
@@ -1991,7 +2326,7 @@
           '<p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p></div>';
         var docHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Surat Lamaran - ' +
           escapeHtml(vars.position) + ' - ' + escapeHtml(vars.company) + '</title>' +
-          '<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;padding:1.5cm 2cm;font-family:Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.2pt;line-height:1.38;color:#1F2937}.lh{border-bottom:1.5px solid #1E3A8A;padding-bottom:6px;margin-bottom:14px}.lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}.lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}.lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}p{margin:0 0 9px;text-align:justify}ul{margin:4px 0 10px;padding-left:18px}li{text-align:left;margin-bottom:4px}.sig{margin-left:55%;margin-top:14px}.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}</style>' +
+          '<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;padding:1.5cm 2cm;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;font-size:10.2pt;line-height:1.38;color:#1F2937;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lh{border-left:3px solid #1E3A8A;padding-left:10px;border-bottom:1px solid #CBD5E1;padding-bottom:8px;margin-bottom:14px}.lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}.lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}.lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}p{margin:0 0 9px;text-align:justify}.meta{color:#475569;font-size:9.5pt;margin-bottom:10px}.subj{color:#0F172A;font-weight:700;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:12px}ul{margin:4px 0 10px;padding-left:18px}li{text-align:left;margin-bottom:4px}.sig{margin-left:55%;margin-top:14px}.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}</style>' +
           '</head><body>' + letterheadHtml + bodyParas.join('') + sigHtml + '</body></html>';
         var w = window.open('', '_blank');
         if (!w) {
@@ -2011,7 +2346,7 @@
 
       function fillFormMessagesFromTemplate() {
         var role = document.getElementById('f-tpl-role').value || 'programmer';
-        var roleLabel = role === 'admin' ? 'Admin' : 'Programmer';
+        var roleLabel = getRoleLabel(role);
         var hasExisting = ['f-email-body', 'f-wa', 'f-glints', 'f-linkedin', 'f-other'].some(function (fid) {
           return (document.getElementById(fid).value || '').trim().length > 0;
         });
@@ -2066,7 +2401,7 @@
         document.getElementById('f-linkedin').value = fillTemplatePlaceholders(tplSet.linkedin, vars);
         document.getElementById('f-other').value = fillTemplatePlaceholders(tplSet.other, vars);
         document.getElementById('f-docs').value = 'CV, Surat Lamaran, Berkas Pendukung';
-        showToast('Template ' + (activeTplRole === 'admin' ? 'Admin' : 'Programmer') + ' dimasukkan ke formulir.');
+        showToast('Template ' + getRoleLabel(activeTplRole) + ' dimasukkan ke formulir.');
       }
 
       document.getElementById('f-position').addEventListener('input', function () {
@@ -2134,6 +2469,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeAllFilterMenus();
           if (!msgModal.classList.contains('hidden')) closeModal(msgModal);
           if (!formModal.classList.contains('hidden')) closeModal(formModal);
           if (!templateModal.classList.contains('hidden')) closeModal(templateModal);

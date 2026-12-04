@@ -1,0 +1,264 @@
+{
+  "TRACK-A": {
+    "headline_suffix": "Microsoft Excel, Pembukuan Kas & Pengarsipan",
+    "portfolio_link": "https://misbahudin98.github.io/#studi-kasus-excel",
+    "github_snippet": "",
+    "bidang_track": "pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara",
+    "satu_bukti_metrik": "akurasi data Microsoft Excel 100% serta rekonsiliasi 12.117 data tanpa selisih",
+    "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara. Terbiasa menjaga akurasi data 100%, membersihkan 12.117 data tanpa selisih, dan menata arsip fisik maupun digital secara tertib menggunakan Microsoft Excel dengan komitmen bekerja penuh waktu sesuai SOP.",
+    "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
+    "skills": [
+      {
+        "category": "Microsoft Office & Excel",
+        "template": "{{JD_KW_1_3}}, Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital."
+      },
+      {
+        "category": "Administrasi & Pembukuan",
+        "template": "Pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, penomoran register berkas, pengarsipan fisik."
+      },
+      {
+        "category": "Ketelitian & Kepatuhan SOP",
+        "template": "Entri dan verifikasi data massal, pembersihan data duplikat, rekonsiliasi selisih antarbagian, ketepatan tenggat kerja."
+      }
+    ],
+    "experience": [
+      {
+        "role": "Penyusun Sistem Pencatatan & Administrasi Berkas",
+        "org": "Freelance",
+        "period_loc": "Remote / Malang | September 2026 – Sekarang",
+        "bullets": [
+          "<li><b>Penataan Register &amp; Arsip:</b> Menerapkan penomoran berkas otomatis dan pelacakan lokasi fisik (Map, Box, Rak) agar pencarian dokumen klien lebih cepat.</li>",
+          "<li><b>Pemisahan Kas &amp; Kuitansi:</b> Memisahkan pencatatan kas kantor dari titipan pajak dan memantau status piutang (Termin-Lunas) untuk menghasilkan laporan rekap siap audit.</li>"
+        ]
+      },
+      {
+        "role": "Tata Usaha (TU) & Bendahara",
+        "org": "SMKS Taruna Bhakti Malang",
+        "period_loc": "Malang | Juli 2025 – Juli 2026",
+        "bullets": [
+          "<li><b>Pembukuan Kas Sekolah:</b> Mencatat dan merekap kas harian serta pelaporan dana BOS, PIP, dan Prasejahtera secara tertib sesuai ketentuan dinas.</li>",
+          "<li><b>Validasi Portal Pendidikan:</b> Memverifikasi dan menjaga akurasi data 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK tanpa temuan selisih.</li>",
+          "<li><b>Ketuntasan Masa Transisi:</b> Menyelesaikan 100% administrasi operasional dan rekap nilai tepat waktu bersama tim meski tanpa dokumen serah terima awal.</li>"
+        ]
+      },
+      {
+        "role": "Staf Administrasi & Pengelola Data",
+        "org": "Ar-Rohmah Putri Islamic Boarding School",
+        "period_loc": "Malang | Juni 2021 – Januari 2025",
+        "bullets": [
+          "<li><b>Pembersihan 12.117 Data:</b> Membersihkan dan menyeragamkan 12.117 data santri dan pegawai dari Excel/SQL lama dengan 0% data hilang.</li>",
+          "<li><b>Koordinasi &amp; Rekonsiliasi:</b> Berkoordinasi dengan Keuangan dan Humas untuk menjaga alur informasi satu arah dan menyamakan format Virtual Account manual bank.</li>",
+          "<li><b>Sosialisasi TU &amp; Formulir:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan menertibkan formulir cuti serta kontrak agar penerapan berjalan optimal.</li>"
+        ]
+      }
+    ],
+    "proyek_judul": "Proyek Pendukung",
+    "proyek_pendukung": "<b>Studi Kasus Rekap &amp; Dashboard Microsoft Excel:</b> Mengolah 60 log transaksi menjadi 55 data valid (91,7%), memisahkan 5 data duplikat dan kode salah, lalu merekonsiliasi realisasi Rp 742.600.000 dan piutang Rp 51.600.000 via SUMIFS/COUNTIFS tanpa mengubah data asli (https://misbahudin98.github.io/#studi-kasus-excel).",
+    "surat_bullets": [
+      "<li><b>Pembukuan &amp; Dokumen:</b> Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.</li>",
+      "<li><b>Rekonsiliasi &amp; Arsip:</b> Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.</li>",
+      "<li><b>Kesesuaian JD ({{JD_KW_1_3}}):</b> Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.</li>"
+    ],
+    "surat_p3_template": "Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "email_bullets": [
+      "Mengelola pembukuan kas harian dan laporan dana operasional (BOS, PIP) di SMKS Taruna Bhakti Malang dengan akurasi data 100%.",
+      "Menyelesaikan pembersihan dan rekonsiliasi 12.117 data di Ar-Rohmah Putri IBS dengan 0% selisih melalui Microsoft Excel dan basis data."
+    ]
+  },
+  "TRACK-B": {
+    "headline_suffix": "Data & Business Intelligence | MySQL (3NF), ETL & Dashboard KPI Excel",
+    "portfolio_link": "https://misbahudin98.github.io/#studi-kasus-excel",
+    "github_snippet": "",
+    "bidang_track": "pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel",
+    "satu_bukti_metrik": "migrasi ETL 12.117 data (0% hilang), rekonsiliasi Rp 742.600.000, dan validitas laporan 100%",
+    "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun dalam pengelolaan basis data MySQL (3NF), pembersihan data, dan rekonsiliasi laporan. Terbiasa memigrasikan 12.117 data dengan 0% data hilang, menjaga validitas data instansi 100%, dan menyusun analisis Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).",
+    "pendidikan_note": "IPK 3.32 / 4.00 | Sistem Manajemen Basisdata (A), Business Intelligence (B+), Statistika Terapan (B+) | PKL PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
+    "skills": [
+      {
+        "category": "Database & ETL Data",
+        "template": "{{JD_KW_1_3}}, MySQL (Normalisasi 3NF, Optimasi Query), Pembersihan & Migrasi Data ETL (12.117+ rekaman, 0% data hilang)."
+      },
+      {
+        "category": "Microsoft Excel Lanjutan",
+        "template": "SUMIFS, COUNTIFS, COUNTIF, VLOOKUP, PROPER/TRIM, Pivot Table, Data Validation, Conditional Formatting, Audit Trail."
+      },
+      {
+        "category": "Validasi & Rekonsiliasi",
+        "template": "Entri dan verifikasi data massal, deteksi duplikat dan anomali, rekonsiliasi lintas sumber, otomatisasi format penomoran Virtual Account."
+      }
+    ],
+    "experience": [
+      {
+        "role": "Data Systems & Database Engineer",
+        "org": "Freelance",
+        "period_loc": "Remote / Malang | September 2026 – Sekarang",
+        "bullets": [
+          "<li><b>Arsitektur Register &amp; Escrow:</b> Merancang skema database Dual-Pocket Escrow dan penomoran register otomatis untuk memisahkan kas kantor dari titipan pajak secara akurat.</li>",
+          "<li><b>Ekspor Laporan &amp; Integritas:</b> Menyediakan ekspor CSV aman dan pelindung saldo agar rekap piutang klien selalu terjaga 100% konsisten.</li>"
+        ]
+      },
+      {
+        "role": "TU & Bendahara (Pengelola Data & Keuangan)",
+        "org": "SMKS Taruna Bhakti Malang",
+        "period_loc": "Malang | Juli 2025 – Juli 2026",
+        "bullets": [
+          "<li><b>Validasi Data Instansi 100%:</b> Memverifikasi dan menyinkronkan data sekolah pada portal Dapodik, Datadik, e-Ijazah, dan ANBK dengan tingkat validitas 100%.</li>",
+          "<li><b>Rekap Nilai &amp; Keuangan:</b> Menggabungkan rekapitulasi penilaian ujian siswa dan pembukuan dana BOS-PIP menjadi laporan terpusat bebas duplikasi.</li>",
+          "<li><b>Ketuntasan Data Transisi:</b> Merapikan 100% arsip dan data operasional saat masa transisi pengurus baru tepat waktu tanpa dokumen serah terima.</li>"
+        ]
+      },
+      {
+        "role": "Pengelola Basis Data & Migrasi Sistem",
+        "org": "Ar-Rohmah Putri Islamic Boarding School",
+        "period_loc": "Malang | Juni 2021 – Januari 2025",
+        "bullets": [
+          "<li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data (9.312 santri lama, 2.005 pegawai, 800 pendaftar) dari SQL/Excel dengan 0% data hilang.</li>",
+          "<li><b>Alur Data Satu Arah:</b> Berkoordinasi dengan tim pengembang, Keuangan, dan Humas untuk menyatukan alur data PPDB dan menghapus duplikat lintas unit.</li>",
+          "<li><b>Otomasi Format Virtual Account:</b> Menyusun otomatisasi format penomoran Virtual Account yang sama dengan nomor VA manual bank untuk menekan kesalahan pencocokan.</li>"
+        ]
+      }
+    ],
+    "proyek_judul": "Proyek Pendukung",
+    "proyek_pendukung": "<b>Pipeline ETL &amp; Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).",
+    "surat_bullets": [
+      "<li><b>Migrasi ETL 12.117 Data &amp; MySQL 3NF:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>",
+      "<li><b>Dashboard KPI &amp; Rekonsiliasi Excel:</b> Mengolah 60 log transaksi lintas sumber menjadi 55 data valid (91,7%) dan merekonsiliasi realisasi Rp 742.600.000 memakai SUMIFS, COUNTIFS, VLOOKUP, dan Pivot Table.</li>",
+      "<li><b>Validitas Portal &amp; Pelaporan Terpusat:</b> Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.</li>"
+    ],
+    "surat_p3_template": "Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "email_bullets": [
+      "Membersihkan dan memigrasikan 12.117 data lintas sumber dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang.",
+      "Menyusun workbook 5 tab Dashboard KPI Excel untuk mengolah 60 log transaksi (91,7% valid) dan merekonsiliasi realisasi Rp 742.600.000."
+    ]
+  },
+  "TRACK-C": {
+    "headline_suffix": "Jaringan MikroTik, Perawatan PC & Sistem Data Instansi",
+    "portfolio_link": "https://misbahudin98.github.io/",
+    "github_snippet": "",
+    "bidang_track": "sistem informasi, jaringan MikroTik 60+ pengguna, dan dukungan IT operasional",
+    "satu_bukti_metrik": "pengelolaan jaringan 300-400 Mbps untuk 60+ pengguna dan validitas data Dapodik 100%",
+    "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang sistem informasi dan dukungan IT operasional, termasuk pengelolaan jaringan MikroTik 300-400 Mbps untuk 60+ pengguna, LAN printer sharing terpusat, perawatan PC spesifikasi rendah, dan pemeliharaan validitas data portal dinas 100%.",
+    "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
+    "skills": [
+      {
+        "category": "Jaringan & Infrastruktur",
+        "template": "{{JD_KW_1_3}}, MikroTik hEX RB750Gr3 (QoS Simple Queue, Firewall), bandwidth 300-400 Mbps untuk 60+ pengguna, LAN Printer Sharing."
+      },
+      {
+        "category": "Hardware, OS & Support",
+        "template": "Perawatan dan tuning PC spesifikasi rendah (Intel Celeron RAM 4GB), troubleshooting software/hardware, backup data berkala, pendampingan staf."
+      },
+      {
+        "category": "Sistem Data & Web Dasar",
+        "template": "Dapodik, Datadik, e-Ijazah, ANBK, MySQL dasar, Microsoft Excel, dan pemeliharaan aplikasi operasional harian."
+      }
+    ],
+    "experience": [
+      {
+        "role": "Systems & IT Infrastructure Engineer",
+        "org": "Freelance",
+        "period_loc": "Remote / Malang | September 2026 – Sekarang",
+        "bullets": [
+          "<li><b>Optimasi Server Hemat Biaya:</b> Mengatasi kendala batas 25 koneksi MySQL (Error 1040) pada shared hosting hingga rata-rata waktu respons stabil di ~65ms.</li>",
+          "<li><b>Keamanan Sesi &amp; Backup:</b> Menerapkan pembatasan sesi aktif maksimal 3 perangkat dan manajemen penyimpanan berkala agar sistem operasional kantor berjalan stabil.</li>"
+        ]
+      },
+      {
+        "role": "TU & Bendahara (IT Support & Operasional Sekolah)",
+        "org": "SMKS Taruna Bhakti Malang",
+        "period_loc": "Malang | Juli 2025 – Juli 2026",
+        "bullets": [
+          "<li><b>Rekayasa QoS MikroTik:</b> Mengatur uplink 300-400 Mbps via MikroTik hEX RB750Gr3 (Simple Queue) untuk menjaga kestabilan koneksi 60+ pengguna aktif.</li>",
+          "<li><b>Hardware &amp; LAN Printer Sharing:</b> Merawat PC Intel Celeron RAM 4GB dan membangun LAN printer sharing terpusat yang menghemat biaya beli printer 100%.</li>",
+          "<li><b>Validasi Portal &amp; Asesmen:</b> Menjaga validitas data 100% pada Dapodik, Datadik, e-Ijazah, sekaligus menyukseskan pelaksanaan ANBK, Sulinjar, dan TKA tanpa kendala.</li>"
+        ]
+      },
+      {
+        "role": "Back End & IT Project Coordinator",
+        "org": "Ar-Rohmah Putri Islamic Boarding School",
+        "period_loc": "Malang | Juni 2021 – Januari 2025",
+        "bullets": [
+          "<li><b>Koordinasi Proyek 3 Kampus:</b> Memimpin penyelesaian aplikasi PPDB (3+2 bulan) dan sistem Santri/Pegawai (6 bulan) untuk lebih dari 10.000 pengguna lintas 3 kampus.</li>",
+          "<li><b>Migrasi 12.117 Data:</b> Memigrasikan dan membersihkan 12.117 data dari SQL/Excel lama ke sistem baru dengan 0% data hilang.</li>",
+          "<li><b>Sosialisasi TU &amp; Otomasi:</b> Mensosialisasikan aplikasi Santri ke TU tiap unit dan memasang notifikasi WhatsApp/Email otomatis untuk mengurangi beban kerja admin.</li>"
+        ]
+      }
+    ],
+    "proyek_judul": "Proyek Pendukung",
+    "proyek_pendukung": "<b>Job Application Tracker &amp; Infrastruktur Pendukung:</b> Membangun aplikasi pencatatan kerja berbasis HTML5, Tailwind CSS, PHP 8 JSON API, dan PowerShell auditor dengan alur kerja terstruktur serta mode demo publik aman (https://misbahudin98.github.io/tracker/).",
+    "surat_bullets": [
+      "<li><b>Jaringan &amp; Printer Sharing:</b> Menata bandwidth MikroTik 300-400 Mbps untuk 60+ pengguna di SMKS Taruna Bhakti Malang dan membangun LAN printer sharing yang menghemat 100% biaya printer baru.</li>",
+      "<li><b>Perawatan PC &amp; Portal Dinas:</b> Merawat PC spesifikasi rendah, menjaga validitas data Dapodik dan ANBK 100%, dan mendampingi staf non-IT selama 3,5 tahun.</li>"
+    ],
+    "surat_p3_template": "Saya terbiasa menangani kendala teknis dengan cepat, berkomunikasi jelas dengan pengguna non-IT, mematuhi SOP perawatan perangkat, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "email_bullets": [
+      "Mengatur QoS jaringan MikroTik 300-400 Mbps untuk 60+ pengguna dan membangun LAN printer sharing yang menghemat 100% biaya printer baru.",
+      "Merawat perangkat keras PC operasional, menjaga validitas data Dapodik dan ANBK 100%, dan mendampingi staf non-IT."
+    ]
+  },
+  "TRACK-D": {
+    "headline_suffix": "Laravel 13, Svelte 5, MySQL (3NF) & PHPUnit",
+    "portfolio_link": "https://misbahudin98.github.io/",
+    "github_snippet": " | <span>GitHub: https://github.com/misbahudin98</span>",
+    "bidang_track": "pengembangan sistem web Laravel, basis data MySQL, dan antarmuka JavaScript",
+    "satu_bukti_metrik": "rilis sistem untuk >10.000 pengguna, migrasi 12.117 data tanpa hilang, dan 250+ pengujian PHPUnit",
+    "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun membangun dan memelihara sistem web serta basis data (PHP/Laravel, MySQL 3NF, JavaScript/Svelte 5). Terbiasa memigrasikan 12.117 data dengan 0% data hilang, melayani lebih dari 10.000 pengguna, menjaga kestabilan server kuota terbatas, dan menulis 250+ pengujian otomatis PHPUnit.",
+    "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
+    "skills": [
+      {
+        "category": "Backend & Pengujian",
+        "template": "{{JD_KW_1_3}}, PHP 8.3/8.4, Laravel 13 (Sanctum, Passport OAuth 2.0), RESTful API, 6-Role RBAC, PHPUnit (250+ tests)."
+      },
+      {
+        "category": "Frontend & UI",
+        "template": "Svelte 5 Runes ($state, $derived, $props), JavaScript (ES6+), Tailwind CSS v4, HTML5 semantik, WCAG 2.2 AA, GSAP 3.12."
+      },
+      {
+        "category": "Database & Infrastruktur",
+        "template": "MySQL (Normalisasi 3NF, Optimasi Query, Mitigasi Error 1040 kuota 25 koneksi), ETL 12.117 data, SESSION_DRIVER=file NVMe, Git/Vite."
+      }
+    ],
+    "experience": [
+      {
+        "role": "Full Stack Developer & Systems Engineer",
+        "org": "Freelance",
+        "period_loc": "Remote / Malang | September 2026 – Sekarang",
+        "bullets": [
+          "<li><b>SIM Notaris &amp; PPAT:</b> Membangun aplikasi Laravel 13 dan Svelte 5 dengan 6 peran RBAC, register berkas otomatis, arsip fisik, dan pencatatan kas-escrow ber-NTPN.</li>",
+          "<li><b>SIM-PQTM Modul LTQ:</b> Mengembangkan manajemen halaqah, jurnal tahfidz 4 sesi atomik, ujian tasmi' 1-30 juz, dan portal wali dengan akses per halaqah.</li>",
+          "<li><b>PHPUnit &amp; Stabilitas Server:</b> Menulis 121 tests (1.148 assertions) di SIM Notaris (250+ lintas proyek) dan mengatasi Error 1040 MySQL hingga respons stabil ~65ms.</li>"
+        ]
+      },
+      {
+        "role": "IT Support & Operasional Sekolah (TU & Bendahara)",
+        "org": "SMKS Taruna Bhakti Malang",
+        "period_loc": "Malang | Juli 2025 – Juli 2026",
+        "bullets": [
+          "<li><b>QoS MikroTik &amp; LAN:</b> Mengatur bandwidth 300-400 Mbps untuk 60+ pengguna via MikroTik Simple Queue dan membangun LAN printer sharing terpusat.</li>",
+          "<li><b>Integritas Data &amp; Sistem:</b> Menjaga validitas data 100% pada portal dinas (Dapodik, Datadik, e-Ijazah, ANBK) dan merawat perangkat keras operasional sekolah.</li>"
+        ]
+      },
+      {
+        "role": "Back End Developer & Technical Project Manager",
+        "org": "Ar-Rohmah Putri Islamic Boarding School",
+        "period_loc": "Malang | Juni 2021 – Januari 2025",
+        "bullets": [
+          "<li><b>Backend &gt;10.000 Pengguna:</b> Membangun SIM PPDB, Santri, dan Pegawai memakai Laravel Passport (OAuth 2.0), MySQL (3NF), serta WA/Email Gateway untuk meringankan beban admin.</li>",
+          "<li><b>ETL 12.117 Data:</b> Memigrasikan 12.117 data santri dan pegawai dari SQL/Excel lama ke MySQL baru dengan 0% data hilang.</li>",
+          "<li><b>Kepemimpinan Proyek &amp; VA:</b> Memimpin rilis aplikasi Santri/Pegawai (6 bulan) dan PPDB (3+2 bulan), menjaga alur satu arah antarunit, dan menyusun format VA otomatis.</li>"
+        ]
+      }
+    ],
+    "proyek_judul": "Proyek Pendukung",
+    "proyek_pendukung": "<b>SIM Notaris &amp; PPAT dan Job Application Tracker:</b> Mengembangkan sistem produksi Laravel 13 dan Svelte 5 (121 PHPUnit tests / 1.148 assertions, cetak A4, ekspor CSV aman) serta web tracker open-source PHP 8 JSON API dan PowerShell auditor (https://misbahudin98.github.io/).",
+    "surat_bullets": [
+      "<li><b>Arsitektur Laravel &amp; Svelte 5:</b> Merancang RESTful API Laravel (Sanctum/OAuth 2.0), antarmuka Svelte 5, dan basis data MySQL (3NF) yang melayani lebih dari 10.000 pengguna.</li>",
+      "<li><b>Integritas Data &amp; Pengujian:</b> Memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.</li>"
+    ],
+    "surat_p3_template": "Saya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung, sedangkan portofolio serta repositori tersedia di https://misbahudin98.github.io/ dan https://github.com/misbahudin98.",
+    "email_bullets": [
+      "Membangun sistem informasi PPDB, Santri, dan Pegawai berbasis Laravel dan MySQL (3NF) untuk >10.000 pengguna, termasuk migrasi 12.117 data tanpa selisih.",
+      "Mengembangkan aplikasi produksi Laravel 13 dan Svelte 5 yang tervalidasi 250+ pengujian otomatis PHPUnit."
+    ]
+  }
+}

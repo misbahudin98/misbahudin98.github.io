@@ -28,7 +28,7 @@ Sebelum menulis satu kata pun, pilih **tepat 1 jalur (`TRACK`)** sesuai jabatan 
 | Track | Target Jabatan / Bidang | Fokus Wajib & Kata Kunci Inti | Larangan Penonjolan |
 | :--- | :--- | :--- | :--- |
 | **`TRACK-A`** | Admin, Operasional, Keuangan, Staff Produksi, Kasir, Gudang | Microsoft Excel, Pembukuan Kas, Pengarsipan Fisik/Digital, SOP, Ketelitian Data & Tenggat | **Dilarang** menonjolkan Laravel, Svelte, OAuth 2.0, PHPUnit, atau Little's Law |
-| **`TRACK-B`** | Data Entry, Data Analyst, Database, Admin Monitoring, Rekonsiliasi | ETL 12.117 Data (0% data loss), MySQL (3NF), Excel (`SUMIFS`, `COUNTIFS`, `VLOOKUP`, `Pivot`), Validasi 100%, Rekonsiliasi | Jangan menonjolkan CSS/GSAP atau perbaikan hardware PC |
+| **`TRACK-B`** | Data Analyst, Business Intelligence (BI), Reporting Analyst, Data Entry, Database, Admin Monitoring, Rekonsiliasi | Dashboard KPI Excel (Star Schema 5-Tab, Rp 742.600.000, 91,7% valid), ETL 12.117 Data (0% data loss), MySQL (3NF), SQL, Validasi 100%, Business Intelligence & Statistika Terapan | Jangan menonjolkan CSS/GSAP atau perbaikan hardware PC |
 | **`TRACK-C`** | IT Support, Staf IT, Operator Sekolah, Jaringan | MikroTik QoS (300–400 Mbps, 60+ user), Perawatan PC Celeron 4GB, LAN Printer Sharing, Dapodik/e-Ijazah/ANBK 100% | Jangan menonjolkan detail akuntansi escrow pajak atau UI/GSAP |
 | **`TRACK-D`** | Full Stack, Backend, Programmer, Web, Systems Engineer | Laravel 13 Sanctum/Passport, Svelte 5 Runes, MySQL 3NF, 250+ PHPUnit Tests (121 tests / 1.148 assertions), Optimasi Error 1040 (`L <= 0.16`), SIM Notaris & PPAT, SIM-PQTM | Jangan menonjolkan tugas kasir/produksi non-teknis |
 
@@ -66,7 +66,7 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 1. **Kapan Dibuat:** HANYA dibuat jika diminta pengguna atau disyaratkan pada lowongan.
 2. **Kunci CSS & Slot Terstruktur (Value-First / Problem-Proof-Fit, 130–230 Kata):**
    - Gunakan **Kerangka #2** (atau **Kerangka #3** bila digabung dengan CV) dengan **Modern Executive Letterhead** (`border-left: 3px solid #1E3A8A`, `padding:1.5cm 2cm`, `10.2pt`, `line-height:1.38`, `font-variant-numeric:tabular-nums`).
-   - **Alamat Tujuan:** Gunakan `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` (dilarang `Kepada Yth.`) dan kota penempatan (tanpa `di Tempat` bila kota sudah jelas).
+   - **Alamat Tujuan & Sanitasi Lokasi/Penempatan:** Gunakan `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` (dilarang `Kepada Yth.`). Field `location` hanya boleh berisi kota/alamat wilayah (dilarang mengisi mode kerja seperti `"Kerja di lokasi"`, `"WFO"`, `"Hybrid"`, atau `"Tidak dicantumkan"`). Jika kota tidak diketahui, gunakan `"di Tempat"` di Surat Lamaran dan kosongkan baris kota di Email. Frasa penempatan pada P3 (`di {{KOTA_PENEMPATAN}}`) disanitasi otomatis oleh `compile-lamaran.ps1` (mis. menjadi `"di lokasi kerja yang ditetapkan"` atau `"secara remote"` bila `placement` hanya berisi mode kerja).
    - **P1 — Value-First Hook (25–40 kata):** Langsung sebut posisi target (`{{POSISI_EXACT_JD}}`), perusahaan (`{{PERUSAHAAN}}`), pengalaman 4+ tahun, dan 1 bukti metrik paling relevan (`{{SATU_BUKTI_METRIK_TRACK}}`), tanpa boilerplate pembuka *"Melalui surat ini..."* atau daftar gelar kampus panjang.
    - **Blok Bukti Relevan (2–3 JD-Mapped Proof Bullets, 12–22 kata/bullet):** Poin terukur dari Track Bank dengan bold lead-in yang selaras dengan `{{JD_KW_1..3}}` dan langsung menjawab `{{KEBUTUHAN_UTAMA_JD}}`.
    - **P3 — Operational Fit & Flight-Risk Shield (30–45 kata):** Kepatuhan SOP, ketelitian kerja, kesiapan jadwal/penempatan di `{{KOTA_PENEMPATAN}}`, dan kalimat lampiran ringkas (`CV dan berkas pendukung`).
@@ -83,7 +83,7 @@ Seluruh pesan singkat **WAJIB dibuka dengan Value-Hook** (Jabatan + pengalaman 4
 | Saluran | Batas Kata | Struktur Wajib | Salam & Penutup Baku |
 | :--- | :--- | :--- | :--- |
 | **`email`** | **110–160 kata** | Subjek presisi + *Executive Cover Note* (Value-First, 2 bullet bukti ringkas, kesiapan + 3 tautan vertikal) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` · `Dengan hormat,` · Tutup: `Hormat saya,\nMisbahudin, S.Tr.Kom.` |
-| **`whatsapp`** | **50–80 kata** | **Tepat 3 paragraf pendek** (*mobile-first*, Value-Hook di P2 tanpa boilerplate gelar, `WA-MODE-1/2/3`) + `{{LINK_PORTOFOLIO_TRACK}}` | Buka: `{{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.` · Tutup: `Terima kasih atas waktu dan perhatian Bapak/Ibu.` |
+| **`whatsapp`** | **50–80 kata** | **Tepat 3 paragraf pendek** (*mobile-first*, Value-Hook di P2 tanpa boilerplate gelar, `WA-MODE-1/2/3`; bila Email + WA keduanya ada -> wajib `WA-MODE-2` konfirmasi email) + `{{LINK_PORTOFOLIO_TRACK}}` | Buka: `{{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.` · Tutup: `Terima kasih atas waktu dan perhatian Bapak/Ibu.` |
 | **`glints`** | **55–85 kata** | **Tepat 3 paragraf pendek** (sapaan lintas waktu, *recruiter pitch*, `{{LINK_PORTOFOLIO_TRACK}}`) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},` *(HARAM "Halo Kak" & "Selamat pagi/siang")* · Tutup kesiapan wawancara |
 | **`linkedin`** | **45–75 kata** | **2–3 paragraf padat** (nada *peer-to-peer executive*, dampak + `{{LINK_PORTOFOLIO_TRACK}}`) | Buka: `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}},` · Tutup ringkas sopan |
 | **`other`** | **35–55 kata** | **Tepat 1 paragraf padat** (*elevator pitch* siap tempel) + `{{LINK_PORTOFOLIO_TRACK}}` | Ringkas langsung inti relevansi & tautan portofolio |
@@ -93,7 +93,7 @@ Seluruh pesan singkat **WAJIB dibuka dengan Value-Hook** (Jabatan + pengalaman 4
 
 ## 6. INVARIANT 6 — 13 BINARY PRE-FLIGHT GATES (WAJIB PASS)
 
-Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 12 gerbang ini wajib **PASS**:
+Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 13 gerbang ini wajib **PASS** (khusus model ringan/Hydrogen-Low, ekstrak dulu 8 variabel atomik lalu salin verbatim dari Bank Fakta Track tanpa memparafrase):
 1. `[ ]` Output dokumen hanya `.html` di `assets/cv/src/` (0 perintah/file `.pdf` atau `.docx`).
 2. `[ ]` Urutan pengalaman kerja CV tepat `September 2026 -> Juli 2025 -> Juni 2021` dengan 8 bullet total (`2-3-3` untuk Track A/B/C; `3-2-3` untuk Track D).
 3. `[ ]` Nol sapaan kasual & kata lisan (`Halo Kak, Kak, Min, pakai, lewat, kalau, HP, ya Bu/Pak, beres, ketemu, cek ulang, yg, dgn, utk, tdk`).
@@ -107,3 +107,5 @@ Sebelum menyerahkan hasil pada model High, Medium, maupun Low, seluruh 12 gerban
 11. `[ ]` Nol placeholder tertinggal (`{{...}}` / `[...]`), minimal **4 angka metrik** di CV, dan setiap bullet CV <= **32 kata** (ideal 15–26 kata).
 12. `[ ]` Nol klise pasif HRD (`bertanggung jawab atas/untuk`, `pekerja keras`, `berdedikasi tinggi`, `mampu bekerja di bawah tekanan`) serta nol pembuka *"Perkenalkan, nama saya..."* pada WA/Glints/LinkedIn.
 13. `[ ]` **Zero AI Fingerprints:** Nol em-dash (`—`), nol frasa bocoran prompt/jargon AI/birokratis usang (`tanpa placeholder`, `Enterprise Vault`, `Little's Law`, `CWE-1236`, `berproteksi BOLA`, `guna`, `terbukti mengeksekusi`, `rekam jejak`, `menyelaraskan`, `komprehensif`, `holistik`, `berkontribusi maksimal`, `antusias`, `sinergi`, `Besar harapan saya`, `Kepada Yth.`, `Melalui surat ini, saya mengajukan/bermaksud`, `secara efektif dan efisien`, `dalam rangka`), maksimal 1 pasang kurung per kalimat, Email bukan salinan Surat Lamaran, dan batas kata `"serta"` (`<= 4` di CV, `<= 2` di Surat, `<= 1` di Chat).
+14. `[ ]` **`WA-AGGREGATOR-GUARD` & `DUAL-CHANNEL-WA-GUARD`:** Nomor WA yang tertera di footer akun repost/portal loker (seperti `@lokermalang_`, `(admin)`) BUKAN kontak HRD perusahaan -> wajib `WA-MODE-3` dengan `target_whatsapp: ""`. Jika `target_email` dan `target_whatsapp` keduanya tersedia, wajib `WA-MODE-2` (konfirmasi pengiriman email tanpa klaim lampiran PDF di WA).
+15. `[ ]` **Cross-Model Deterministic Pipeline:** Input poster gambar wajib diperiksa lewat `inspect-poster.ps1` (OCR footer 2x upscale) dan hasil HTML + 5 pesan JSON wajib dikompilasi melalui `compile-lamaran.ps1` (yang otomatis menjalankan sanitasi lokasi/penempatan dan `Dual-Channel Guard`) agar output identik di semua model (termasuk Hydrogen Low dan Gemini Flash 3.8).

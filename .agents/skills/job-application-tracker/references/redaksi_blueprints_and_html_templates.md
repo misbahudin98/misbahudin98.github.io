@@ -260,11 +260,12 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
     - `<li><b>Kesesuaian JD ({{JD_KW_1_3}}):</b> Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.</li>`
   - **P3 (Flight-Risk Shield):** `Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
-### B. `TRACK-B` (Data Entry / Data Analyst / Database / Admin Monitoring / Rekonsiliasi)
-- **Headline Suffix:** `MySQL (3NF), Microsoft Excel & Rekonsiliasi Data`
-- **Slot `{{BIDANG_TRACK}}` (Surat & Pesan, bebas kurung):** `pengelolaan basis data MySQL, pembersihan data, dan rekonsiliasi Microsoft Excel`
-- **Slot `{{SATU_BUKTI_METRIK_TRACK}}` (untuk P1 & Chat):** `migrasi 12.117 data dengan 0% data hilang dan validitas laporan 100%`
+### B. `TRACK-B` (Data Analyst / Business Intelligence (BI) / Reporting / Database / Data Entry / Rekonsiliasi)
+- **Headline Suffix:** `Data & Business Intelligence | MySQL (3NF), ETL & Dashboard KPI Excel`
+- **Slot `{{BIDANG_TRACK}}` (Surat & Pesan, bebas kurung):** `pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel`
+- **Slot `{{SATU_BUKTI_METRIK_TRACK}}` (untuk P1 & Chat):** `migrasi ETL 12.117 data (0% hilang), rekonsiliasi Rp 742.600.000, dan validitas laporan 100%`
 - **Ringkasan (56 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun dalam pengelolaan basis data MySQL (3NF), pembersihan data, dan rekonsiliasi laporan. Terbiasa memigrasikan 12.117 data dengan 0% data hilang, menjaga validitas data instansi 100%, dan menyusun analisis Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).`
+- **Pendidikan Sorotan `TRACK-B` (Opsional pada CV):** `IPK 3.32 / 4.00 | Sistem Manajemen Basisdata (A), Business Intelligence (B+), Statistika Terapan (B+) | PKL PT. DELIV TEHNOLOGI INDORAYA (Nilai A)`
 - **3 Keahlian Utama:**
   - `Database & ETL Data`: `{{JD_KW_1_3}}, MySQL (Normalisasi 3NF, Optimasi Query), Pembersihan & Migrasi Data ETL (12.117+ rekaman, 0% data hilang).`
   - `Microsoft Excel Lanjutan`: `SUMIFS, COUNTIFS, COUNTIF, VLOOKUP, PROPER/TRIM, Pivot Table, Data Validation, Conditional Formatting, Audit Trail.`
@@ -284,8 +285,9 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
 - **Proyek Pendukung:** `<b>Pipeline ETL & Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).`
 - **Slot Surat Lamaran `{{BUKTI_BULLET_SURAT}}` & P3 (`TRACK-B`):**
   - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
-    - `<li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>`
-    - `<li><b>Validitas &amp; Excel Lanjutan:</b> Menjaga validitas data instansi 100% dan menyusun rekap analisis memakai rumus Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).</li>`
+    - `<li><b>Migrasi ETL 12.117 Data &amp; MySQL 3NF:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>`
+    - `<li><b>Dashboard KPI &amp; Rekonsiliasi Excel:</b> Mengolah 60 log transaksi lintas sumber menjadi 55 data valid (91,7%) dan merekonsiliasi realisasi Rp 742.600.000 memakai SUMIFS, COUNTIFS, VLOOKUP, dan Pivot Table.</li>`
+    - `<li><b>Validitas Portal &amp; Pelaporan Terpusat:</b> Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.</li>`
   - **P3:** `Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
 ### C. `TRACK-C` (IT Support / Staf IT / Operator Sekolah / Jaringan)
@@ -382,25 +384,25 @@ Misbahudin, S.Tr.Kom.
 > **Tabel Keputusan Cepat (Hydrogen-Low Safe — Pilih Tepat 1 Mode):**
 > | Ciri pada Poster / Tautan | Mode | Aksi pada Pesan WA |
 > | :--- | :---: | :--- |
-> | WA tercantum di kotak *"Cara Melamar / Kirim CV / HRD"* | **`WA-MODE-1`** | Pakai **Varian A (Kirim Berkas 1 PDF)**. Jika Email juga tercantum, tambahkan kalimat sudah kirim via email sebagai arsip. |
-> | WA bertanda *"Info / More Info / CS / Admin / Narahubung"* sedangkan lamaran resmi via Email/Portal | **`WA-MODE-2`** | Pakai **Varian B (Konfirmasi Sopan Tanpa File)**. **DILARANG** melampirkan atau menawarkan kirim berkas di WA. |
+> | WA tercantum di kotak *"Cara Melamar / Kirim CV / HRD"* **TANPA** Email | **`WA-MODE-1`** | Pakai **Varian A (Kirim Berkas 1 PDF)** tanpa klaim arsip email. |
+> | **Email & WA keduanya ada** (meski sama-sama di kotak cara melamar), ATAU WA bertanda *"Info / CS / Admin / Narahubung"* | **`WA-MODE-2`** | Pakai **Varian B (Konfirmasi Pengiriman Email/Portal Tanpa File)**. **DILARANG** melampirkan atau mengklaim kirim berkas PDF di WA. |
 > | Tidak ada nomor WA di poster | **`WA-MODE-3`** | Isi `target_whatsapp: ""` dan pakai **Varian B** sebagai draf cadangan. |
 
-- **`WA-MODE-1` (Varian A — WA = Jalur Melamar Resmi / HRD):**
+- **`WA-MODE-1` (Varian A — WA = Jalur Melamar Resmi Tanpa Email):**
 ```text
 {{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.
 
 Saya Misbahudin dari Kabupaten Malang, melamar posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} dengan bekal 4+ tahun pengalaman {{BIDANG_TRACK}} dan capaian {{SATU_BUKTI_METRIK_TRACK}}.
 
-Bersama pesan ini saya kirimkan 1 PDF gabungan lamaran (sudah dikirim juga via email sebagai arsip) serta portofolio di {{LINK_PORTOFOLIO_TRACK}}. Saya siap mengikuti seleksi sesuai jadwal. Terima kasih.
+Bersama pesan ini saya kirimkan 1 PDF gabungan lamaran serta portofolio di {{LINK_PORTOFOLIO_TRACK}}. Saya siap mengikuti seleksi sesuai jadwal. Terima kasih.
 ```
-- **`WA-MODE-2` & `WA-MODE-3` (Varian B — WA = Info / CS / Konfirmasi Tanpa File):**
+- **`WA-MODE-2` & `WA-MODE-3` (Varian B — Dual-Channel Email+WA / Info / CS / Konfirmasi Tanpa File):**
 ```text
 {{SAPAAN_WAKTU}} Bapak/Ibu {{NAMA_ATAU_TIM_REKRUTMEN}}, mohon maaf mengganggu waktunya.
 
-Saya Misbahudin dari Kabupaten Malang, telah mengirimkan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} melalui {{EMAIL_ATAU_PORTAL}} dengan bekal 4+ tahun pengalaman {{BIDANG_TRACK}}.
+Saya Misbahudin dari Kabupaten Malang, telah mengirimkan berkas lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} melalui {{EMAIL_ATAU_PORTAL}} dengan bekal 4+ tahun pengalaman {{BIDANG_TRACK}}.
 
-Saya izin mengonfirmasi pengiriman berkas tersebut agar dapat diteruskan ke tim rekrutmen, dengan portofolio pendukung di {{LINK_PORTOFOLIO_TRACK}}. Terima kasih atas waktu dan bantuannya.
+Melalui pesan ini, saya izin mengonfirmasi pengiriman berkas tersebut. Portofolio pendukung tersedia di {{LINK_PORTOFOLIO_TRACK}}. Terima kasih atas waktu dan perhatian Bapak/Ibu.
 ```
 
 ### 3. `glints` (55–85 kata, tepat 3 paragraf, maks 1 `"serta"`, TANPA "Halo Kak" & TANPA "Selamat pagi/siang")
@@ -435,56 +437,49 @@ Saya Misbahudin, pelamar posisi {{POSISI_EXACT_JD}} pada {{TANGGAL_KIRIM}} denga
 
 ---
 
-## 5. MASTER PROMPT `@lamaran` v2.0 SIAP SALIN (HYDROGEN-LOW SAFE)
+## 5. MASTER PROMPT `@lamaran` v3.0 (CROSS-MODEL DETERMINISTIC PIPELINE: PRO / HYDROGEN LOW / GEMINI FLASH 3.8 SAFE)
 
-Gunakan prompt ringkas ini saat melamar lowongan baru agar model ringan maupun besar menghasilkan output identik, bebas jejak AI, berbeda antar-saluran, dan lolos `audit-redaksi.ps1`:
+Gunakan prompt ringkas ini saat melamar lowongan baru agar model apa pun (**Pro**, **Hydrogen Low**, maupun **Gemini Flash 3.8**) menghasilkan output **100% identik**, bebas luput membaca teks pojok gambar, bebas jejak AI, dan otomatis lulus `audit-redaksi.ps1`:
 
 ```xml
 @lamaran
 <role>
-Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, Value-First, bebas jejak AI).
+Career Application Slot Extractor & Deterministic Compiler Runner.
 </role>
 
-<ssot_files>
-- Profil Kandidat: docs/cv_memory_ssot.md
-- Blueprint & Kerangka HTML #3: .agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md
-- Tracker JSON: tracker/applications.json
-- Routing Tautan Portofolio Wajib:
-  * TRACK-A (Admin/Excel) & TRACK-B (Data) -> https://misbahudin98.github.io/#studi-kasus-excel
-  * TRACK-C (IT Support) & TRACK-D (Developer) -> https://misbahudin98.github.io/
-</ssot_files>
+<ssot_tools>
+- Poster OCR Inspector: .agents/skills/job-application-tracker/scripts/inspect-poster.ps1
+- Deterministic Compiler: .agents/skills/job-application-tracker/scripts/compile-lamaran.ps1
+- Track Facts SSoT: .agents/skills/job-application-tracker/references/track_banks.json
+- Auditor: .agents/skills/job-application-tracker/scripts/audit-redaksi.ps1
+</ssot_tools>
 
 <job_input>
 [Tempel URL lowongan / path gambar poster / teks lowongan di sini]
 </job_input>
 
-<execution_steps>
-1. BACA SUMBER DULU: Ekstrak perusahaan, POSISI_EXACT_JD, kota penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD (JD_KW_1..3), dan KEBUTUHAN_UTAMA_JD. Jika URL gagal dibuka/terblokir login, BERHENTI dan minta teks/gambar (DILARANG mengarang).
-2. PILIH 1 TRACK & ROUTING: Pilih tepat 1 Track (TRACK-A..D) dan pasang {{LINK_PORTOFOLIO_TRACK}} sesuai tabel routing di <ssot_files>. Terapkan kalibrasi 4+ tahun pengalaman relevan + durasi spesifik peran + Anti-Overqualified / Flight-Risk Shield (khusus TRACK-A: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih; pakai label Proyek Lepas / By-Request untuk Freelance).
-3. BUAT 1 FILE HTML GABUNGAN A4 di assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html dengan MENYALIN PERSIS Kerangka #3 dari blueprint:
-   - Halaman 1: Surat Lamaran (Executive Letterhead + Value-First P1 + 2-3 bullet bukti + SOP/Flight-Risk P3 + ../../ttd_cropped.png).
-   - Pisahkan dengan .page-break.
-   - Halaman 2: CV ATS 1 halaman (8 bullet Google XYZ pola 2-3-3 atau 3-2-3, TANPA tanda tangan).
-   - Jangan generate PDF/DOCX otomatis.
-4. SUSUN 5 PESAN BERBEDA SALURAN (ANTI COPY-PASTE) & SIMPAN KE tracker/applications.json (ANTI-DUPLIKAT):
-   - Cek tracker/applications.json dulu: jika perusahaan + posisi sudah ada, perbarui entri tersebut (jangan buat ID ganda); jika belum ada, tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) tanpa menghapus entri lama.
-   - Isi created_at (YYYY-MM-DD), primary_channel, benefits (array), keywords (array), required_docs (array), target_whatsapp_name (jika ada nama kontak), scheduled_at (opsional).
-   - email: 110-160 kata, executive cover note (JANGAN salin isi Surat Lamaran), sapaan "Yth." + "Dengan hormat,".
-   - whatsapp: 50-80 kata, 3 paragraf mobile-first, awali {{SAPAAN_WAKTU}}, pilih WA-MODE-1 (WA=HRD/Cara Melamar -> kirim 1 PDF) vs WA-MODE-2 (WA=Info/CS -> konfirmasi TANPA file) vs WA-MODE-3 (tanpa WA -> target_whatsapp: "").
-   - glints: 55-85 kata, sapaan "Yth. Bapak/Ibu Tim Rekrutmen <Perusahaan>," (HARAM "Halo Kak" / "Selamat pagi/siang").
-   - linkedin: 45-75 kata, peer-to-peer impact; other: 35-55 kata, 1 paragraf elevator pitch.
-</execution_steps>
+<step_1_inspect_input>
+Jika input berupa gambar poster, WAJIB jalankan dahulu di PowerShell:
+powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/inspect-poster.ps1" -ImagePath "<PATH_GAMBAR>"
+Gunakan hasil JSON (`full_text`, `footer_text`, `detected_emails`, `detected_phones_body`, `wa_aggregator_warning`, `recommended_wa_mode`).
+Jika `wa_aggregator_warning == true`, nomor di footer adalah admin portal loker (BUKAN HRD) -> WAJIB `wa_mode: "WA-MODE-3"` dan `target_whatsapp: ""`.
+</step_1_inspect_input>
 
-<anti_ai_rules>
-- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai sapaan kasual ("Halo Kak", "Min") di saluran mana pun.
-- DILARANG: em-dash ("—"), "Kepada Yth.", "Melalui surat ini, saya mengajukan/bermaksud", "secara efektif dan efisien", "dalam rangka", "di era", "berkomitmen penuh untuk memberikan", "Besar harapan saya", "passionate", "synergy", "antusias", "sinergi", "guna", "rekam jejak", "menyelaraskan", "komprehensif", atau nada minder.
-- Maksimal 1 pasang tanda kurung per kalimat pada Surat Lamaran, Email, dan Chat.
-- Batas kata "serta": <= 4 di CV, <= 2 di Surat Lamaran, <= 2 di Email, <= 1 di WA/Glints/LinkedIn/Other.
-</anti_ai_rules>
+<step_2_extract_atomic_json>
+Ekstrak HANYA JSON slot atomik (dilarang menulis HTML atau pesan panjang secara manual):
+- `company`, `position`, `location` (hanya kota/area wilayah, JANGAN isi `"Kerja di lokasi"` atau `"WFO"`), `placement` (area kerja/mode kerja seperti `WFO Malang`), `source`, `target_email`, `target_whatsapp`, `target_whatsapp_name`, `primary_channel`
+- `track` (IF-THEN: Data/BI/SQL/ETL/Monitoring -> TRACK-B | Programmer/Developer/Laravel -> TRACK-D | IT Support/MikroTik -> TRACK-C | Admin/Keuangan/Kasir/Produksi -> TRACK-A)
+- `wa_mode` (IF `target_email != ""` AND `target_whatsapp != ""` -> WAJIB `WA-MODE-2` | ELSE IF `target_whatsapp == ""` -> `WA-MODE-3` | ELSE `WA-MODE-1` / `WA-MODE-2`)
+- `jd_keywords` (array 3 hard-skill/kualifikasi utama dari lowongan)
+- `jd_core_need` (1 frasa 4-8 kata kebutuhan inti lowongan)
+- `salary_range`, `work_days`, `work_hours`, `benefits` (array), `required_docs` (array), `filename_rule`, `qualifications_note`
+</step_2_extract_atomic_json>
 
-<verification>
-1. Jalankan wajib hingga STATUS: PASS:
-   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html" -DocType combined -JsonPath "tracker/applications.json" -AppId "APP-XXX"
-2. Tampilkan ringkasan ID (APP-XXX), 3 kata kunci JD, serta redaksi Email, WA, dan Chat Glints siap salin.
-</verification>
+<step_3_compile_and_verify>
+1. Simpan JSON slot sementara atau kirim langsung via `-SpecJson` ke `compile-lamaran.ps1`:
+   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/compile-lamaran.ps1" -SpecPath "<TEMP_SPEC_JSON>" -DocType combined
+   (Skrip otomatis membangun HTML A4 dari `track_banks.json`, menyusun 5 pesan unik tanpa copy-paste, memperbarui `tracker/applications.json` tanpa duplikasi, dan menjalankan `audit-redaksi.ps1` hingga STATUS: PASS).
+2. Hapus file spec sementara jika dibuat di scratch/temp.
+3. Tampilkan ringkasan ID (`APP-XXX`), `track`, `wa_mode`, 3 `jd_keywords`, path HTML, serta redaksi Email, WA, dan Glints dari `tracker/applications.json`.
+</step_3_compile_and_verify>
 ```

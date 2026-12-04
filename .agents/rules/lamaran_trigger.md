@@ -27,9 +27,19 @@ Ketika pengguna menyertakan tag `@lamaran` atau `@apply` (atau meminta pencatata
    - **Larangan Generate PDF/DOCX Otomatis:** Dilarang meng-generate `.pdf`/`.docx`, menjalankan headless browser cetak PDF, atau menggabung PDF secara otomatis. Pengguna mencetak `.html` ke PDF sendiri melalui browser (`Ctrl+P`).
    - Wajib jalankan verifikasi `powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "..."` sebelum selesai.
 
-5. **Klasifikasi Peran Nomor WhatsApp (Deterministik / Hydrogen-Low Safe)**:
+5. **Klasifikasi Peran Nomor WhatsApp & Sanitasi Lokasi (Deterministik / Hydrogen-Low Safe):**
    - Sebelum menyusun `messages.whatsapp`, wajib klasifikasikan nomor WA pada poster/tautan ke tepat 1 mode:
-     - **`WA-MODE-1` (WA = Jalur Melamar Resmi / HRD / Rekrutmen):** Nomor WA tertera di bagian *"Cara Melamar / Kirim CV / HRD"*. Gunakan template **Kirim Berkas (1 PDF gabungan)**; jika Email juga tercantum di kotak yang sama, tambahkan kalimat *"Saya juga telah mengirimkan berkas melalui email sebagai arsip."*
-     - **`WA-MODE-2` (WA = Bagian Informasi / CS / Admin Umum / Narahubung Non-HRD):** Jalur lamaran resmi adalah Email/Portal, sedangkan WA bertanda *"Info / More Info / CS / Hubungi"*. **DILARANG** menulis *"bersama pesan ini saya kirimkan berkas"*; gunakan template **Konfirmasi Sopan Tanpa File** (mohon izin diteruskan ke bagian rekrutmen).
+     - **`WA-MODE-1` (WA = Jalur Melamar Resmi Tanpa Email):** Nomor WA tertera di bagian *"Cara Melamar / Kirim CV / HRD"* dan **tidak ada `target_email`**. Gunakan template **Kirim Berkas (1 PDF gabungan)**.
+     - **`WA-MODE-2` (Dual-Channel Email + WA, atau WA Info/CS/Admin):** Wajib digunakan apabila **`target_email` dan `target_whatsapp` keduanya tersedia** (termasuk bila keduanya tercantum di kotak cara melamar), atau bila WA bertanda *"Info / More Info / CS / Hubungi"*. **DILARANG** menulis *"bersama pesan ini saya kirimkan berkas"*; gunakan template **Konfirmasi Pengiriman Email** tanpa lampiran PDF.
      - **`WA-MODE-3` (Tidak Ada Nomor WA di Poster):** Kosongkan `target_whatsapp: ""` (dilarang mengarang nomor) dan isi `messages.whatsapp` dengan draf cadangan konfirmasi singkat.
+     - **`WA-AGGREGATOR-GUARD` (Wajib untuk Poster Media Sosial):** Nomor WA yang terletak di footer akun repost/portal loker (mis. `@lokermalang_`, `(admin)`, `info loker`) BUKAN kontak HRD perusahaan. Wajib klasifikasikan sebagai `WA-MODE-3` (`target_whatsapp: ""`).
    - Jika poster mencantumkan nama narahubung WA (mis. `Ibu Siti` / `Bapak Andi`), simpan di `target_whatsapp_name` dan sapa langsung namanya pada baris pertama WA.
+   - **Sanitasi `location` & `placement`:** Pisahkan mode kerja (`WFO`, `Hybrid`, `Remote`, `Kerja di lokasi`) dari nama kota/area. Jika kota tidak dicantumkan di lowongan, biarkan `location` kosong/isi kota yang jelas saja (jangan memasukkan `"Kerja di lokasi"` ke `location`), dan `compile-lamaran.ps1` akan memformat alamat Surat Lamaran (`di Tempat` jika kosong) serta frasa penempatan P3 secara aman.
+
+6. **Pipeline Deterministik Lintas Model (Pro / Hydrogen Low / Gemini Flash 3.8 Safe):**
+   - Jika input berupa **gambar poster lowongan**, wajib jalankan terlebih dahulu:
+     `powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/inspect-poster.ps1" -ImagePath "<PATH_GAMBAR>"`
+     untuk membaca teks kecil di zona footer bawah dan mendeteksi `wa_aggregator_warning`.
+   - Ekstrak slot atomik JSON lalu kompilasi dokumen HTML & entri `tracker/applications.json` secara deterministik via:
+     `powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/compile-lamaran.ps1" -SpecPath "<PATH_SPEC_JSON>"`
+     (jangan menulis HTML manual agar hasil 100% identik di semua model).

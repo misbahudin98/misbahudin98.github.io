@@ -106,7 +106,7 @@ Keahlian khusus rekayasa prompt tingkat *enterprise* dan tata kelola sistem kece
 
 #### C. `job-application-tracker` ([Baca Dokumentasi Lengkap](.agents/skills/job-application-tracker/SKILL.md))
 Keahlian khusus untuk mengolah lowongan kerja dari awal sampai berkas **HTML siap cetak A4** dan pesan HRD seragam berstandar internasional (*Harvard FAS*, *TheLadders 7.4s*, *Google XYZ*, *Cultivated Culture Value-First*, *EYD V*, & *Zero AI Fingerprints*) tercatat rapi di website tracker.
-* **Ekstraksi Lengkap Info Lowongan:** Mencatat posisi, perusahaan, lokasi, jadwal kerja, kisaran gaji, **fasilitas/benefit yang didapat**, **alamat email tujuan**, **nomor WhatsApp** (`WA-MODE-1` HRD resmi vs `WA-MODE-2` Info/CS tanpa file vs `WA-MODE-3` tanpa WA, plus `target_whatsapp_name`), syarat berkas, dan format nama file.
+* **Ekstraksi Lengkap Info Lowongan (Poster & Teks):** Membaca teks poster termasuk zona footer via `inspect-poster.ps1` (`WA-AGGREGATOR-GUARD`), mencatat posisi, perusahaan, lokasi & penempatan (dipisahkan otomatis dari mode kerja WFO/Remote oleh `compile-lamaran.ps1`), jadwal kerja, kisaran gaji, **fasilitas/benefit**, **alamat email tujuan**, dan **nomor WhatsApp** (`WA-MODE-1` khusus WA tanpa Email; **`WA-MODE-2` otomatis jika Email & WA keduanya ada** atau WA berupa Info/CS; `WA-MODE-3` tanpa WA, plus `target_whatsapp_name`).
 * **Pesan Humanis Berbeda Saluran (Anti Copy-Paste, `TRACK-A`..`TRACK-D`):** Menyusun draf terpisah yang alami, bebas jejak AI, dan berbeda struktur antar saluran: **Email** (*executive cover note* 110–160 kata, sapaan lintas waktu `Yth.`), **WhatsApp** (50–80 kata *mobile-first* dengan `{{SAPAAN_WAKTU}}` otomatis), **Glints** (55–85 kata lintas waktu), **LinkedIn** (45–75 kata *peer-to-peer*), **Sumber Lain** (35–55 kata *elevator pitch*), dan **Follow-Up H+5/H+7**.
 * **Pembuatan Dokumen HTML Siap Cetak (HTML-Only, Zero PDF):**
   - Menggunakan **Executive Letterhead** modern (`Segoe UI` / `Calibri`, aksen Navy `#1E3A8A`, `tabular-nums`) pada **Kerangka #1 (CV)**, **Kerangka #2 (Surat Lamaran Value-First + 2–3 Proof Bullets)**, atau **Kerangka #3 (Gabungan 2 Halaman A4 dengan `.page-break`)** di [`redaksi_blueprints_and_html_templates.md`](.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md).
@@ -115,8 +115,15 @@ Keahlian khusus untuk mengolah lowongan kerja dari awal sampai berkas **HTML sia
 * **Pencatatan JSON & Dasbor Web Interaktif ([`tracker/index.html`](tracker/index.html)):**
   - Semua lamaran tersimpan dengan nomor ID berurutan (`APP-001`, `APP-002`, dst.) di [`tracker/applications.json`](tracker/applications.json).
   - Dilengkapi **API PHP lokal** ([`tracker/api.php`](tracker/api.php)), fitur **Tambah / Edit / Hapus Manual**, penjadwalan (`scheduled_at` + `.ics`), **Export / Import JSON**, serta tombol kirim 1-klik ke **WhatsApp (`Kirim WA`)**, **Outlook Web**, **Aplikasi Outlook Laptop (`App Outlook`)**, dan **Gmail**.
-* **Helper Tool:**
+* **Helper Tools:**
   ```powershell
+  # 1. Baca teks poster & deteksi nomor admin loker di footer
+  powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/inspect-poster.ps1" -ImagePath "<PATH_GAMBAR>"
+
+  # 2. Kompilasi deterministik HTML A4 + 5 pesan JSON + auto-audit
+  powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/compile-lamaran.ps1" -SpecPath "<PATH_SPEC_JSON>" -DocType combined
+
+  # 3. Audit redaksi HTML & JSON secara terpisah
   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/CV_Template_Admin_Misbahudin.html" -JsonPath "tracker/applications.json"
   ```
 
@@ -193,7 +200,7 @@ AI otomatis akan membaca dan merangkum:
 ##### Langkah 2 — AI Membuatkan Pesan Humanis Tiap Platform & Menyimpan ke JSON
 AI otomatis menulis pesan yang bahasanya luwes dan manusiawi (berbeda antara satu platform dengan platform lain agar tidak terlihat *copy-paste* robot):
 - **Email:** Lengkap dengan *Subject* dan *Body* yang sopan dan profesional.
-- **WhatsApp:** Bahasa ringkas dan sopan. Jika yang tersedia hanya kontak bagian informasi (sementara lamaran resmi lewat email), AI menyesuaikan pesannya untuk menanyakan/konfirmasi pengiriman berkas tanpa memaksa mengirim file di WA.
+- **WhatsApp:** Bahasa ringkas dan sopan. Ketika **Email dan WhatsApp keduanya tersedia** (atau WA merupakan kontak bagian informasi/CS), pesan WA otomatis memakai mode konfirmasi pengiriman email (`WA-MODE-2`) tanpa mengirim ulang atau mengklaim lampiran file PDF di WA.
 - **Glints / LinkedIn / Sumber Lain:** Draf catatan lamaran singkat yang relevan dengan platform masing-masing.
 
 Semua data tadi langsung dicatat oleh AI ke file [`tracker/applications.json`](tracker/applications.json) dengan ID unik otomatis (misalnya **`APP-001`**, **`APP-002`**, dst.).
@@ -250,61 +257,64 @@ Semua hasil rekapan di atas bisa langsung Anda lihat, ubah, dan kirim melalui ha
   "Buatkan surat lamaran kerja untuk posisi Admin"
   ```
 
-#### D. Template Prompt Lamaran v2.0 Aman Model Ringan (Hydrogen Low / Hemat Token)
+#### D. Katalog Template Siap Pakai (CV, Surat Lamaran, Gabungan & Chat Offline)
 
-Gunakan template terstruktur ini saat mengeksekusi lamaran kerja pada model ringan (*low-reasoning* seperti **Hydrogen Low**) maupun model besar agar hasilnya **100% seragam, bebas jejak AI, berbeda antar-saluran, berstandar HRD internasional, dan lolos `audit-redaksi.ps1`**:
+Seluruh template mengikuti standar **Harvard FAS**, **TheLadders 7.4s**, **Google XYZ**, **Cultivated Culture Value-First**, **EYD V**, dan **Zero AI Fingerprints** (HTML-only siap cetak A4 + TTD otomatis di Surat Lamaran):
+
+| Jalur / Posisi | CV HTML (1 Halaman A4) | Surat Lamaran HTML (+TTD) | Gabungan 2 Halaman A4 | Template Chat Offline (`tracker/index.html`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Data & Business Intelligence (`TRACK-B`)** | [`CV_Template_Data_BI_Misbahudin.html`](assets/cv/src/CV_Template_Data_BI_Misbahudin.html) | [`Surat_Lamaran_Template_Data_BI_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Data_BI_Misbahudin.html) | [`Lamaran_Gabungan_Template_Data_BI_Misbahudin.html`](assets/cv/src/Lamaran_Gabungan_Template_Data_BI_Misbahudin.html) | Tab **`Data / BI`** (7 saluran: Email, WA, Glints, LinkedIn, Portal, Follow-Up H+5, Surat) |
+| **Admin & Operasional (`TRACK-A`)** | [`CV_Template_Admin_Misbahudin.html`](assets/cv/src/CV_Template_Admin_Misbahudin.html) | [`Surat_Lamaran_Template_Admin_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Admin_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Admin (Anti-Overqualified)`** (7 saluran + tombol Buka CV HTML) |
+| **Programmer / Full Stack (`TRACK-D`)** | [`CV_Template_Programmer_Misbahudin.html`](assets/cv/src/CV_Template_Programmer_Misbahudin.html) | [`Surat_Lamaran_Template_Programmer_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Programmer_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Programmer`** (7 saluran + cetak Surat Lamaran Executive Letterhead) |
+
+#### E. Master Prompt `@lamaran` v3.0 Aman Model Ringan (Cross-Model Deterministic Pipeline: Pro / Hydrogen Low / Gemini Flash 3.8 Safe)
+
+Gunakan template terstruktur ini saat mengeksekusi lamaran kerja pada model ringan (*low-reasoning* seperti **Hydrogen Low** dan **Gemini Flash 3.8**) maupun model besar agar hasilnya **100% identik, bebas luput membaca teks footer poster, bebas kebocoran lokasi, aman dual-channel Email+WA, bebas jejak AI, dan otomatis lolos `audit-redaksi.ps1`**:
 
 ```xml
 @lamaran
 <role>
-Senior Career Strategist & ATS Copywriter (EYD V baku-hangat, Value-First, bebas jejak AI).
+Career Application Slot Extractor & Deterministic Compiler Runner.
 </role>
 
-<ssot_files>
-- Profil Kandidat: docs/cv_memory_ssot.md
-- Blueprint & Kerangka HTML #3: .agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md
-- Tracker JSON: tracker/applications.json
-- Routing Tautan Portofolio Wajib:
-  * TRACK-A (Admin/Excel) & TRACK-B (Data) -> https://misbahudin98.github.io/#studi-kasus-excel
-  * TRACK-C (IT Support) & TRACK-D (Developer) -> https://misbahudin98.github.io/
-</ssot_files>
+<ssot_tools>
+- Poster OCR Inspector: .agents/skills/job-application-tracker/scripts/inspect-poster.ps1
+- Deterministic Compiler: .agents/skills/job-application-tracker/scripts/compile-lamaran.ps1
+- Track Facts SSoT: .agents/skills/job-application-tracker/references/track_banks.json
+- Auditor: .agents/skills/job-application-tracker/scripts/audit-redaksi.ps1
+</ssot_tools>
 
 <job_input>
 [Tempel URL lowongan / path gambar poster / teks lowongan di sini]
 </job_input>
 
-<execution_steps>
-1. BACA SUMBER DULU: Ekstrak perusahaan, POSISI_EXACT_JD, kota penempatan, jadwal kerja, gaji, benefit, kontak tujuan, 3 kata kunci JD (JD_KW_1..3), dan KEBUTUHAN_UTAMA_JD. Jika URL gagal dibuka/terblokir login, BERHENTI dan minta teks/gambar (DILARANG mengarang).
-2. PILIH 1 TRACK & ROUTING: Pilih tepat 1 Track (TRACK-A..D) dan pasang {{LINK_PORTOFOLIO_TRACK}} sesuai tabel routing di <ssot_files>. Terapkan kalibrasi 4+ tahun pengalaman relevan + durasi spesifik peran + Anti-Overqualified / Flight-Risk Shield (khusus TRACK-A: tonjolkan kecocokan kerja harian, ketelitian, dan komitmen penuh waktu jangka panjang tanpa jargon teknis berlebih; pakai label Proyek Lepas / By-Request untuk Freelance).
-3. BUAT 1 FILE HTML GABUNGAN A4 di assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html dengan MENYALIN PERSIS Kerangka #3 dari blueprint:
-   - Halaman 1: Surat Lamaran (Executive Letterhead + Value-First P1 + 2-3 bullet bukti + SOP/Flight-Risk P3 + ../../ttd_cropped.png).
-   - Pisahkan dengan .page-break.
-   - Halaman 2: CV ATS 1 halaman (8 bullet Google XYZ pola 2-3-3 atau 3-2-3, TANPA tanda tangan).
-   - Jangan generate PDF/DOCX otomatis.
-4. SUSUN 5 PESAN BERBEDA SALURAN (ANTI COPY-PASTE) & SIMPAN KE tracker/applications.json (ANTI-DUPLIKAT):
-   - Cek tracker/applications.json dulu: jika perusahaan + posisi sudah ada, perbarui entri tersebut (jangan buat ID ganda); jika belum ada, tambahkan 1 entri baru dengan ID berurutan berikutnya (APP-XXX) tanpa menghapus entri lama.
-   - Isi created_at (YYYY-MM-DD), primary_channel, benefits (array), keywords (array), required_docs (array), target_whatsapp_name (jika ada nama kontak), scheduled_at (opsional).
-   - email: 110-160 kata, executive cover note (JANGAN salin isi Surat Lamaran), sapaan "Yth." + "Dengan hormat,".
-   - whatsapp: 50-80 kata, 3 paragraf mobile-first, awali {{SAPAAN_WAKTU}}, pilih WA-MODE-1 (WA=HRD/Cara Melamar -> kirim 1 PDF) vs WA-MODE-2 (WA=Info/CS -> konfirmasi TANPA file) vs WA-MODE-3 (tanpa WA -> target_whatsapp: "").
-   - glints: 55-85 kata, sapaan "Yth. Bapak/Ibu Tim Rekrutmen <Perusahaan>," (HARAM "Halo Kak" / "Selamat pagi/siang").
-   - linkedin: 45-75 kata, peer-to-peer impact; other: 35-55 kata, 1 paragraf elevator pitch.
-</execution_steps>
+<step_1_inspect_input>
+Jika input berupa gambar poster, WAJIB jalankan dahulu di PowerShell:
+powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/inspect-poster.ps1" -ImagePath "<PATH_GAMBAR>"
+Gunakan hasil JSON (`full_text`, `footer_text`, `detected_emails`, `detected_phones_body`, `wa_aggregator_warning`, `recommended_wa_mode`).
+Jika `wa_aggregator_warning == true`, nomor di footer adalah admin portal loker (BUKAN HRD) -> WAJIB `wa_mode: "WA-MODE-3"` dan `target_whatsapp: ""`.
+</step_1_inspect_input>
 
-<anti_ai_rules>
-- DILARANG mengubah fakta di luar docs/cv_memory_ssot.md atau memakai sapaan kasual ("Halo Kak", "Min") di saluran mana pun.
-- DILARANG: em-dash ("—"), "Kepada Yth.", "Melalui surat ini, saya mengajukan/bermaksud", "secara efektif dan efisien", "dalam rangka", "di era", "berkomitmen penuh untuk memberikan", "Besar harapan saya", "passionate", "synergy", "antusias", "sinergi", "guna", "rekam jejak", "menyelaraskan", "komprehensif", atau nada minder.
-- Maksimal 1 pasang tanda kurung per kalimat pada Surat Lamaran, Email, dan Chat.
-- Batas kata "serta": <= 4 di CV, <= 2 di Surat Lamaran, <= 2 di Email, <= 1 di WA/Glints/LinkedIn/Other.
-</anti_ai_rules>
+<step_2_extract_atomic_json>
+Ekstrak HANYA JSON slot atomik (dilarang menulis HTML atau pesan panjang secara manual):
+- `company`, `position`, `location` (hanya kota/area wilayah, JANGAN isi `"Kerja di lokasi"` atau `"WFO"`), `placement` (area kerja/mode kerja seperti `WFO Malang`), `source`, `target_email`, `target_whatsapp`, `target_whatsapp_name`, `primary_channel`
+- `track` (IF-THEN: Data/BI/SQL/ETL/Monitoring -> TRACK-B | Programmer/Developer/Laravel -> TRACK-D | IT Support/MikroTik -> TRACK-C | Admin/Keuangan/Kasir/Produksi -> TRACK-A)
+- `wa_mode` (IF `target_email != ""` AND `target_whatsapp != ""` -> WAJIB `WA-MODE-2` | ELSE IF `target_whatsapp == ""` -> `WA-MODE-3` | ELSE `WA-MODE-1` / `WA-MODE-2`)
+- `jd_keywords` (array 3 hard-skill/kualifikasi utama dari lowongan)
+- `jd_core_need` (1 frasa 4-8 kata kebutuhan inti lowongan)
+- `salary_range`, `work_days`, `work_hours`, `benefits` (array), `required_docs` (array), `filename_rule`, `qualifications_note`
+</step_2_extract_atomic_json>
 
-<verification>
-1. Jalankan wajib hingga STATUS: PASS:
-   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/Lamaran_Gabungan_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html" -DocType combined -JsonPath "tracker/applications.json" -AppId "APP-XXX"
-2. Tampilkan ringkasan ID (APP-XXX), 3 kata kunci JD, serta redaksi Email, WA, dan Chat Glints siap salin.
-</verification>
+<step_3_compile_and_verify>
+1. Simpan JSON slot sementara atau kirim langsung via `-SpecPath` ke `compile-lamaran.ps1`:
+   powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/compile-lamaran.ps1" -SpecPath "<TEMP_SPEC_JSON>" -DocType combined
+   (Skrip otomatis menyaring lokasi/penempatan, mengunci `Dual-Channel WA Guard`, membangun HTML A4 dari `track_banks.json`, menyusun 5 pesan unik tanpa copy-paste, memperbarui `tracker/applications.json` tanpa duplikasi, dan menjalankan `audit-redaksi.ps1` hingga STATUS: PASS).
+2. Hapus file spec sementara jika dibuat di scratch/temp.
+3. Tampilkan ringkasan ID (`APP-XXX`), `track`, `wa_mode`, 3 `jd_keywords`, path HTML, serta redaksi Email, WA, dan Glints dari `tracker/applications.json`.
+</step_3_compile_and_verify>
 ```
 
-#### E. Scheduler Pengiriman Lamaran (Email Otomatis & WA Semi-Otomatis Aman)
+#### F. Scheduler Pengiriman Lamaran (Email Otomatis & WA Semi-Otomatis Aman)
 
 - **Di Dasbor Web ([`tracker/index.html`](tracker/index.html)):** Anda dapat mengisi kolom **`Jadwal Kirim`** (tersedia tombol cepat **`Besok 08.30`**). Dasbor akan menampilkan *badge* jadwal, *banner* pengingat saat jatuh tempo, serta tombol **`.ics` (Kalender)** untuk pengingat di Google Calendar / Outlook. Khusus **WhatsApp**, pengiriman tetap 1-klik semi-otomatis agar nomor WA pribadi 100% aman dari risiko blokir/ToS WhatsApp.
 - **Auto-Send Email SMTP Lokal ([`tracker/send_scheduled_email.py`](tracker/send_scheduled_email.py)):**
@@ -354,6 +364,9 @@ misbahudin-portfolio/
 │       │   ├── SKILL.md
 │       │   ├── references/application_schema_and_tones.md
 │       │   ├── references/redaksi_blueprints_and_html_templates.md
+│       │   ├── references/track_banks.json
+│       │   ├── scripts/inspect-poster.ps1
+│       │   ├── scripts/compile-lamaran.ps1
 │       │   └── scripts/audit-redaksi.ps1
 │       ├── portfolio-architect/             # Keahlian Desain & Kualitas Portofolio
 │       │   ├── SKILL.md
@@ -369,6 +382,14 @@ misbahudin-portfolio/
 ├── assets/                                  # Aset Gambar, Foto, TTD & Dokumen CV
 │   ├── ttd_cropped.png                      # Tanda tangan transparan otomatis untuk Surat Lamaran
 │   └── cv/                                  # Hasil CV, Surat Lamaran, & berkas - tanpa sensitif.pdf
+│       └── src/                             # Template & dokumen HTML siap cetak A4
+│           ├── CV_Template_Data_BI_Misbahudin.html
+│           ├── Surat_Lamaran_Template_Data_BI_Misbahudin.html
+│           ├── Lamaran_Gabungan_Template_Data_BI_Misbahudin.html
+│           ├── CV_Template_Admin_Misbahudin.html
+│           ├── Surat_Lamaran_Template_Admin_Misbahudin.html
+│           ├── CV_Template_Programmer_Misbahudin.html
+│           └── Surat_Lamaran_Template_Programmer_Misbahudin.html
 ├── tracker/                                 # Website Dasbor Pencatatan & Pengiriman Lamaran Kerja
 │   ├── index.html                           # Halaman Interaktif CRUD, Filter, Jadwal & 1-Klik Kirim WA/Email
 │   ├── api.php                              # Backend PHP penyimpan otomatis ke applications.json
@@ -400,8 +421,9 @@ powershell -ExecutionPolicy Bypass -File ".agents/skills/prompt-architect/script
 # 2. Audit Kualitas Halaman Portofolio (ATS, GSAP, & DOM Check)
 powershell -ExecutionPolicy Bypass -File ".agents/skills/portfolio-architect/scripts/audit-portfolio.ps1"
 
-# 3. Audit Redaksi Lamaran, Anti-AI & HTML-Only (CV/Surat/Gabungan + Tracker JSON)
-powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/CV_Template_Admin_Misbahudin.html" -JsonPath "tracker/applications.json"
+# 3. Audit Redaksi Lamaran, Anti-AI & HTML-Only (Template Data/BI, Admin & Tracker JSON)
+powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/Lamaran_Gabungan_Template_Data_BI_Misbahudin.html" -DocType combined -AllowTemplatePlaceholders
+powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/audit-redaksi.ps1" -HtmlPath "assets/cv/src/CV_Template_Admin_Misbahudin.html" -JsonPath "tracker/applications.json" -AllowTemplatePlaceholders
 ```
 
 ---
