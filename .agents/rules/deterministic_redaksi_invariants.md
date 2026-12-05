@@ -37,6 +37,8 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 1. `{{POSISI_EXACT_JD}}`: Nama jabatan persis seperti tertulis di lowongan (wajib masuk ke `.hl` CV, Perihal Surat, Subjek Email, dan kalimat pembuka Chat).
 2. `{{JD_KW_1}}`, `{{JD_KW_2}}`, `{{JD_KW_3}}`: 3 kata kunci hard-skill/tugas utama dari lowongan (sisipkan di posisi **paling kiri** `Keahlian Utama` dan secara organik di `Ringkasan Profesional`).
 3. `{{KEBUTUHAN_UTAMA_JD}}`: 1 frasa singkat (4–8 kata) tentang masalah/tugas harian inti yang dicari perusahaan (sisipkan ke Paragraf 2 Surat Lamaran & Email).
+4. **Filter Hard-Skill Otomatis:** Pada kategori keahlian teknis (`TRACK-B/C/D`), `compile-lamaran.ps1` otomatis menyaring kata sifat murni (`teliti`, `disiplin`, `kerja tim`) dari slot `{{JD_KW_1_3}}` agar tidak terlihat seperti *keyword stuffing*.
+5. **Kolokasi Alami & Konteks Perusahaan:** Pembuka Email memakai `email_hook` per track (menghindari kolokasi janggal seperti `"menjaga migrasi"`), dan mendukung slot opsional `company_context_hook` (10–18 kata konteks industri perusahaan).
 
 ---
 
@@ -64,7 +66,10 @@ Ekstrak tepat 4 slot atomik dari iklan/JD lowongan sebelum mengisi template:
 ## 4. INVARIANT 4 — CONTRACT LOCK: SURAT LAMARAN HTML (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD)
 
 1. **Kapan Dibuat:** HANYA dibuat jika diminta pengguna atau disyaratkan pada lowongan.
-2. **Kunci CSS & Slot Terstruktur (Value-First / Problem-Proof-Fit, 130–230 Kata):**
+2. **Mode Gaya Surat (`-LetterStyle auto|corporate|modern`):**
+   - **`corporate`** (otomatis jika nama instansi mengandung `PT/CV/RS/Yayasan/BUMN/Bank/Sekolah/Dinas/Universitas` atau `required_docs` memuat `Ijazah/Transkrip/KTP/SKCK`): memakai padding ringkas `1.2cm 1.85cm`, `9.6pt`, **Blok Identitas Diri sejajar titik dua (`.id-grid`: Nama, TTL, Pendidikan Setara S1, Domisili, Kontak — bebas NIK/SK)** + **2–3 Proof Bullets** + **Bullet Daftar Lampiran Dinamis (`.attach-list`)** dari `required_docs` (CV, Scan Ijazah Setara S1, Scan Transkrip IPK 3,32, Portofolio).
+   - **`modern`** (Startup/Tech/Agensi tanpa syarat berkas fisik): memakai **Modern Executive Letterhead** (`padding:1.5cm 2cm`, `10.2pt`) tanpa blok biodata berulang.
+3. **Kunci CSS & Slot Terstruktur (Value-First / Problem-Proof-Fit, 130–380 Kata):**
    - Gunakan **Kerangka #2** (atau **Kerangka #3** bila digabung dengan CV) dengan **Modern Executive Letterhead** (`border-left: 3px solid #1E3A8A`, `padding:1.5cm 2cm`, `10.2pt`, `line-height:1.38`, `font-variant-numeric:tabular-nums`).
    - **Alamat Tujuan & Sanitasi Lokasi/Penempatan:** Gunakan `Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}` (dilarang `Kepada Yth.`). Field `location` hanya boleh berisi kota/alamat wilayah (dilarang mengisi mode kerja seperti `"Kerja di lokasi"`, `"WFO"`, `"Hybrid"`, atau `"Tidak dicantumkan"`). Jika kota tidak diketahui, gunakan `"di Tempat"` di Surat Lamaran dan kosongkan baris kota di Email. Frasa penempatan pada P3 (`di {{KOTA_PENEMPATAN}}`) disanitasi otomatis oleh `compile-lamaran.ps1` (mis. menjadi `"di lokasi kerja yang ditetapkan"` atau `"secara remote"` bila `placement` hanya berisi mode kerja).
    - **P1 — Value-First Hook (25–40 kata):** Langsung sebut posisi target (`{{POSISI_EXACT_JD}}`), perusahaan (`{{PERUSAHAAN}}`), pengalaman 4+ tahun, dan 1 bukti metrik paling relevan (`{{SATU_BUKTI_METRIK_TRACK}}`), tanpa boilerplate pembuka *"Melalui surat ini..."* atau daftar gelar kampus panjang.

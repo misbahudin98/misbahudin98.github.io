@@ -4,17 +4,18 @@
     "portfolio_link": "https://misbahudin98.github.io/#studi-kasus-excel",
     "github_snippet": "",
     "bidang_track": "pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara",
-    "satu_bukti_metrik": "akurasi data Microsoft Excel 100% serta rekonsiliasi 12.117 data tanpa selisih",
+    "satu_bukti_metrik": "akurasi data Microsoft Excel 100% dan rekonsiliasi 12.117 data tanpa selisih",
+    "email_hook": "saya terbiasa menjaga akurasi data Microsoft Excel 100% dan menuntaskan rekonsiliasi 12.117 data tanpa selisih",
     "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara. Terbiasa menjaga akurasi data 100%, membersihkan 12.117 data tanpa selisih, dan menata arsip fisik maupun digital secara tertib menggunakan Microsoft Excel dengan komitmen bekerja penuh waktu sesuai SOP.",
     "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
     "skills": [
       {
-        "category": "Microsoft Office & Excel",
-        "template": "{{JD_KW_1_3}}, Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital."
+        "category": "Administrasi & Fokus Peran",
+        "template": "{{JD_KW_1_3}}, pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, pengarsipan fisik."
       },
       {
-        "category": "Administrasi & Pembukuan",
-        "template": "Pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, penomoran register berkas, pengarsipan fisik."
+        "category": "Microsoft Office & Excel",
+        "template": "Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital."
       },
       {
         "category": "Ketelitian & Kepatuhan SOP",
@@ -57,12 +58,22 @@
     "surat_bullets": [
       "<li><b>Pembukuan &amp; Dokumen:</b> Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.</li>",
       "<li><b>Rekonsiliasi &amp; Arsip:</b> Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.</li>",
-      "<li><b>Kesesuaian JD ({{JD_KW_1_3}}):</b> Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.</li>"
+      "<li><b>Ketelitian &amp; Kepatuhan SOP:</b> Terbiasa mengoperasikan Microsoft Office untuk pencatatan harian, memverifikasi kelengkapan dokumen, dan menyelesaikan tugas tepat waktu sesuai SOP.</li>"
+    ],
+    "surat_bullets_hr": [
+      "<li><b>Administrasi Kepegawaian:</b> Mengelola 2.005 data pegawai dan menertibkan formulir cuti serta kontrak kerja di Ar-Rohmah Putri IBS agar alur administrasi SDM berjalan tertib.</li>",
+      "<li><b>Tata Usaha &amp; Penggajian Dasar:</b> Mengelola administrasi operasional, pembukuan kas rutin, dan verifikasi kelengkapan dokumen di SMKS Taruna Bhakti Malang dengan akurasi data 100%.</li>",
+      "<li><b>Rekonsiliasi &amp; Kepatuhan SOP:</b> Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menjaga kerahasiaan serta kerapian arsip fisik maupun digital sesuai SOP.</li>"
     ],
     "surat_p3_template": "Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "surat_p3_corporate_template": "Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital.",
     "email_bullets": [
       "Mengelola pembukuan kas harian dan laporan dana operasional (BOS, PIP) di SMKS Taruna Bhakti Malang dengan akurasi data 100%.",
       "Menyelesaikan pembersihan dan rekonsiliasi 12.117 data di Ar-Rohmah Putri IBS dengan 0% selisih melalui Microsoft Excel dan basis data."
+    ],
+    "email_bullets_hr": [
+      "Mengelola 2.005 data pegawai serta menertibkan formulir cuti dan kontrak kerja di Ar-Rohmah Putri IBS dengan 0% selisih data.",
+      "Menangani administrasi Tata Usaha, verifikasi berkas, dan rekap data Microsoft Excel di SMKS Taruna Bhakti Malang dengan akurasi 100%."
     ]
   },
   "TRACK-B": {
@@ -71,6 +82,7 @@
     "github_snippet": "",
     "bidang_track": "pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel",
     "satu_bukti_metrik": "migrasi ETL 12.117 data (0% hilang), rekonsiliasi Rp 742.600.000, dan validitas laporan 100%",
+    "email_hook": "saya berpengalaman menuntaskan migrasi ETL 12.117 data (0% hilang), merekonsiliasi Rp 742.600.000, dan menjaga validitas laporan 100%",
     "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun dalam pengelolaan basis data MySQL (3NF), pembersihan data, dan rekonsiliasi laporan. Terbiasa memigrasikan 12.117 data dengan 0% data hilang, menjaga validitas data instansi 100%, dan menyusun analisis Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).",
     "pendidikan_note": "IPK 3.32 / 4.00 | Sistem Manajemen Basisdata (A), Business Intelligence (B+), Statistika Terapan (B+) | PKL PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
     "skills": [
@@ -126,6 +138,7 @@
       "<li><b>Validitas Portal &amp; Pelaporan Terpusat:</b> Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.</li>"
     ],
     "surat_p3_template": "Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "surat_p3_corporate_template": "Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}.",
     "email_bullets": [
       "Membersihkan dan memigrasikan 12.117 data lintas sumber dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang.",
       "Menyusun workbook 5 tab Dashboard KPI Excel untuk mengolah 60 log transaksi (91,7% valid) dan merekonsiliasi realisasi Rp 742.600.000."
@@ -137,6 +150,7 @@
     "github_snippet": "",
     "bidang_track": "sistem informasi, jaringan MikroTik 60+ pengguna, dan dukungan IT operasional",
     "satu_bukti_metrik": "pengelolaan jaringan 300-400 Mbps untuk 60+ pengguna dan validitas data Dapodik 100%",
+    "email_hook": "saya berpengalaman mengelola jaringan MikroTik 300-400 Mbps untuk 60+ pengguna dan menjaga validitas data Dapodik 100%",
     "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang sistem informasi dan dukungan IT operasional, termasuk pengelolaan jaringan MikroTik 300-400 Mbps untuk 60+ pengguna, LAN printer sharing terpusat, perawatan PC spesifikasi rendah, dan pemeliharaan validitas data portal dinas 100%.",
     "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
     "skills": [
@@ -191,6 +205,7 @@
       "<li><b>Perawatan PC &amp; Portal Dinas:</b> Merawat PC spesifikasi rendah, menjaga validitas data Dapodik dan ANBK 100%, dan mendampingi staf non-IT selama 3,5 tahun.</li>"
     ],
     "surat_p3_template": "Saya terbiasa menangani kendala teknis dengan cepat, berkomunikasi jelas dengan pengguna non-IT, mematuhi SOP perawatan perangkat, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.",
+    "surat_p3_corporate_template": "Saya terbiasa menangani kendala teknis dengan cepat, berkomunikasi jelas dengan pengguna non-IT, mematuhi SOP perawatan perangkat, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}.",
     "email_bullets": [
       "Mengatur QoS jaringan MikroTik 300-400 Mbps untuk 60+ pengguna dan membangun LAN printer sharing yang menghemat 100% biaya printer baru.",
       "Merawat perangkat keras PC operasional, menjaga validitas data Dapodik dan ANBK 100%, dan mendampingi staf non-IT."
@@ -202,6 +217,7 @@
     "github_snippet": " | <span>GitHub: https://github.com/misbahudin98</span>",
     "bidang_track": "pengembangan sistem web Laravel, basis data MySQL, dan antarmuka JavaScript",
     "satu_bukti_metrik": "rilis sistem untuk >10.000 pengguna, migrasi 12.117 data tanpa hilang, dan 250+ pengujian PHPUnit",
+    "email_hook": "saya berpengalaman merilis sistem untuk lebih dari 10.000 pengguna, memigrasikan 12.117 data tanpa hilang, dan menulis 250+ pengujian otomatis PHPUnit",
     "ringkasan": "Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun membangun dan memelihara sistem web serta basis data (PHP/Laravel, MySQL 3NF, JavaScript/Svelte 5). Terbiasa memigrasikan 12.117 data dengan 0% data hilang, melayani lebih dari 10.000 pengguna, menjaga kestabilan server kuota terbatas, dan menulis 250+ pengujian otomatis PHPUnit.",
     "pendidikan_note": "IPK 3.32 / 4.00 | PKL di PT. DELIV TEHNOLOGI INDORAYA (Nilai A)",
     "skills": [
@@ -256,6 +272,7 @@
       "<li><b>Integritas Data &amp; Pengujian:</b> Memigrasikan 12.117 data dengan 0% data hilang, mengatasi batas koneksi server (Error 1040, respons ~65ms), dan menulis 250+ pengujian otomatis PHPUnit.</li>"
     ],
     "surat_p3_template": "Saya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung, sedangkan portofolio serta repositori tersedia di https://misbahudin98.github.io/ dan https://github.com/misbahudin98.",
+    "surat_p3_corporate_template": "Saya terbiasa berkoordinasi dengan pengguna non-teknis agar aplikasi sesuai alur kerja nyata, menjaga kualitas kode siap produksi, dan siap bekerja penuh waktu di {{KOTA_PENEMPATAN}}.",
     "email_bullets": [
       "Membangun sistem informasi PPDB, Santri, dan Pegawai berbasis Laravel dan MySQL (3NF) untuk >10.000 pengguna, termasuk migrasi 12.117 data tanpa selisih.",
       "Mengembangkan aplikasi produksi Laravel 13 dan Svelte 5 yang tervalidasi 250+ pengujian otomatis PHPUnit."

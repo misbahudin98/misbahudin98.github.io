@@ -52,7 +52,7 @@ Ketika pengguna menyebut ID (`APP-001`, dll.) atau nama perusahaan:
 ## 4. WORKFLOW 3: GENERATE DOKUMEN HTML SIAP CETAK (HTML-ONLY, ZERO PDF)
 
 1. **Output Wajib `.html` Mandiri (Kompilasi Deterministik via `compile-lamaran.ps1`):**
-   - Susun JSON slot atomik lalu jalankan `scripts/compile-lamaran.ps1` (yang otomatis merender **CV HTML**, **Surat Lamaran HTML**, atau **HTML Gabungan 2 Halaman A4** dari `references/track_banks.json`, memperbarui `tracker/applications.json`, serta menjalankan `audit-redaksi.ps1`).
+   - Susun JSON slot atomik (opsional sertakan `company_context_hook` dan `letter_style: "auto"`) lalu jalankan `scripts/compile-lamaran.ps1` (yang otomatis mendeteksi gaya surat `corporate` untuk PT/RS/BUMN/Yayasan atau `modern` untuk startup, menyaring kata sifat dari skill teknis, merender **CV HTML**, **Surat Lamaran HTML**, atau **HTML Gabungan 2 Halaman A4** dari `references/track_banks.json`, memperbarui `tracker/applications.json`, serta menjalankan `audit-redaksi.ps1`).
    - **Tanda Tangan Khusus Surat Lamaran:** Wajib menyematkan `../../ttd_cropped.png` di atas `Misbahudin, S.Tr.Kom.` pada Surat Lamaran. Dilarang memasang tanda tangan pada CV.
 2. **Larangan Generate PDF/DOCX Otomatis:**
    - **DILARANG** mengonversi atau meng-generate file `.pdf`/`.docx`, menjalankan headless browser cetak PDF, atau menggabung PDF secara otomatis (kecuali pengguna secara eksplisit meminta `"cetakkan/buatkan PDF sekarang"`). Pengguna mencetak HTML ke PDF sendiri lewat browser (`Ctrl+P`).

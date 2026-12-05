@@ -6,18 +6,24 @@
 body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2937;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page-break{page-break-after:always;break-after:page}
 /* Halaman 1: Surat Lamaran */
-.cover-letter-page{padding:1.5cm 2cm;font-size:10.2pt;line-height:1.38}
-.lh{border-left:3px solid #1E3A8A;padding-left:10px;border-bottom:1px solid #CBD5E1;padding-bottom:8px;margin-bottom:14px}
+.cover-letter-page{padding:1.2cm 1.85cm;font-size:9.6pt;line-height:1.32}
+.lh{border-left:3px solid #1E3A8A;padding-left:10px;border-bottom:1px solid #CBD5E1;padding-bottom:7px;margin-bottom:10px}
 .lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}
 .lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}
 .lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}
-.cover-letter-page p{margin:0 0 9px;text-align:justify}
-.cover-letter-page .meta{color:#475569;font-size:9.5pt;margin-bottom:10px}
-.cover-letter-page .subj{color:#0F172A;font-weight:700;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:12px}
-.cover-letter-page ul{margin:4px 0 10px;padding-left:18px}
-.cover-letter-page li{text-align:left;margin-bottom:4px}
-.sig{margin-left:55%;margin-top:14px}
-.sig img{height:50px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
+.cover-letter-page p{margin:0 0 7px;text-align:justify}
+.cover-letter-page .meta{color:#475569;font-size:9.3pt;margin-bottom:7px}
+.cover-letter-page .subj{color:#0F172A;font-weight:700;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:9px}
+.cover-letter-page ul{margin:3px 0 7px;padding-left:18px}
+.cover-letter-page li{text-align:left;margin-bottom:3px}
+.id-grid{width:100%;border-collapse:collapse;margin:2px 0 8px 6px;font-size:9.3pt}
+.id-grid td{padding:1.5px 4px 1.5px 0;vertical-align:top;text-align:left}
+.id-grid td.lbl{width:142px;color:#334155;font-weight:600;white-space:nowrap}
+.id-grid td.sep{width:10px;text-align:center}
+.attach-list{margin:2px 0 8px;padding-left:18px;columns:2;column-gap:18px;font-size:9.3pt}
+.attach-list li{break-inside:avoid;margin-bottom:2px}
+.sig{margin-left:55%;margin-top:8px}
+.sig img{height:46px;width:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
 /* Halaman 2: CV ATS */
 .cv-page{padding:1.1cm 1.5cm;font-size:9.3pt;line-height:1.27}
 .cv-page .hd{border-left:3px solid #1E3A8A;padding-left:10px;margin-bottom:6px}
@@ -40,14 +46,28 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
   <p>Yth. Bapak/Ibu Tim Rekrutmen [Nama Perusahaan]<br>[Kota Perusahaan]</p>
   <p class="subj">Perihal: Lamaran [Nama Posisi] - Misbahudin, S.Tr.Kom.</p>
   <p>Dengan hormat,</p>
-  <p>Melihat kebutuhan posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info], saya mengajukan diri dengan bekal 4+ tahun pengalaman pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel dengan bukti migrasi ETL 12.117 data (0% hilang) dan validitas laporan 100%.</p>
+  <p>Saya mengajukan lamaran untuk posisi [Nama Posisi] di [Nama Perusahaan] melalui [Sumber Info]. Saya memiliki pengalaman 4+ tahun di bidang pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel dengan bukti migrasi ETL 12.117 data (0% hilang) dan validitas laporan 100%.</p>
+  <table class="id-grid" aria-label="Identitas Pelamar">
+    <tr><td class="lbl">Nama Lengkap</td><td class="sep">:</td><td>Misbahudin, S.Tr.Kom.</td></tr>
+    <tr><td class="lbl">Tempat, Tanggal Lahir</td><td class="sep">:</td><td>Malang, 04 Mei 1998</td></tr>
+    <tr><td class="lbl">Pendidikan Terakhir</td><td class="sep">:</td><td>D4 / Sarjana Terapan (Setara S1) Teknik Informatika, Politeknik Negeri Malang</td></tr>
+    <tr><td class="lbl">Domisili</td><td class="sep">:</td><td>Kab. Malang, Jawa Timur</td></tr>
+    <tr><td class="lbl">Kontak</td><td class="sep">:</td><td>+62 822-3282-8065 | misbah.udin@outlook.co.id</td></tr>
+  </table>
   <p>Berikut pengalaman kerja saya yang langsung relevan dengan kebutuhan [Kebutuhan Utama Lowongan]:</p>
   <ul>
     <li><b>Migrasi ETL 12.117 Data &amp; MySQL 3NF:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>
     <li><b>Dashboard KPI &amp; Rekonsiliasi Excel:</b> Mengolah 60 log transaksi lintas sumber menjadi 55 data valid (91,7%) dan merekonsiliasi realisasi Rp 742.600.000 memakai SUMIFS, COUNTIFS, VLOOKUP, dan Pivot Table.</li>
     <li><b>Validitas Portal &amp; Pelaporan Terpusat:</b> Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.</li>
   </ul>
-  <p>Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di [Kota Perusahaan]. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.</p>
+  <p>Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di [Kota Perusahaan].</p>
+  <p>Sebagai bahan pertimbangan, bersama surat ini saya lampirkan berkas persyaratan sebagai berikut:</p>
+  <ul class="attach-list">
+    <li>Daftar Riwayat Hidup (CV)</li>
+    <li>Scan Ijazah D4 / Sarjana Terapan (Setara S1)</li>
+    <li>Scan Transkrip Nilai (IPK 3,32 / 4,00)</li>
+    <li>Portofolio Kerja (https://misbahudin98.github.io/#studi-kasus-excel)</li>
+  </ul>
   <p>Terima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahapan tes teknis maupun wawancara sesuai jadwal yang ditentukan.</p>
   <div class="sig"><p style="margin-bottom:4px">Hormat saya,</p>
   <img src="../../ttd_cropped.png" alt="Tanda tangan Misbahudin">

@@ -87,9 +87,9 @@ ul{margin:2px 0 0;padding-left:15px}li{text-align:left;margin-bottom:1.5px}
 
 ---
 
-## 2. KERANGKA HTML TERKUNCI #2: SURAT LAMARAN (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD)
+## 2. KERANGKA HTML TERKUNCI #2: SURAT LAMARAN (1 HALAMAN A4 + TTD, EXECUTIVE LETTERHEAD: `modern` & `corporate`)
 
-Desain standar internasional (*Harvard FAS / Cultivated Culture / TheLadders 7.4s*): **Matching Letterhead Header** selaras dengan CV + **Value-First Opener** + **2–3 Scannable Proof Bullets** (menggantikan tembok paragraf yang membosankan). Simpan ke `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`.
+Desain standar internasional (*Harvard FAS / Cultivated Culture / TheLadders 7.4s*): **Matching Letterhead Header** selaras dengan CV + **Value-First Opener** + **2–3 Scannable Proof Bullets**. Khusus PT besar, RS, BUMN, Yayasan, dan instansi (`-LetterStyle corporate` atau deteksi otomatis), `compile-lamaran.ps1` otomatis menambahkan **Blok Identitas Diri sejajar titik dua (`.id-grid`)** bebas NIK/SK dan **Bullet Daftar Lampiran Dinamis (`.attach-list`)** dari `required_docs` (CV, Scan Ijazah D4/Setara S1, Scan Transkrip Nilai IPK 3,32, Portofolio) dengan padding ringkas `1.2cm 1.85cm` (`9.6pt`) agar tetap pas **1 halaman A4** (maks 380 kata). Simpan ke `assets/cv/src/Surat_Lamaran_<Posisi_PascalCase>_<Perusahaan_PascalCase>.html`.
 
 ```html
 <!DOCTYPE html>
@@ -181,7 +181,7 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
   <p>Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}<br>{{KOTA_PERUSAHAAN}}</p>
   <p class="subj">Perihal: Lamaran {{POSISI_EXACT_JD}} - Misbahudin, S.Tr.Kom.</p>
   <p>Dengan hormat,</p>
-  <p>Melihat kebutuhan posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} melalui {{SUMBER_INFO}}, saya mengajukan diri dengan bekal 4+ tahun pengalaman {{BIDANG_TRACK}} dan bukti nyata {{SATU_BUKTI_METRIK_TRACK}}.</p>
+  <p>Saya mengajukan lamaran untuk posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}}{{KLAUSA_SUMBER_OPSIONAL}}. Saya memiliki pengalaman 4+ tahun di bidang {{BIDANG_TRACK}}, dengan bukti kerja {{SATU_BUKTI_METRIK_TRACK}}.</p>
   <p>Berikut pengalaman kerja saya yang langsung relevan dengan kebutuhan {{KEBUTUHAN_UTAMA_JD}}:</p>
   <ul>
   {{BUKTI_BULLET_SURAT}}
@@ -234,11 +234,11 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
 ### A. `TRACK-A` (Admin / Operasional / Keuangan / Staff Produksi / Kasir / Gudang)
 - **Headline Suffix:** `Microsoft Excel, Pembukuan Kas & Pengarsipan`
 - **Slot `{{BIDANG_TRACK}}` (Surat & Pesan, bebas kurung):** `pengelolaan data dan administrasi operasional, termasuk 1 tahun sebagai Tata Usaha dan Bendahara`
-- **Slot `{{SATU_BUKTI_METRIK_TRACK}}` (untuk P1 & Chat):** `akurasi data Microsoft Excel 100% serta rekonsiliasi 12.117 data tanpa selisih`
+- **Slot `{{SATU_BUKTI_METRIK_TRACK}}` (untuk P1 & Chat):** `akurasi data Microsoft Excel 100% dan rekonsiliasi 12.117 data tanpa selisih`
 - **Ringkasan (63 kata):** `Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun di bidang pengelolaan data dan administrasi operasional, termasuk 1 tahun penuh sebagai Tata Usaha dan Bendahara. Terbiasa menjaga akurasi data 100%, membersihkan 12.117 data tanpa selisih, dan menata arsip fisik maupun digital secara tertib menggunakan Microsoft Excel dengan komitmen bekerja penuh waktu sesuai SOP.`
 - **3 Keahlian Utama:**
-  - `Microsoft Office & Excel`: `{{JD_KW_1_3}}, Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital.`
-  - `Administrasi & Pembukuan`: `Pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, penomoran register berkas, pengarsipan fisik.`
+  - `Administrasi & Fokus Peran`: `{{JD_KW_1_3}}, pencatatan kas masuk-keluar, penyusunan laporan rutin, pemeriksaan kelengkapan kuitansi, pengarsipan fisik.`
+  - `Microsoft Office & Excel`: `Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table, Data Validation), Microsoft Word, pengarsipan digital.`
   - `Ketelitian & Kepatuhan SOP`: `Entri dan verifikasi data massal, pembersihan data duplikat, rekonsiliasi selisih antarbagian, ketepatan tenggat kerja.`
 - **8 Bullet Pengalaman Kerja (Pola 2-3-3, Google XYZ, maks 26 kata, 0 `"serta"` berlebih):**
   - `#1 Penyusun Sistem Pencatatan & Administrasi Berkas (Proyek Lepas / By-Request)`:
@@ -257,7 +257,8 @@ body{margin:0;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,s
   - **Bullets (`{{BUKTI_BULLET_SURAT}}`):**
     - `<li><b>Pembukuan &amp; Dokumen:</b> Mengelola pembukuan kas rutin (BOS dan PIP) di SMKS Taruna Bhakti Malang, memeriksa kelengkapan berkas, dan menjaga akurasi data Microsoft Excel 100%.</li>`
     - `<li><b>Rekonsiliasi &amp; Arsip:</b> Menyelesaikan rekonsiliasi 12.117 data lintas bagian tanpa selisih dan menata penomoran arsip fisik maupun digital agar mudah ditelusuri.</li>`
-    - `<li><b>Kesesuaian JD ({{JD_KW_1_3}}):</b> Terbiasa mengoperasikan Microsoft Office secara teliti dan mengikuti instruksi kerja harian dengan ketepatan tenggat.</li>`
+    - `<li><b>Ketelitian &amp; Kepatuhan SOP:</b> Terbiasa mengoperasikan Microsoft Office untuk pencatatan harian, memverifikasi kelengkapan dokumen, dan menyelesaikan tugas tepat waktu sesuai SOP.</li>`
+    - *(Sub-varian HR/SDM otomatis di `compile-lamaran.ps1` menonjolkan 2.005 data pegawai, formulir cuti &amp; kontrak kerja, serta Tata Usaha.)*
   - **P3 (Flight-Risk Shield):** `Saya siap bekerja penuh waktu jangka panjang di {{KOTA_PENEMPATAN}}, terbiasa mengikuti prosedur operasional standar (SOP) dengan teliti, dan menjaga kerapian arsip fisik maupun digital. Sebagai bahan pertimbangan, saya lampirkan CV dan berkas pendukung.`
 
 ### B. `TRACK-B` (Data Analyst / Business Intelligence (BI) / Reporting / Database / Data Entry / Rekonsiliasi)
@@ -361,7 +362,7 @@ Yth. Bapak/Ibu Tim Rekrutmen {{PERUSAHAAN}}
 
 Dengan hormat,
 
-Melihat kebutuhan posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}} melalui {{SUMBER_INFO}}, saya mengajukan diri dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}} dan bukti nyata {{SATU_BUKTI_METRIK_TRACK}}.
+Bersama email ini, saya melamar posisi {{POSISI_EXACT_JD}} di {{PERUSAHAAN}}{{KLAUSA_SUMBER_OPSIONAL}}. Dengan pengalaman 4+ tahun di bidang {{BIDANG_TRACK}}, saya terbiasa menjaga {{SATU_BUKTI_METRIK_TRACK}}.
 
 Dua pengalaman yang paling relevan dengan {{KEBUTUHAN_UTAMA_JD}}:
 - {{EMAIL_BULLET_1}}
@@ -373,7 +374,7 @@ Portofolio: {{LINK_PORTOFOLIO_TRACK}}
 LinkedIn: https://www.linkedin.com/in/misbahudin98
 WhatsApp: +62 822-3282-8065
 
-Terima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahap tes maupun wawancara sesuai jadwal yang ditentukan.
+Terima kasih atas waktu dan pertimbangan Bapak/Ibu. Saya bersedia mengikuti proses seleksi maupun wawancara sesuai jadwal dari tim rekrutmen.
 
 Hormat saya,
 Misbahudin, S.Tr.Kom.
@@ -437,9 +438,9 @@ Saya Misbahudin, pelamar posisi {{POSISI_EXACT_JD}} pada {{TANGGAL_KIRIM}} denga
 
 ---
 
-## 5. MASTER PROMPT `@lamaran` v3.0 (CROSS-MODEL DETERMINISTIC PIPELINE: PRO / HYDROGEN LOW / GEMINI FLASH 3.8 SAFE)
+## 5. MASTER PROMPT `@lamaran` v3.1 (CROSS-MODEL DETERMINISTIC PIPELINE: PRO / HYDROGEN LOW / GEMINI FLASH 3.8 SAFE)
 
-Gunakan prompt ringkas ini saat melamar lowongan baru agar model apa pun (**Pro**, **Hydrogen Low**, maupun **Gemini Flash 3.8**) menghasilkan output **100% identik**, bebas luput membaca teks pojok gambar, bebas jejak AI, dan otomatis lulus `audit-redaksi.ps1`:
+Gunakan prompt ringkas ini saat melamar lowongan baru agar model apa pun (**Pro**, **Hydrogen Low**, maupun **Gemini Flash 3.8**) menghasilkan output **100% identik**, bebas luput membaca teks pojok gambar, bebas jejak AI, mendukung format Surat Lamaran `corporate` (PT/RS/BUMN/Yayasan) vs `modern` secara otomatis, dan otomatis lulus `audit-redaksi.ps1`:
 
 ```xml
 @lamaran
@@ -472,6 +473,8 @@ Ekstrak HANYA JSON slot atomik (dilarang menulis HTML atau pesan panjang secara 
 - `wa_mode` (IF `target_email != ""` AND `target_whatsapp != ""` -> WAJIB `WA-MODE-2` | ELSE IF `target_whatsapp == ""` -> `WA-MODE-3` | ELSE `WA-MODE-1` / `WA-MODE-2`)
 - `jd_keywords` (array 3 hard-skill/kualifikasi utama dari lowongan)
 - `jd_core_need` (1 frasa 4-8 kata kebutuhan inti lowongan)
+- `company_context_hook` (opsional, 1 frasa 8-16 kata konteks industri/operasional perusahaan; kosongkan jika tidak spesifik)
+- `letter_style` (`"auto"` default — otomatis `"corporate"` untuk PT/CV/RS/Yayasan/BUMN/Sekolah atau jika syarat memuat Ijazah/Transkrip; `"modern"` untuk startup/tech)
 - `salary_range`, `work_days`, `work_hours`, `benefits` (array), `required_docs` (array), `filename_rule`, `qualifications_note`
 </step_2_extract_atomic_json>
 

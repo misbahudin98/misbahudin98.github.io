@@ -44,7 +44,10 @@ function Test-ForbiddenLanguage {
         @{ Name = "Jejak AI / Bocoran Prompt (em-dash, tanpa placeholder, jargon AI, guna, rekam jejak)"; Pattern = "(?i)(\u2014|tanpa\s+placeholder|NO_PLACEHOLDER|Enterprise\s+Vault|Little'?s\s+Law|berproteksi\s+BOLA|CWE-1236|\bguna\b|terbukti\s+mengeksekusi|rekam\s+jejak|menyelaraskan|\bkomprehensif\b|\bholistik\b)" },
         @{ Name = "Frasa birokratis/AI template (secara efektif dan efisien/dalam rangka/di era/berkomitmen penuh/Melalui surat ini, saya mengajukan)"; Pattern = '(?i)(secara\s+efektif\s+dan\s+efisien|\bdalam\s+rangka\b|\bdi\s+era\b|berkomitmen\s+penuh\s+untuk\s+memberikan|melalui\s+surat\s+ini,?\s+saya\s+(?:mengajukan|bermaksud))' },
         @{ Name = "Jejak AI halus (sangat antusias/tidak diragukan lagi/solusi inovatif/sebagai individu yang)"; Pattern = '(?i)(sangat\s+antusias|tidak\s+diragukan\s+lagi|berkontribusi\s+secara\s+signifikan|solusi\s+inovatif|nilai\s+tambah\s+yang\s+signifikan|sebagai\s+individu\s+yang|memiliki\s+minat\s+yang\s+kuat|memiliki\s+ketertarikan\s+yang\s+besar|dengan\s+senang\s+hati\s+saya)' },
-        @{ Name = "Negative framing (belum pernah / hal baru bagi saya)"; Pattern = '(?i)(belum\s+pernah|hal\s+baru\s+bagi\s+saya|meskipun\s+saya\s+belum)' }
+        @{ Name = "Negative framing (belum pernah / hal baru bagi saya)"; Pattern = '(?i)(belum\s+pernah|hal\s+baru\s+bagi\s+saya|meskipun\s+saya\s+belum)' },
+        @{ Name = "Kebocoran istilah template/prompt (Kesesuaian JD / melalui informasi lowongan)"; Pattern = '(?i)(\bkesesuaian\s+jd\b|melalui\s+informasi\s+lowongan)' },
+        @{ Name = "Kolokasi kata kerja tidak alami (menjaga migrasi / menjaga rilis)"; Pattern = '(?i)\bmenjaga\s+(?:migrasi|rilis)\b' },
+        @{ Name = "Pengulangan frasa identik (duplikasi slot)"; Pattern = '(?i)\b(secara\s+teliti|sesuai\s+sop)\b(?:\s+\w+){0,3}\s+\1\b' }
     )
 
     foreach ($rule in $casualPatterns) {
@@ -221,8 +224,8 @@ if ($HtmlPath) {
                 Test-LocationLeak -PlainText $suratPlain -HtmlSnippet $suratPartHtml -ContextLabel "Combined-Surat"
                 Test-ParentheticalOverload -Text $suratPlain -ContextLabel "Combined-Surat"
 
-                if ($suratWc -lt 130 -or $suratWc -gt 320) {
-                    $failures.Add("[Combined-Surat] Jumlah kata ($suratWc) di luar batas aman 1 halaman A4 (130-320 kata).")
+                if ($suratWc -lt 130 -or $suratWc -gt 380) {
+                    $failures.Add("[Combined-Surat] Jumlah kata ($suratWc) di luar batas aman 1 halaman A4 (130-380 kata).")
                 } else {
                     $passes.Add("[Combined-Surat] Jumlah kata ideal ($suratWc kata).")
                 }
@@ -373,8 +376,8 @@ if ($HtmlPath) {
             Test-LocationLeak -PlainText $plainBody -HtmlSnippet $bodyHtml -ContextLabel "Surat"
             Test-ParentheticalOverload -Text $plainBody -ContextLabel "Surat"
 
-            if ($wordCount -lt 130 -or $wordCount -gt 320) {
-                $failures.Add("[Surat] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (130-320 kata).")
+            if ($wordCount -lt 130 -or $wordCount -gt 380) {
+                $failures.Add("[Surat] Jumlah kata ($wordCount) di luar batas aman 1 halaman A4 (130-380 kata).")
             } else {
                 $passes.Add("[Surat] Jumlah kata ideal ($wordCount kata).")
             }

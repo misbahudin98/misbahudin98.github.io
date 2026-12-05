@@ -69,7 +69,7 @@
 
 ### 6. Job Application Tracker & Multi-Platform Messaging Hub (Open Source)
 - **Context:** End-to-end personal career & recruitment tracking web application managing job applications, salary/benefits extraction, distinct humanist outreach per platform, and 1-click sending.
-- **Action:** Built JSON + PHP 8 CRUD API (`tracker/api.php`) with `LocalStorage` offline fallback, safe public demo mode on GitHub Pages, Export/Import JSON, 5-platform humanist message modal (Email, WhatsApp, Glints, LinkedIn, Other), 1-click send buttons (WhatsApp, Outlook Web, Outlook App, Gmail), and Python PDF bundler (`merge-application-pdf.py`).
+- **Action:** Built JSON + PHP 8 CRUD API (`tracker/api.php`) with `LocalStorage` offline fallback, safe public demo mode on GitHub Pages (linking directly to optimized A4 printable HTML/PDF templates), Export/Import JSON, 5-platform humanist message modal (Email, WhatsApp, Glints, LinkedIn, Other), 1-click send buttons (WhatsApp, Outlook Web, Outlook App, Gmail), and Cross-Model Deterministic HTML-Only compiler (`compile-lamaran.ps1` with `-LetterStyle auto|corporate|modern` + `audit-redaksi.ps1`).
 - **Impact:** Unifies vacancy tracking, tailored outreach, and PDF packet assembly in a single lightweight zero-dependency dashboard.
 - **Live Demo:** [misbahudin98.github.io/tracker](https://misbahudin98.github.io/tracker/) | **Repository:** [github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker](https://github.com/misbahudin98/misbahudin98.github.io/tree/main/tracker)
 
@@ -93,18 +93,18 @@ This workspace incorporates an international-standard agentic pair-programming s
 
 - [`job-application-tracker`](.agents/skills/job-application-tracker/SKILL.md):
   - **Trigger Tags:** `@lamaran`, `@apply`
-  - **Domain Scope:** End-to-end job application intake & tracking in `tracker/applications.json`, extraction of salary/benefits/target email/target WhatsApp, humanist per-platform message drafting (Email, WhatsApp official & info-desk, Glints, LinkedIn, Other), tailored CV + conditional Surat Lamaran (with `assets/ttd_cropped.png`) + single-PDF bundling ending with `assets/cv/berkas - tanpa sensitif.pdf`.
-  - **Key Invariants:** [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md)
-  - **CLI Helper:** `python ".agents/skills/job-application-tracker/scripts/merge-application-pdf.py"`
+  - **Domain Scope:** End-to-end job application intake & tracking in `tracker/applications.json`, poster OCR footer inspection (`inspect-poster.ps1` with `WA-AGGREGATOR-GUARD`), deterministic HTML-only A4 CV & Surat Lamaran compilation (`compile-lamaran.ps1` supporting `-LetterStyle auto|corporate|modern` with aligned Identity Grid + dynamic Attachment Bullets for PT/RS/BUMN/Yayasan and `assets/ttd_cropped.png`), 5-platform humanist messaging, and automated redaction linting (`audit-redaksi.ps1`).
+  - **Key Invariants:** [`.agents/rules/lamaran_trigger.md`](.agents/rules/lamaran_trigger.md) & [`.agents/rules/deterministic_redaksi_invariants.md`](.agents/rules/deterministic_redaksi_invariants.md)
+  - **CLI Helper:** `powershell -ExecutionPolicy Bypass -File ".agents/skills/job-application-tracker/scripts/compile-lamaran.ps1" -SpecPath "<SPEC_JSON>" -DocType combined`
 
 ### 2. End-to-End Job Application & Skill Usage Workflow
 When processing a new job vacancy or refining career materials, agents combine skills cleanly without domain collision:
 1. **Profile & Portfolio Alignment (`@portfolio`):** Keep [`docs/cv_memory_ssot.md`](docs/cv_memory_ssot.md) and [`index.html`](index.html) accurate, ATS-friendly, and free of AI cliché wording using plain-language writing standards.
 2. **Instruction & Tone Quality (`@prompt`):** Enforce anti-slop humanist phrasing, structured output contracts, and MECE skill compliance.
-3. **Vacancy Intake -> JSON -> Bundled PDF -> 1-Click Send (`@lamaran`):**
-   - **Intake & Extract:** Parse company, role, salary, `benefits` (facilities), `target_email`, `target_whatsapp`, required documents, and filename rules.
-   - **Per-Platform Messages & JSON Log:** Generate distinct humanist messages per channel (Email subject+body, WhatsApp including non-official info contacts, Glints, LinkedIn, Other) and store under a sequential ID (`APP-001`, `APP-002`, ...) in [`tracker/applications.json`](tracker/applications.json).
-   - **PDF Bundling:** Build a role-matched CV (plus Surat Lamaran stamped with `assets/ttd_cropped.png` and/or Portfolio only when requested), then append [`assets/cv/berkas - tanpa sensitif.pdf`](./assets/cv/berkas%20-%20tanpa%20sensitif.pdf) strictly at the end via `merge-application-pdf.py`.
+3. **Vacancy Intake -> Atomic JSON -> Deterministic HTML A4 -> 1-Click Send (`@lamaran`):**
+   - **Intake & Extract:** Inspect posters via `inspect-poster.ps1` (2x footer OCR + `WA-AGGREGATOR-GUARD`), parse company, role, location/placement, salary, `benefits`, `target_email`, `target_whatsapp` (`WA-MODE-1/2/3`), `required_docs`, and `letter_style` (`auto` -> `corporate` for PT/RS/BUMN/Yayasan or `modern` for startups).
+   - **Per-Platform Messages & JSON Log:** Compile via `compile-lamaran.ps1` using [`track_banks.json`](.agents/skills/job-application-tracker/references/track_banks.json) (`TRACK-A`..`TRACK-D`) to generate distinct humanist messages per channel (Email, WhatsApp, Glints, LinkedIn, Other) and store under a sequential ID (`APP-001`, `APP-002`, ...) in [`tracker/applications.json`](tracker/applications.json).
+   - **HTML-Only A4 Compilation (Zero Auto-PDF):** Generate standalone 1-page CV, 1-page Surat Lamaran (with `assets/ttd_cropped.png`, aligned Identity Grid, and dynamic Attachment Bullets for `corporate`), or 2-page combined `.html` in `assets/cv/src/`, then verify with `audit-redaksi.ps1`. Users print to PDF manually via browser (`Ctrl+P`).
    - **Interactive Web Dashboard:** Manage records (Add/Edit/Delete/Status/Export/Import JSON) via [`tracker/index.html`](tracker/index.html) backed by [`tracker/api.php`](tracker/api.php), and trigger 1-click sends via **Kirim WA**, **Outlook Web**, **App Outlook (Mailto)**, or **Gmail Web**.
 
 ### 3. Initial Setup & Private Local Prerequisites
@@ -112,9 +112,9 @@ Before using this repository as a personal portfolio and automated job-applicati
 1. **CV Master Memory (`docs/cv_memory_ssot.md`):** Populate career history, production projects, education, and technical skills (without sensitive NIK/SK/DOB data) as the source of truth for tailored CVs and messages.
 2. **Portfolio Web & Assets (`index.html`, `assets/`, Canonical Link):** Update personal details, projects, screenshots, and contact channels in `index.html`, and align the official portfolio URL in `.agents/rules/lamaran_trigger.md` and `docs/cv_memory_ssot.md`.
 3. **Signature Images (`assets/ttd.png` & `assets/ttd_cropped.png`):** Place transparent PNG signature files locally (gitignored); inserted automatically only when a job vacancy requests a formal Surat Lamaran.
-4. **Combined Attachments & Base CV (`assets/cv/berkas - tanpa sensitif.pdf`, `assets/cv/CV_Misbahudin_Portofolio_Umum.pdf`, `cv.pdf`):** Store non-sensitive diplomas/transcripts/certificates in `berkas - tanpa sensitif.pdf` so `merge-application-pdf.py` always appends it at the end.
+4. **Combined Attachments & HTML Templates (`assets/cv/berkas - tanpa sensitif.pdf`, `assets/cv/src/`, `cv.pdf`):** Store non-sensitive diplomas/transcripts/certificates in `berkas - tanpa sensitif.pdf` for manual attachment, while `compile-lamaran.ps1` generates print-ready A4 `.html` files in `assets/cv/src/` (printed to PDF via `Ctrl+P`).
 5. **Local Tracker Database (`tracker/applications.json`):** Gitignored so salaries, benefits, HR emails, and WhatsApp contacts stay private; initialize on a new device with `{"applications": []}` or add the first entry via `tracker/index.html` / `@lamaran`.
-6. **Local Runtime Tools:** PHP 8+ (e.g., Laragon) so `tracker/index.html` persists edits directly via `tracker/api.php` (offline `localStorage` + Export/Import JSON also works), plus Python 3 with `pypdf` for `merge-application-pdf.py`.
+6. **Local Runtime Tools:** PHP 8+ (e.g., Laragon) so `tracker/index.html` persists edits directly via `tracker/api.php` (offline `localStorage` + Export/Import JSON also works), plus PowerShell 5.1+ for `inspect-poster.ps1`, `compile-lamaran.ps1`, and `audit-redaksi.ps1`.
 
 ---
 

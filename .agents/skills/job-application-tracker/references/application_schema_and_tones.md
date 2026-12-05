@@ -30,7 +30,7 @@
       "filename_rule": "Aturan penamaan file dari poster (atau 'Standar HTML siap cetak')",
       "keywords": ["Kata kunci 1", "Kata kunci 2"],
       "merged_pdf": "../assets/cv/src/CV_Posisi_Perusahaan.html",
-      "notes": "Catatan Track (TRACK-A..D) & kalibrasi nada anti-overqualified",
+      "notes": "Catatan Track (TRACK-A..D), WA-MODE, dan Surat (corporate/modern) serta kalibrasi anti-overqualified",
       "messages": {
         "email": { "subject": "...", "body": "..." },
         "whatsapp": "...",

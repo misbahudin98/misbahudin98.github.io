@@ -109,11 +109,11 @@ Keahlian khusus untuk mengolah lowongan kerja dari awal sampai berkas **HTML sia
 * **Ekstraksi Lengkap Info Lowongan (Poster & Teks):** Membaca teks poster termasuk zona footer via `inspect-poster.ps1` (`WA-AGGREGATOR-GUARD`), mencatat posisi, perusahaan, lokasi & penempatan (dipisahkan otomatis dari mode kerja WFO/Remote oleh `compile-lamaran.ps1`), jadwal kerja, kisaran gaji, **fasilitas/benefit**, **alamat email tujuan**, dan **nomor WhatsApp** (`WA-MODE-1` khusus WA tanpa Email; **`WA-MODE-2` otomatis jika Email & WA keduanya ada** atau WA berupa Info/CS; `WA-MODE-3` tanpa WA, plus `target_whatsapp_name`).
 * **Pesan Humanis Berbeda Saluran (Anti Copy-Paste, `TRACK-A`..`TRACK-D`):** Menyusun draf terpisah yang alami, bebas jejak AI, dan berbeda struktur antar saluran: **Email** (*executive cover note* 110–160 kata, sapaan lintas waktu `Yth.`), **WhatsApp** (50–80 kata *mobile-first* dengan `{{SAPAAN_WAKTU}}` otomatis), **Glints** (55–85 kata lintas waktu), **LinkedIn** (45–75 kata *peer-to-peer*), **Sumber Lain** (35–55 kata *elevator pitch*), dan **Follow-Up H+5/H+7**.
 * **Pembuatan Dokumen HTML Siap Cetak (HTML-Only, Zero PDF):**
-  - Menggunakan **Executive Letterhead** modern (`Segoe UI` / `Calibri`, aksen Navy `#1E3A8A`, `tabular-nums`) pada **Kerangka #1 (CV)**, **Kerangka #2 (Surat Lamaran Value-First + 2–3 Proof Bullets)**, atau **Kerangka #3 (Gabungan 2 Halaman A4 dengan `.page-break`)** di [`redaksi_blueprints_and_html_templates.md`](.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md).
+  - Menggunakan **Executive Letterhead** modern (`Segoe UI` / `Calibri`, aksen Navy `#1E3A8A`, `tabular-nums`) pada **Kerangka #1 (CV)**, **Kerangka #2 (Surat Lamaran Value-First + 2–3 Proof Bullets, dengan mode otomatis `corporate` ber-Identitas Sejajar `.id-grid` & Bullet Lampiran Dinamis `.attach-list` untuk PT/RS/BUMN/Yayasan, atau `modern` untuk startup)**, atau **Kerangka #3 (Gabungan 2 Halaman A4 dengan `.page-break`)** di [`redaksi_blueprints_and_html_templates.md`](.agents/skills/job-application-tracker/references/redaksi_blueprints_and_html_templates.md).
   - Menyematkan tanda tangan otomatis [`assets/ttd_cropped.png`](assets/ttd_cropped.png) **hanya** di halaman Surat Lamaran (bukan CV).
   - Tidak meng-generate file PDF/DOCX otomatis agar hemat token; pengguna cukup membuka `.html` di browser lalu menekan `Ctrl+P` (Save as PDF) bila perlu.
 * **Pencatatan JSON & Dasbor Web Interaktif ([`tracker/index.html`](tracker/index.html)):**
-  - Semua lamaran tersimpan dengan nomor ID berurutan (`APP-001`, `APP-002`, dst.) di [`tracker/applications.json`](tracker/applications.json).
+  - Semua lamaran tersimpan dengan nomor ID berurutan (`APP-001`, `APP-002`, dst.) di [`tracker/applications.json`](tracker/applications.json), sedangkan mode demo publik di GitHub Pages terhubung langsung ke template HTML/PDF siap cetak yang sudah dioptimasi.
   - Dilengkapi **API PHP lokal** ([`tracker/api.php`](tracker/api.php)), fitur **Tambah / Edit / Hapus Manual**, penjadwalan (`scheduled_at` + `.ics`), **Export / Import JSON**, serta tombol kirim 1-klik ke **WhatsApp (`Kirim WA`)**, **Outlook Web**, **Aplikasi Outlook Laptop (`App Outlook`)**, dan **Gmail**.
 * **Helper Tools:**
   ```powershell
@@ -267,9 +267,9 @@ Seluruh template mengikuti standar **Harvard FAS**, **TheLadders 7.4s**, **Googl
 | **Admin & Operasional (`TRACK-A`)** | [`CV_Template_Admin_Misbahudin.html`](assets/cv/src/CV_Template_Admin_Misbahudin.html) | [`Surat_Lamaran_Template_Admin_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Admin_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Admin (Anti-Overqualified)`** (7 saluran + tombol Buka CV HTML) |
 | **Programmer / Full Stack (`TRACK-D`)** | [`CV_Template_Programmer_Misbahudin.html`](assets/cv/src/CV_Template_Programmer_Misbahudin.html) | [`Surat_Lamaran_Template_Programmer_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Programmer_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Programmer`** (7 saluran + cetak Surat Lamaran Executive Letterhead) |
 
-#### E. Master Prompt `@lamaran` v3.0 Aman Model Ringan (Cross-Model Deterministic Pipeline: Pro / Hydrogen Low / Gemini Flash 3.8 Safe)
+#### E. Master Prompt `@lamaran` v3.1 Aman Model Ringan (Cross-Model Deterministic Pipeline: Pro / Hydrogen Low / Gemini Flash 3.8 Safe)
 
-Gunakan template terstruktur ini saat mengeksekusi lamaran kerja pada model ringan (*low-reasoning* seperti **Hydrogen Low** dan **Gemini Flash 3.8**) maupun model besar agar hasilnya **100% identik, bebas luput membaca teks footer poster, bebas kebocoran lokasi, aman dual-channel Email+WA, bebas jejak AI, dan otomatis lolos `audit-redaksi.ps1`**:
+Gunakan template terstruktur ini saat mengeksekusi lamaran kerja pada model ringan (*low-reasoning* seperti **Hydrogen Low** dan **Gemini Flash 3.8**) maupun model besar agar hasilnya **100% identik, bebas luput membaca teks footer poster, bebas kebocoran lokasi, aman dual-channel Email+WA, mendukung format Surat Lamaran `corporate` (PT/RS/BUMN/Yayasan) vs `modern` secara otomatis, bebas jejak AI, dan otomatis lolos `audit-redaksi.ps1`**:
 
 ```xml
 @lamaran
@@ -302,6 +302,8 @@ Ekstrak HANYA JSON slot atomik (dilarang menulis HTML atau pesan panjang secara 
 - `wa_mode` (IF `target_email != ""` AND `target_whatsapp != ""` -> WAJIB `WA-MODE-2` | ELSE IF `target_whatsapp == ""` -> `WA-MODE-3` | ELSE `WA-MODE-1` / `WA-MODE-2`)
 - `jd_keywords` (array 3 hard-skill/kualifikasi utama dari lowongan)
 - `jd_core_need` (1 frasa 4-8 kata kebutuhan inti lowongan)
+- `company_context_hook` (opsional, 1 frasa 8-16 kata konteks industri/operasional perusahaan; kosongkan jika tidak spesifik)
+- `letter_style` (`"auto"` default — otomatis `"corporate"` untuk PT/CV/RS/Yayasan/BUMN/Sekolah atau jika syarat memuat Ijazah/Transkrip; `"modern"` untuk startup/tech)
 - `salary_range`, `work_days`, `work_hours`, `benefits` (array), `required_docs` (array), `filename_rule`, `qualifications_note`
 </step_2_extract_atomic_json>
 
