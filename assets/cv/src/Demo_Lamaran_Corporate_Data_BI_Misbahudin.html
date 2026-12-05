@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Demo Display - Surat Lamaran Corporate &amp; CV (Data &amp; BI)</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#F1F5F9;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2937;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.preview-bar{max-width:210mm;margin:14px auto 0;padding:10px 16px;background:#0F172A;color:#F8FAFC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:9.2pt}
+.preview-bar .badge{background:#1E3A8A;color:#E0E7FF;padding:3px 9px;border-radius:4px;font-weight:600;font-size:8.5pt}
+.preview-bar .actions{display:flex;gap:8px}
+.preview-bar a,.preview-bar button{font-family:inherit;font-size:8.8pt;font-weight:600;padding:6px 12px;border-radius:5px;cursor:pointer;text-decoration:none;border:1px solid #334155}
+.preview-bar button{background:#2563EB;color:#fff;border-color:#2563EB}
+.preview-bar a{background:#1E293B;color:#E2E8F0}
+.sheet{width:210mm;min-height:297mm;margin:14px auto;background:#fff;box-shadow:0 6px 24px rgba(15,23,42,.12)}
+.page-break{page-break-after:always;break-after:page}
+@media print{body{background:#fff}.no-print{display:none!important}.sheet{width:auto;min-height:0;margin:0;box-shadow:none}}
+/* Halaman 1: Surat Lamaran Corporate (Tanpa TTD) */
+.cover-letter-page{padding:1.2cm 1.85cm;font-size:9.6pt;line-height:1.32}
+.lh{border-left:3px solid #1E3A8A;padding-left:10px;border-bottom:1px solid #CBD5E1;padding-bottom:7px;margin-bottom:10px}
+.lh h1{font-size:15.5pt;margin:0;color:#0F172A;letter-spacing:.3px}
+.lh .hl{font-size:10pt;font-weight:600;color:#1E3A8A;margin:2px 0 3px}
+.lh .c{margin:0;font-size:9pt;color:#334155;text-align:left}.lh .c span{display:inline-block;white-space:nowrap}
+.cover-letter-page p{margin:0 0 7px;text-align:justify}
+.cover-letter-page .meta{color:#475569;font-size:9.3pt;margin-bottom:7px}
+.cover-letter-page .subj{color:#0F172A;font-weight:700;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:9px}
+.cover-letter-page ul{margin:3px 0 7px;padding-left:18px}
+.cover-letter-page li{text-align:left;margin-bottom:3px}
+.id-grid{width:100%;border-collapse:collapse;margin:2px 0 8px 6px;font-size:9.3pt}
+.id-grid td{padding:1.5px 4px 1.5px 0;vertical-align:top;text-align:left}
+.id-grid td.lbl{width:142px;color:#334155;font-weight:600;white-space:nowrap}
+.id-grid td.sep{width:10px;text-align:center}
+.attach-list{margin:2px 0 8px;padding-left:18px;columns:2;column-gap:18px;font-size:9.3pt}
+.attach-list li{break-inside:avoid;margin-bottom:2px}
+.sig{margin-left:55%;margin-top:8px}
+.sig-space{height:48px}
+/* Halaman 2: CV ATS */
+.cv-page{padding:1.1cm 1.5cm;font-size:9.3pt;line-height:1.27}
+.cv-page .hd{border-left:3px solid #1E3A8A;padding-left:10px;margin-bottom:6px}
+.cv-page h1{font-size:17pt;margin:0;color:#0F172A;letter-spacing:.4px}
+.cv-page .hl{font-size:10.8pt;font-weight:600;color:#1E3A8A;margin:2px 0 4px}
+.cv-page .c{margin:0;text-align:left}.cv-page .c span{display:inline-block;white-space:nowrap}
+.cv-page h2{font-size:10.2pt;text-transform:uppercase;color:#1E3A8A;border-bottom:1px solid #CBD5E1;margin:8.5px 0 4px;padding-bottom:1px;letter-spacing:.3px}
+.cv-page p{margin:0;text-align:justify}
+.cv-page .r{display:flex;justify-content:space-between;font-weight:700;margin-top:5px}
+.cv-page .r span:last-child{font-weight:400;white-space:nowrap}
+.cv-page ul{margin:2px 0 0;padding-left:15px}.cv-page li{text-align:left;margin-bottom:1.5px}
+</style></head><body>
+<div class="preview-bar no-print">
+  <span class="badge">Display Publik GitHub (Tanpa TTD Pribadi)</span>
+  <div class="actions">
+    <a href="../../../tracker/index.html">Kembali ke Tracker</a>
+    <button type="button" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+  </div>
+</div>
+<div class="sheet cover-letter-page">
+  <div class="lh">
+    <h1>Misbahudin, S.Tr.Kom.</h1>
+    <div class="hl">Data &amp; Business Intelligence Analyst | MySQL (3NF), ETL &amp; Dashboard KPI Excel</div>
+    <p class="c"><span>Kab. Malang, Jawa Timur</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span> | <span>Portofolio: https://misbahudin98.github.io/#studi-kasus-excel</span></p>
+  </div>
+  <p class="meta">Malang, 5 Desember 2026</p>
+  <p>Yth. Bapak/Ibu Tim Rekrutmen PT Contoh Nusantara Digital<br>Malang</p>
+  <p class="subj">Perihal: Lamaran Data &amp; Business Intelligence Analyst - Misbahudin, S.Tr.Kom.</p>
+  <p>Dengan hormat,</p>
+  <p>Saya mengajukan lamaran untuk posisi Data &amp; Business Intelligence Analyst di PT Contoh Nusantara Digital. Saya memiliki pengalaman 4+ tahun di bidang pengolahan data, basis data MySQL, dan pelaporan dashboard KPI Microsoft Excel dengan bukti migrasi ETL 12.117 data (0% hilang) dan validitas laporan 100%.</p>
+  <table class="id-grid" aria-label="Identitas Pelamar">
+    <tr><td class="lbl">Nama Lengkap</td><td class="sep">:</td><td>Misbahudin, S.Tr.Kom.</td></tr>
+    <tr><td class="lbl">Tempat, Tanggal Lahir</td><td class="sep">:</td><td>Malang, 04 Mei 1998</td></tr>
+    <tr><td class="lbl">Pendidikan Terakhir</td><td class="sep">:</td><td>D4 / Sarjana Terapan (Setara S1) Teknik Informatika, Politeknik Negeri Malang</td></tr>
+    <tr><td class="lbl">Domisili</td><td class="sep">:</td><td>Kab. Malang, Jawa Timur</td></tr>
+    <tr><td class="lbl">Kontak</td><td class="sep">:</td><td>+62 822-3282-8065 | misbah.udin@outlook.co.id</td></tr>
+  </table>
+  <p>Berikut pengalaman kerja saya yang langsung relevan dengan kebutuhan pelaporan KPI dan rekonsiliasi data harian:</p>
+  <ul>
+    <li><b>Migrasi ETL 12.117 Data &amp; MySQL 3NF:</b> Membersihkan dan memigrasikan 12.117 data dari Excel dan SQL ke MySQL (3NF) dengan 0% data hilang dan bebas duplikat.</li>
+    <li><b>Dashboard KPI &amp; Rekonsiliasi Excel:</b> Mengolah 60 log transaksi lintas sumber menjadi 55 data valid (91,7%) dan merekonsiliasi realisasi Rp 742.600.000 memakai SUMIFS, COUNTIFS, VLOOKUP, dan Pivot Table.</li>
+    <li><b>Validitas Portal &amp; Pelaporan Terpusat:</b> Menjaga validitas data instansi 100% pada portal Dapodik, Datadik, e-Ijazah, dan ANBK melalui audit data rutin.</li>
+  </ul>
+  <p>Saya terbiasa bekerja dengan standar ketelitian tinggi, mematuhi SOP audit data, menjaga tenggat pelaporan rutin, dan siap bekerja penuh waktu di Malang.</p>
+  <p>Sebagai bahan pertimbangan, bersama surat ini saya lampirkan berkas persyaratan sebagai berikut:</p>
+  <ul class="attach-list">
+    <li>Daftar Riwayat Hidup (CV)</li>
+    <li>Scan Ijazah D4 / Sarjana Terapan (Setara S1)</li>
+    <li>Scan Transkrip Nilai (IPK 3,32 / 4,00)</li>
+    <li>Portofolio Kerja (https://misbahudin98.github.io/#studi-kasus-excel)</li>
+  </ul>
+  <p>Terima kasih atas waktu Bapak/Ibu. Saya siap mengikuti tahapan tes teknis maupun wawancara sesuai jadwal yang ditentukan.</p>
+  <div class="sig">
+    <p style="margin-bottom:4px">Hormat saya,</p>
+    <div class="sig-space" aria-hidden="true"></div>
+    <p style="margin:0"><b>Misbahudin, S.Tr.Kom.</b></p>
+  </div>
+</div>
+<div class="page-break"></div>
+<div class="sheet cv-page">
+  <div class="hd">
+    <h1>Misbahudin, S.Tr.Kom.</h1>
+    <div class="hl">Data &amp; Business Intelligence Analyst | MySQL (3NF), ETL &amp; Dashboard KPI Excel</div>
+    <p class="c"><span>Kab. Malang, Jawa Timur, 65162</span> | <span>WhatsApp: +62 822-3282-8065</span> | <span>Email: misbah.udin@outlook.co.id</span></p>
+    <p class="c"><span>Portofolio: https://misbahudin98.github.io/#studi-kasus-excel</span> | <span>LinkedIn: https://www.linkedin.com/in/misbahudin98</span></p>
+  </div>
+  <h2>Ringkasan Profesional</h2>
+  <p>Lulusan D4 / Sarjana Terapan (Setara S1) Teknik Informatika Politeknik Negeri Malang dengan pengalaman 4+ tahun dalam pengelolaan basis data MySQL (3NF), pembersihan data, dan rekonsiliasi laporan. Terbiasa memigrasikan 12.117 data dengan 0% data hilang, menjaga validitas data instansi 100%, dan menyusun analisis Microsoft Excel (SUMIFS, COUNTIFS, VLOOKUP, Pivot Table).</p>
+  <h2>Keahlian Utama</h2>
+  <ul>
+    <li><b>Database &amp; ETL Data:</b> MySQL 3NF, ETL Data, Microsoft Excel KPI, Rekonsiliasi Laporan, Pembersihan &amp; Migrasi Data ETL (12.117+ rekaman, 0% data hilang).</li>
+    <li><b>Microsoft Excel Lanjutan:</b> SUMIFS, COUNTIFS, COUNTIF, VLOOKUP, PROPER/TRIM, Pivot Table, Data Validation, Conditional Formatting, Audit Trail.</li>
+    <li><b>Validasi &amp; Rekonsiliasi:</b> Entri dan verifikasi data massal, deteksi duplikat dan anomali, rekonsiliasi lintas sumber, otomatisasi format penomoran Virtual Account.</li>
+  </ul>
+  <h2>Pengalaman Kerja</h2>
+  <div class="r"><span>Data Systems &amp; Database Engineer | Freelance</span><span>Remote / Malang | September 2026 – Sekarang</span></div>
+  <ul>
+    <li><b>Arsitektur Register &amp; Escrow:</b> Merancang skema database Dual-Pocket Escrow dan penomoran register otomatis untuk memisahkan kas kantor dari titipan pajak secara akurat.</li>
+    <li><b>Ekspor Laporan &amp; Integritas:</b> Menyediakan ekspor CSV aman dan pelindung saldo agar rekap piutang klien selalu terjaga 100% konsisten.</li>
+  </ul>
+  <div class="r"><span>TU &amp; Bendahara (Pengelola Data &amp; Keuangan) | SMKS Taruna Bhakti Malang</span><span>Malang | Juli 2025 – Juli 2026</span></div>
+  <ul>
+    <li><b>Validasi Data Instansi 100%:</b> Memverifikasi dan menyinkronkan data sekolah pada portal Dapodik, Datadik, e-Ijazah, dan ANBK dengan tingkat validitas 100%.</li>
+    <li><b>Rekap Nilai &amp; Keuangan:</b> Menggabungkan rekapitulasi penilaian ujian siswa dan pembukuan dana BOS-PIP menjadi laporan terpusat bebas duplikasi.</li>
+    <li><b>Ketuntasan Data Transisi:</b> Merapikan 100% arsip dan data operasional saat masa transisi pengurus baru tepat waktu tanpa dokumen serah terima.</li>
+  </ul>
+  <div class="r"><span>Pengelola Basis Data &amp; Migrasi Sistem | Ar-Rohmah Putri Islamic Boarding School</span><span>Malang | Juni 2021 – Januari 2025</span></div>
+  <ul>
+    <li><b>Migrasi ETL 12.117 Data:</b> Membersihkan dan memigrasikan 12.117 data (9.312 santri lama, 2.005 pegawai, 800 pendaftar) dari SQL/Excel dengan 0% data hilang.</li>
+    <li><b>Alur Data Satu Arah:</b> Berkoordinasi dengan tim pengembang, Keuangan, dan Humas untuk menyatukan alur data PPDB dan menghapus duplikat lintas unit.</li>
+    <li><b>Otomasi Format Virtual Account:</b> Menyusun otomatisasi format penomoran Virtual Account yang sama dengan nomor VA manual bank untuk menekan kesalahan pencocokan.</li>
+  </ul>
+  <h2>Proyek Pendukung</h2>
+  <p><b>Pipeline ETL &amp; Dashboard KPI Microsoft Excel:</b> Memproses 60 log transaksi lintas sumber menjadi 55 data valid (91,7%), memisahkan 5 anomali (3 duplikat dan 2 kode unit UNT-99), dan merekonsiliasi realisasi Rp 742.600.000 serta piutang Rp 51.600.000 memakai workbook 5 tab 100% formula standar (https://misbahudin98.github.io/#studi-kasus-excel).</p>
+  <h2>Pendidikan</h2>
+  <div class="r"><span>Politeknik Negeri Malang – D4 / Sarjana Terapan (Setara S1) – Teknik Informatika (S.Tr.Kom.)</span><span>2016 – 2020</span></div>
+  <p>IPK 3.32 / 4.00 | Sistem Manajemen Basisdata (A), Business Intelligence (B+), Statistika Terapan (B+) | PKL PT. DELIV TEHNOLOGI INDORAYA (Nilai A)</p>
+  <div class="r"><span>SMKN 2 Singosari – Teknik Komputer dan Jaringan</span><span>2013 – 2016</span></div>
+</div>
+</body></html>
