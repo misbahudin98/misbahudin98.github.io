@@ -6,6 +6,7 @@
 body{margin:0;background:#F1F5F9;font-family:"Segoe UI",Calibri,Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2937;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .preview-bar{max-width:210mm;margin:14px auto 0;padding:10px 16px;background:#0F172A;color:#F8FAFC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:9.2pt}
 .preview-bar .badge{background:#1E3A8A;color:#E0E7FF;padding:3px 9px;border-radius:4px;font-weight:600;font-size:8.5pt}
+.preview-bar .badge.badge-local{background:#B45309;color:#FEF3C7}
 .preview-bar .actions{display:flex;gap:8px}
 .preview-bar a,.preview-bar button{font-family:inherit;font-size:8.8pt;font-weight:600;padding:6px 12px;border-radius:5px;cursor:pointer;text-decoration:none;border:1px solid #334155}
 .preview-bar button{background:#2563EB;color:#fff;border-color:#2563EB}
@@ -40,12 +41,33 @@ body{margin:0;background:#F1F5F9;font-family:"Segoe UI",Calibri,Arial,"Liberatio
 .cv-page .r{display:flex;justify-content:space-between;font-weight:700;margin-top:5px}
 .cv-page .r span:last-child{font-weight:400;white-space:nowrap}
 .cv-page ul{margin:2px 0 0;padding-left:15px}.cv-page li{text-align:left;margin-bottom:1.5px}
-</style></head><body>
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var proto=window.location.protocol;
+  var host=(window.location.hostname||'').toLowerCase();
+  var isLocal=proto==='file:'||host==='localhost'||host==='127.0.0.1'||/\.(local|test)$/i.test(host);
+  var badge=document.getElementById('env-badge');
+  var trackerLink=document.getElementById('link-tracker');
+  var portfolioLink=document.getElementById('link-portfolio');
+  if(isLocal){
+    if(badge){badge.textContent='Display Lokal (File Komputer \u00b7 Tanpa TTD)';badge.classList.add('badge-local');}
+    if(trackerLink){trackerLink.href='../../../tracker/index.html';}
+    if(portfolioLink){portfolioLink.href='../../../index.html';}
+  }else{
+    if(badge){badge.textContent='Display Publik GitHub (Tanpa TTD Pribadi)';badge.classList.remove('badge-local');}
+    if(window.location.origin&&/^https?:/i.test(window.location.origin)){
+      if(trackerLink){trackerLink.href=new URL('/tracker/',window.location.origin).href;}
+      if(portfolioLink){portfolioLink.href=new URL('/',window.location.origin).href;}
+    }
+  }
+});
+</script></head><body>
 <div class="preview-bar no-print">
-  <span class="badge">Display Publik GitHub (Tanpa TTD Pribadi)</span>
+  <span id="env-badge" class="badge">Display Publik GitHub (Tanpa TTD Pribadi)</span>
   <div class="actions">
-    <a href="../../../tracker/index.html">Kembali ke Tracker</a>
-    <a href="https://misbahudin98.github.io/" target="_blank" rel="noopener noreferrer">Web Portofolio</a>
+    <a id="link-tracker" href="../../../tracker/index.html">Kembali ke Tracker</a>
+    <a id="link-portfolio" href="https://misbahudin98.github.io/" target="_blank" rel="noopener noreferrer">Web Portofolio</a>
     <a href="https://github.com/misbahudin98/misbahudin98.github.io" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
     <button type="button" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
   </div>
