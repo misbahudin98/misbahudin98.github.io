@@ -225,7 +225,7 @@
                 <th class="py-3 px-4">Perusahaan &amp; Posisi</th>
                 <th class="py-3 px-4">Saluran &amp; Target</th>
                 <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4">Berkas PDF</th>
+                <th class="py-3 px-4">Berkas Lamaran</th>
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
@@ -619,7 +619,7 @@
       <div class="px-5 py-3.5 bg-surface border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
         <span class="font-mono text-[10.5px] text-slateMuted">Tips: Tambahkan 1-2 kata kunci persis dari poster lowongan sebelum mengirim.</span>
         <div class="flex flex-wrap items-center gap-2">
-          <a id="btn-tpl-open-cv" href="../assets/cv/src/CV_Template_Programmer_Misbahudin.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-md border border-navy/40 bg-paper font-mono text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
+          <a id="btn-tpl-open-cv" href="https://misbahudin98.github.io/assets/cv/src/CV_Template_Programmer_Misbahudin.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-navy/40 bg-paper font-mono text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
             Buka CV HTML
           </a>
           <button id="btn-tpl-print-surat" type="button" class="hidden px-3.5 py-2 rounded-md border border-copper/50 bg-amber-50 font-mono text-xs font-semibold text-copper hover:bg-amber-100">
@@ -760,6 +760,31 @@
         return [];
       }
 
+      var PUBLIC_SITE_BASE = 'https://misbahudin98.github.io/';
+      var PUBLIC_DEMO_ASSET_URLS = {
+        'DEMO-001': PUBLIC_SITE_BASE + 'assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html',
+        'DEMO-002': PUBLIC_SITE_BASE + 'assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html'
+      };
+
+      function isLocalTrackerEnv() {
+        var proto = window.location.protocol;
+        var host = window.location.hostname;
+        return proto === 'file:' || host === 'localhost' || host === '127.0.0.1';
+      }
+
+      function resolveTrackerAssetUrl(rawPath) {
+        var p = String(rawPath || '').trim();
+        if (!p) return '';
+        if (/^https?:\/\//i.test(p)) return p;
+        if (!isLocalTrackerEnv()) {
+          var cleaned = p.replace(/^(\.\.\/)+/, '').replace(/^\.\//, '');
+          if (cleaned.indexOf('assets/') === 0) {
+            return PUBLIC_SITE_BASE + cleaned;
+          }
+        }
+        return p;
+      }
+
       function normalizeApplication(a) {
         if (!a || typeof a !== 'object') return a;
         if (!a.created_at && a.date) a.created_at = a.date;
@@ -768,6 +793,12 @@
         if (!a.primary_channel) a.primary_channel = 'Email';
         if (!a.target_contact && a.source_contact) a.target_contact = a.source_contact;
         if (typeof a.merged_pdf === 'undefined' && a.pdf_path) a.merged_pdf = a.pdf_path === '#' ? '' : a.pdf_path;
+        if (a.id && PUBLIC_DEMO_ASSET_URLS[a.id]) {
+          var curPdf = String(a.merged_pdf || '').trim();
+          if (!curPdf || curPdf.indexOf('../assets/cv/') === 0) {
+            a.merged_pdf = PUBLIC_DEMO_ASSET_URLS[a.id];
+          }
+        }
         a.benefits = toStringArray(a.benefits);
         a.keywords = toStringArray(a.keywords);
         a.required_docs = toStringArray(a.required_docs);
@@ -808,7 +839,7 @@
               required_docs: ['Surat Lamaran', 'CV', 'Ijazah', 'Transkrip Nilai', 'Portofolio'],
               filename_rule: 'Lamaran_Data_BI_Misbahudin.pdf',
               keywords: ['MySQL 3NF', 'ETL Data', 'Microsoft Excel KPI', 'Rekonsiliasi Laporan'],
-              merged_pdf: '../assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html',
+              merged_pdf: PUBLIC_DEMO_ASSET_URLS['DEMO-001'],
               notes: 'TRACK-B (WA-MODE-2 | Surat: corporate). Contoh data demo publik sesuai standar anti-AI dan HTML siap cetak A4/PDF (tanpa TTD pribadi). Data lokal asli dilindungi .gitignore.',
               messages: {
                 email: {
@@ -842,7 +873,7 @@
               required_docs: ['CV', 'Portofolio Web'],
               filename_rule: 'CV_FullStack_Misbahudin.pdf',
               keywords: ['Laravel 13', 'Svelte 5', 'MySQL 3NF', 'PHPUnit', 'REST API'],
-              merged_pdf: '../assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html',
+              merged_pdf: PUBLIC_DEMO_ASSET_URLS['DEMO-002'],
               notes: 'TRACK-D (WA-MODE-3 | Surat: modern). Contoh data demo publik tahap wawancara dengan pratinjau Surat Lamaran (tanpa TTD) & CV A4 siap cetak.',
               messages: {
                 email: {
@@ -895,6 +926,10 @@
                 var parsed = JSON.parse(cached);
                 if (parsed && Array.isArray(parsed.applications) && parsed.applications.length > 0) {
                   store = parsed;
+                  var allDemo = parsed.applications.every(function (item) {
+                    return item && typeof item.id === 'string' && item.id.indexOf('DEMO-') === 0;
+                  });
+                  if (allDemo) setStorageMode('demo');
                   return;
                 }
               } catch (e) {}
@@ -1080,8 +1115,10 @@
           var scheduleParts = [];
           if (a.work_days) scheduleParts.push('Hari Kerja: ' + escapeHtml(a.work_days));
           if (a.work_hours) scheduleParts.push('Jam Kerja: ' + escapeHtml(a.work_hours));
-          var pdfCell = a.merged_pdf
-            ? '<a href="' + escapeHtml(a.merged_pdf) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-navy hover:border-navy">Buka PDF &nearr;</a>'
+          var resolvedPdfUrl = resolveTrackerAssetUrl(a.merged_pdf);
+          var isHtmlAsset = /\.html(?:$|[?#])/i.test(resolvedPdfUrl);
+          var pdfCell = resolvedPdfUrl
+            ? '<a href="' + escapeHtml(resolvedPdfUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-hairline bg-paper font-mono text-[11px] font-semibold text-navy hover:border-navy" title="' + (isHtmlAsset ? 'Buka pratinjau Surat Lamaran &amp; CV A4 siap cetak di tab baru' : 'Buka berkas PDF di tab baru') + '">' + (isHtmlAsset ? 'Buka Berkas HTML &nearr;' : 'Buka PDF &nearr;') + '</a>'
             : '<span class="font-mono text-[11px] text-slateMuted">Belum ada</span>';
           var waUrl = escapeHtml(buildWaUrl(a));
           var outlookWebUrl = escapeHtml(buildOutlookWebUrl(a));
@@ -1175,7 +1212,7 @@
                 (a.target_contact ? '<div class="text-xs text-slateMuted mt-0.5 break-words">' + escapeHtml(a.target_contact) + '</div>' : '') +
               '</div>' +
               '<div>' +
-                '<div class="font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-1">Berkas PDF</div>' +
+                '<div class="font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-1">Berkas Lamaran</div>' +
                 '<div>' + pdfCell + '</div>' +
               '</div>' +
             '</div>' +
@@ -1473,13 +1510,15 @@
         if (app.target_email) contactLines.push('<div><strong>Email:</strong> ' + escapeHtml(app.target_email) + '</div>');
         if (app.target_whatsapp) contactLines.push('<div><strong>WhatsApp:</strong> ' + escapeHtml(app.target_whatsapp) + (app.target_whatsapp_name ? ' (' + escapeHtml(app.target_whatsapp_name) + ')' : '') + '</div>');
         if (app.target_contact) contactLines.push('<div class="text-slateMuted">' + escapeHtml(app.target_contact) + '</div>');
+        var modalPdfUrl = resolveTrackerAssetUrl(app.merged_pdf);
+        var modalIsHtml = /\.html(?:$|[?#])/i.test(modalPdfUrl);
         metaBar.innerHTML =
           '<div><span class="font-mono text-[10px] uppercase text-slateMuted block mb-0.5">Kontak Tujuan &amp; Ketentuan File</span>' +
           '<div class="text-ink space-y-0.5">' + (contactLines.length ? contactLines.join('') : '<strong>-</strong>') + '</div>' +
           '<div class="font-mono text-[11px] text-slateMuted mt-1">Nama file: ' + escapeHtml(app.filename_rule || 'Standar') + '</div></div>' +
-          '<div class="sm:text-right"><span class="font-mono text-[10px] uppercase text-slateMuted block">Berkas PDF Gabungan</span>' +
-          (app.merged_pdf
-            ? '<a href="' + escapeHtml(app.merged_pdf) + '" target="_blank" rel="noopener noreferrer" class="inline-block mt-0.5 font-mono text-xs font-semibold text-navy underline">Unduh / Buka Berkas PDF &nearr;</a>'
+          '<div class="sm:text-right"><span class="font-mono text-[10px] uppercase text-slateMuted block">Berkas Lamaran</span>' +
+          (modalPdfUrl
+            ? '<a href="' + escapeHtml(modalPdfUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-block mt-0.5 font-mono text-xs font-semibold text-navy underline">' + (modalIsHtml ? 'Buka Pratinjau Berkas (HTML / Cetak PDF) &nearr;' : 'Unduh / Buka Berkas PDF &nearr;') + '</a>'
             : '<span class="font-mono text-xs text-slateMuted">Belum digabung</span>') +
           '</div>';
 
@@ -2209,7 +2248,7 @@
           data_bi: '../assets/cv/src/CV_Template_Data_BI_Misbahudin.html',
           admin: '../assets/cv/src/CV_Template_Admin_Misbahudin.html'
         };
-        if (cvLink) cvLink.setAttribute('href', cvFiles[activeTplRole] || cvFiles.programmer);
+        if (cvLink) cvLink.setAttribute('href', resolveTrackerAssetUrl(cvFiles[activeTplRole] || cvFiles.programmer));
 
         if (activeTplChannel === 'email') {
           subWrap.classList.remove('hidden');
