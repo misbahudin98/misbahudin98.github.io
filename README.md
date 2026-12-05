@@ -29,6 +29,16 @@ Repositori ini bukan sekadar halaman web portofolio biasa, melainkan **pusat ken
 
 Dengan sistem ini, saat Anda mendapat info lowongan kerja baru, Anda tidak perlu lagi menulis CV, surat lamaran, dan pesan chat HRD satu per satu dari nol — semuanya dapat dibuat dalam format **HTML siap cetak A4** (hemat token, tanpa generate PDF otomatis), dirapikan dengan standar redaksi seragam, disimpan ke JSON, lalu dikirim langsung dari satu tempat.
 
+### 🔗 Akses Cepat Recruiter (Live Preview GitHub Pages)
+
+| Halaman / Berkas Publik | Tautan Live (Siap Buka di Browser) | Keterangan |
+| :--- | :--- | :--- |
+| **Web Portofolio Utama** | [https://misbahudin98.github.io/](https://misbahudin98.github.io/) | Portofolio 6 babak interaktif, profil HRD, dan studi kasus Excel |
+| **Live Demo Tracker Lamaran** | [https://misbahudin98.github.io/tracker/](https://misbahudin98.github.io/tracker/) | Dasbor pencatatan lamaran mode demo publik |
+| **Portofolio Proyek Siap Cetak A4** | [Portofolio_Misbahudin_Terbaru.html](https://misbahudin98.github.io/assets/cv/src/Portofolio_Misbahudin_Terbaru.html) | Ringkasan visual 6 proyek (3 halaman A4, siap cetak PDF) |
+| **Demo Lamaran Corporate + CV (Data & BI)** | [Demo_Lamaran_Corporate_Data_BI_Misbahudin.html](https://misbahudin98.github.io/assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html) | Paket 2 halaman A4 (`DEMO-001`, tanpa TTD pribadi) |
+| **Demo Lamaran Modern + CV (Full Stack)** | [Demo_Lamaran_Modern_FullStack_Misbahudin.html](https://misbahudin98.github.io/assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html) | Paket 2 halaman A4 (`DEMO-002`, tanpa TTD pribadi) |
+
 * **Arsitektur Visual (SSoT):** **Warm Swiss Architectural Blueprint** (6 Babak Editorial: Profil, Karier, Pipeline Excel Interaktif, Galeri Proyek, Kompetensi & Pendidikan, Kontak Cepat HRD) pada [`design.md`](design.md).
 * **Dasbor Tracker Lamaran:** [`tracker/index.html`](tracker/index.html) + [`tracker/api.php`](tracker/api.php) + [`tracker/applications.json`](tracker/applications.json) untuk mencatat riwayat lamaran, menyimpan pesan berbeda tiap platform (Email, WhatsApp, Glints, LinkedIn), serta tombol kirim 1-klik ke **WhatsApp**, **Outlook Web**, **Aplikasi Outlook Laptop**, dan **Gmail**.
 * **Tech Stack Web:** Semantic HTML5, Tailwind CSS, GSAP 3.12.5 (ScrollTrigger), Chart.js 4.4.3, Schema.org JSON-LD, PHP 8 / JSON Storage.
@@ -263,10 +273,10 @@ Seluruh template mengikuti standar **Harvard FAS**, **TheLadders 7.4s**, **Googl
 
 | Jalur / Posisi | CV HTML (1 Halaman A4) | Surat Lamaran HTML (+TTD) | Gabungan 2 Halaman A4 | Template Chat Offline (`tracker/index.html`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Data & Business Intelligence (`TRACK-B`)** | [`CV_Template_Data_BI_Misbahudin.html`](assets/cv/src/CV_Template_Data_BI_Misbahudin.html) | [`Surat_Lamaran_Template_Data_BI_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Data_BI_Misbahudin.html) | [`Lamaran_Gabungan_Template_Data_BI_Misbahudin.html`](assets/cv/src/Lamaran_Gabungan_Template_Data_BI_Misbahudin.html) | Tab **`Data / BI`** (7 saluran: Email, WA, Glints, LinkedIn, Portal, Follow-Up H+5, Surat) |
-| **Admin & Operasional (`TRACK-A`)** | [`CV_Template_Admin_Misbahudin.html`](assets/cv/src/CV_Template_Admin_Misbahudin.html) | [`Surat_Lamaran_Template_Admin_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Admin_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Admin (Anti-Overqualified)`** (7 saluran + tombol Buka CV HTML) |
-| **Programmer / Full Stack (`TRACK-D`)** | [`CV_Template_Programmer_Misbahudin.html`](assets/cv/src/CV_Template_Programmer_Misbahudin.html) | [`Surat_Lamaran_Template_Programmer_Misbahudin.html`](assets/cv/src/Surat_Lamaran_Template_Programmer_Misbahudin.html) | Dibuat via Kerangka #3 | Tab **`Programmer`** (7 saluran + cetak Surat Lamaran Executive Letterhead) |
-| **Display Publik GitHub (Tanpa TTD)** | [`Demo_Lamaran_Corporate_Data_BI_Misbahudin.html`](assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html) (`DEMO-001`) | [`Demo_Lamaran_Modern_FullStack_Misbahudin.html`](assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html) (`DEMO-002`) | Paket 2 halaman A4 (Surat Lamaran tanpa TTD + CV) | Dapat diklik langsung di kolom **Berkas PDF** pada mode demo GitHub Pages `tracker/` |
+| **Data & Business Intelligence (`TRACK-B`)** | [`CV_Template_Data_BI_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/CV_Template_Data_BI_Misbahudin.html) ([kode](assets/cv/src/CV_Template_Data_BI_Misbahudin.html)) | `Surat_Lamaran_Template_Data_BI_Misbahudin.html` *(lokal, dilindungi `.gitignore` karena memuat TTD)* | [`Lamaran_Gabungan_Template_Data_BI_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/Lamaran_Gabungan_Template_Data_BI_Misbahudin.html) ([kode](assets/cv/src/Lamaran_Gabungan_Template_Data_BI_Misbahudin.html)) | Tab **`Data / BI`** (7 saluran: Email, WA, Glints, LinkedIn, Portal, Follow-Up H+5, Surat) |
+| **Admin & Operasional (`TRACK-A`)** | [`CV_Template_Admin_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/CV_Template_Admin_Misbahudin.html) ([kode](assets/cv/src/CV_Template_Admin_Misbahudin.html)) | `Surat_Lamaran_Template_Admin_Misbahudin.html` *(lokal, dilindungi `.gitignore` karena memuat TTD)* | Dibuat via Kerangka #3 | Tab **`Admin (Anti-Overqualified)`** (7 saluran + tombol Buka CV HTML) |
+| **Programmer / Full Stack (`TRACK-D`)** | [`CV_Template_Programmer_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/CV_Template_Programmer_Misbahudin.html) ([kode](assets/cv/src/CV_Template_Programmer_Misbahudin.html)) | `Surat_Lamaran_Template_Programmer_Misbahudin.html` *(lokal, dilindungi `.gitignore` karena memuat TTD)* | Dibuat via Kerangka #3 | Tab **`Programmer`** (7 saluran + cetak Surat Lamaran Executive Letterhead) |
+| **Display Publik GitHub (Tanpa TTD)** | [`Demo_Lamaran_Corporate_Data_BI_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html) ([kode](assets/cv/src/Demo_Lamaran_Corporate_Data_BI_Misbahudin.html), `DEMO-001`) | [`Demo_Lamaran_Modern_FullStack_Misbahudin.html`](https://misbahudin98.github.io/assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html) ([kode](assets/cv/src/Demo_Lamaran_Modern_FullStack_Misbahudin.html), `DEMO-002`) | Paket 2 halaman A4 (Surat Lamaran tanpa TTD + CV) | Dapat diklik langsung di kolom **Berkas PDF** pada mode demo GitHub Pages [`tracker/`](https://misbahudin98.github.io/tracker/) |
 
 #### E. Master Prompt `@lamaran` v3.1 Aman Model Ringan (Cross-Model Deterministic Pipeline: Pro / Hydrogen Low / Gemini Flash 3.8 Safe)
 
@@ -392,7 +402,10 @@ misbahudin-portfolio/
 │           ├── CV_Template_Admin_Misbahudin.html
 │           ├── Surat_Lamaran_Template_Admin_Misbahudin.html
 │           ├── CV_Template_Programmer_Misbahudin.html
-│           └── Surat_Lamaran_Template_Programmer_Misbahudin.html
+│           ├── Surat_Lamaran_Template_Programmer_Misbahudin.html
+│           ├── Demo_Lamaran_Corporate_Data_BI_Misbahudin.html
+│           ├── Demo_Lamaran_Modern_FullStack_Misbahudin.html
+│           └── Portofolio_Misbahudin_Terbaru.html
 ├── tracker/                                 # Website Dasbor Pencatatan & Pengiriman Lamaran Kerja
 │   ├── index.html                           # Halaman Interaktif CRUD, Filter, Jadwal & 1-Klik Kirim WA/Email
 │   ├── api.php                              # Backend PHP penyimpan otomatis ke applications.json
